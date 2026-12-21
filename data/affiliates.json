@@ -1,0 +1,16 @@
+{
+  "_how_to_use": "Add real, APPROVED affiliate URLs below (must start with https://). Items without a URL render NO button, keeping the site 100% clean and policy-compliant. Supported region keys: default, US, IN, GB, DE, FR, ES, IT, JP, CA, AU, BR.",
+  "_example": {
+    "top-10-smartphones": {
+      "samsung-galaxy-s26-ultra": {
+        "label": "Check Price",
+        "merchant": "Amazon",
+        "urls": {
+          "default": "https://www.amazon.com/dp/YOUR_ASIN?tag=YOUR_US_TAG",
+          "IN": "https://www.amazon.in/dp/YOUR_ASIN?tag=YOUR_IN_TAG"
+        }
+      }
+    }
+  },
+  "links": {}
+}

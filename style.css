@@ -7228,3 +7228,162 @@ html.light-theme .community-rank-badge {
     margin-left: 0;
   }
 }
+
+/* ============================================================================
+ * Monetization, Media Kit & E-E-A-T Trust Components
+ * ============================================================================ */
+
+.author-trust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.74rem;
+  color: rgba(232, 237, 245, 0.62);
+}
+.author-trust-bar a {
+  color: var(--accent2, #ff9a3c);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.author-trust-bar i {
+  margin-right: 4px;
+  color: rgba(255, 154, 60, 0.85);
+}
+.trust-dot { opacity: 0.4; }
+
+.footer-extra-links {
+  margin-bottom: 10px;
+  font-size: 0.74rem;
+  letter-spacing: 0.6px;
+}
+.footer-extra-links a {
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0 4px;
+}
+.footer-extra-links a:hover { color: var(--accent2, #ff9a3c); }
+
+/* Affiliate Disclosure & CTAs (dormant until real approved URLs are added) */
+.affiliate-disclosure-note {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(232, 237, 245, 0.72);
+  background: rgba(255, 154, 60, 0.08);
+  border: 1px solid rgba(255, 154, 60, 0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 16px 0;
+}
+.affiliate-disclosure-note a { color: var(--accent2, #ff9a3c); text-decoration: underline; }
+.affiliate-cta-wrap {
+  margin-top: 14px;
+}
+.affiliate-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent, #ff4d4d), var(--accent2, #ff9a3c));
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+}
+.affiliate-cta-btn:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 77, 77, 0.35);
+}
+.affiliate-cta-btn small {
+  font-weight: 500;
+  opacity: 0.88;
+}
+html[dir="rtl"] .affiliate-cta-btn {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Advertise / Media Kit Page */
+.media-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0;
+}
+.media-stat-card {
+  background: var(--card-bg, rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+}
+.media-stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent, #ff4d4d), var(--accent2, #ff9a3c));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.media-stat-label {
+  font-size: 0.74rem;
+  color: rgba(232, 237, 245, 0.68);
+  margin-top: 4px;
+}
+.advertise-cta-box {
+  margin-top: 30px;
+  padding: 26px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 77, 77, 0.1), rgba(255, 154, 60, 0.08));
+  border: 1px solid rgba(255, 154, 60, 0.3);
+  text-align: center;
+}
+.advertise-cta-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: #fff;
+}
+.advertise-cta-box p {
+  margin: 0 0 18px;
+}
+.advertise-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Light Theme Overrides */
+html.light-theme .author-trust-bar { color: #475569; }
+html.light-theme .footer-extra-links a { color: #475569; }
+html.light-theme .affiliate-disclosure-note {
+  color: #334155;
+  background: rgba(255, 154, 60, 0.1);
+}
+html.light-theme .media-stat-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+html.light-theme .media-stat-label { color: #475569; }
+html.light-theme .advertise-cta-box h3 { color: #0f172a; }
+
+@media (max-width: 640px) {
+  .media-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .affiliate-cta-btn {
+    margin-left: 0;
+  }
+  html[dir="rtl"] .affiliate-cta-btn {
+    margin-right: 0;
+  }
+}

@@ -382,8 +382,6 @@
 
         s.innerHTML = `
           <div class="bg" ${i === 0 ? `style="background-image: url('${IMAGEKIT_CDN}/cars/${c.folder}/front.webp${HERO_TRANSFORM}');"` : `data-bg="${IMAGEKIT_CDN}/cars/${c.folder}/front.webp${HERO_TRANSFORM}"`}></div>
-          <!-- SEO Image Tag: Hidden from UI, visible to Google Images -->
-          <img src="${IMAGEKIT_CDN}/cars/${c.folder}/front.webp${HERO_TRANSFORM}" alt="Top 10 ${escapeHtml(c.name)} - ${escapeHtml(c.maker)} Supercar, ${escapeHtml(c.engine)}, ${escapeHtml(c.hp)}" width="2816" height="1536" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} style="display: none;">
           <div class="noise"></div>
           <div class="vignette"></div>
           <div class="grid-lines"></div>
@@ -1726,6 +1724,18 @@ setTimeout(() => {
     if (!isRankingArticle) return;
 
     const hero = document.querySelector('.article-hero');
+    if (hero && !hero.querySelector('.author-trust-bar')) {
+      const trustBar = document.createElement('div');
+      trustBar.className = 'author-trust-bar';
+      trustBar.innerHTML = `
+        <span><i class="fa-solid fa-pen-nib"></i> By <a href="/about.html">Naresh Pawar</a></span>
+        <span class="trust-dot">&middot;</span>
+        <span><i class="fa-solid fa-circle-check"></i> Fact-checked Specs</span>
+        <span class="trust-dot">&middot;</span>
+        <span><i class="fa-solid fa-scale-balanced"></i> <a href="/disclaimer.html">Editorial Standards</a></span>
+      `;
+      hero.appendChild(trustBar);
+    }
     if (hero && !hero.querySelector('.article-share-bar')) {
       const shareBar = document.createElement('div');
       shareBar.className = 'article-share-bar';
@@ -2573,6 +2583,103 @@ setTimeout(() => {
     }
   }
 
+  // 7. Config-Driven Region-Aware Affiliate CTA Engine (dormant until real approved URLs are added to /data/affiliates.json)
+  function initAffiliateCTAs() {
+    const rankList = document.querySelector('.rank-list');
+    const showcaseCards = document.querySelectorAll('.showcase-card');
+    if (!rankList && !showcaseCards.length) return;
+
+    const articleSlug = getArticleSlug(window.location.pathname);
+    if (!articleSlug) return;
+
+    function resolveAffiliateUrl(urls) {
+      if (!urls || typeof urls !== 'object') return null;
+      const candidate = (detectedCode && urls[detectedCode]) || urls.default || null;
+      return (typeof candidate === 'string' && candidate.startsWith('https://')) ? candidate : null;
+    }
+
+    function applyAffiliateData(data) {
+      const linksMap = data && data.links && data.links[articleSlug];
+      if (!linksMap || typeof linksMap !== 'object') return;
+      let addedCount = 0;
+
+      const items = rankList
+        ? Array.from(rankList.querySelectorAll(':scope > li'))
+        : Array.from(showcaseCards);
+
+      items.forEach((el) => {
+        const heading = el.querySelector('h2, h3');
+        if (!heading) return;
+        const itemKey = slugify(heading.textContent.trim());
+        const cfg = linksMap[itemKey];
+        if (!cfg) return;
+        const url = resolveAffiliateUrl(cfg.urls);
+        if (!url) return;
+        if (el.querySelector('.affiliate-cta-btn')) return;
+
+        const cta = document.createElement('a');
+        cta.className = 'affiliate-cta-btn';
+        cta.href = url;
+        cta.target = '_blank';
+        cta.rel = 'sponsored nofollow noopener noreferrer';
+        cta.innerHTML = `<i class="fa-solid fa-tag"></i> <span>${escapeHtml(cfg.label || 'Check Price')}</span>${cfg.merchant ? `<small>at ${escapeHtml(cfg.merchant)}</small>` : ''} <i class="fa-solid fa-arrow-up-right-from-square"></i>`;
+        cta.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', 'affiliate_click', {
+              'article': articleSlug,
+              'item_id': itemKey,
+              'merchant': cfg.merchant || 'partner',
+              'region': detectedCode || 'INTL'
+            });
+          }
+        });
+
+        const row = el.querySelector('.item-action-row');
+        if (row) {
+          row.appendChild(cta);
+        } else {
+          const wrap = document.createElement('div');
+          wrap.className = 'affiliate-cta-wrap';
+          wrap.appendChild(cta);
+          el.appendChild(wrap);
+        }
+        addedCount++;
+      });
+
+      if (addedCount > 0 && !document.querySelector('.affiliate-disclosure-note')) {
+        const note = document.createElement('p');
+        note.className = 'affiliate-disclosure-note';
+        note.innerHTML = '<i class="fa-solid fa-circle-info"></i> Disclosure: Some links below are affiliate links. We may earn a commission at no extra cost to you. <a href="/disclaimer.html">Learn more</a>.';
+        const target = rankList || showcaseCards[0].parentNode;
+        if (target && target.parentNode) {
+          target.parentNode.insertBefore(note, target);
+        }
+      }
+    }
+
+    try {
+      const cached = sessionStorage.getItem('top10_affiliates_v1');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Date.now() - parsed.ts < 5 * 60 * 1000) {
+          applyAffiliateData(parsed.data);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    fetch('/data/affiliates.json')
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!data) return;
+        try {
+          sessionStorage.setItem('top10_affiliates_v1', JSON.stringify({ data, ts: Date.now() }));
+        } catch (e) {}
+        applyAffiliateData(data);
+      })
+      .catch(() => {});
+  }
+
   // Initialize once DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
@@ -2580,6 +2687,7 @@ setTimeout(() => {
       initArticleEnhancements();
       initCompareFeature();
       initRankingSortToggle();
+      initAffiliateCTAs();
       initGlobalSearch();
       initLightboxNav();
       initVoting();
@@ -2592,6 +2700,7 @@ setTimeout(() => {
     initArticleEnhancements();
     initCompareFeature();
     initRankingSortToggle();
+    initAffiliateCTAs();
     initGlobalSearch();
     initLightboxNav();
     initVoting();

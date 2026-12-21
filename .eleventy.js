@@ -10,6 +10,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "og-image.png": "og-image.png" });
   eleventyConfig.addPassthroughCopy({ "logo.png": "logo.png" });
   eleventyConfig.addPassthroughCopy({ "covers": "covers" });
+  eleventyConfig.addPassthroughCopy({ "data/affiliates.json": "data/affiliates.json" });
 
   // date helper for sitemap
   eleventyConfig.addFilter("date", function (date, format) {
