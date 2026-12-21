@@ -8,7 +8,7 @@
     const HERO_TRANSFORM = typeof window !== 'undefined' && window.innerWidth <= 768 ? '?tr=w-900,q-80' : '?tr=w-1920,q-85';
     const THUMB_TRANSFORM = '?tr=w-240,q-80';
 
-    // Region detection & unit conversion â€” multi-signal approach
+    // Region detection & unit conversion — multi-signal approach
     const tzMap = {
       'Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Karachi':'PK','Asia/Dhaka':'BD','Asia/Kathmandu':'NP',
       'Asia/Colombo':'LK','Asia/Shanghai':'CN','Asia/Tokyo':'JP','Asia/Seoul':'KR',
@@ -53,10 +53,11 @@
     }
     const region = detectedCode === 'US' ? 'US' : 'INTL';
     try {
-      const countryName = detectedCode ? new Intl.DisplayNames(['en'], { type:'region' }).of(detectedCode) : null;
+      const uiLang = document.documentElement.lang || 'en';
+      const countryName = detectedCode ? new Intl.DisplayNames([uiLang], { type:'region' }).of(detectedCode) : null;
       const badge = document.getElementById('regionBadge');
-      if (badge) badge.textContent = countryName || 'Ã°Å¸Å’Â';
-    } catch(e) { const badge = document.getElementById('regionBadge'); if (badge) badge.textContent = 'Ã°Å¸Å’Â'; }
+      if (badge) badge.textContent = countryName || '🌐';
+    } catch(e) { const badge = document.getElementById('regionBadge'); if (badge) badge.textContent = '🌐'; }
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/[&<>"']/g, function(m) {
@@ -64,9 +65,27 @@
       });
     }
 
+    // Localized UI strings for dynamically rendered widgets across all 10 locales
+    const UI_STRINGS = {
+      en: { readMore:'Read More', showLess:'Show Less', estPrice:'Est. Price', like:'Like', liked:'Liked', readList:'Read List', ranked:'10 Ranked', compare:'Compare', compareTitle:'Side-by-Side Compare', editorial:'Editorial', mostLiked:'Most Liked', community:'Community Ranked', winner:'Best', tie:'Tie', origRank:'Editorial' },
+      es: { readMore:'Leer más', showLess:'Ver menos', estPrice:'Precio Est.', like:'Me gusta', liked:'Gustado', readList:'Ver lista', ranked:'10 Clasificados', compare:'Comparar', compareTitle:'Comparación lado a lado', editorial:'Editorial', mostLiked:'Más votados', community:'Ranking comunidad', winner:'Mejor', tie:'Empate', origRank:'Editorial' },
+      de: { readMore:'Mehr lesen', showLess:'Weniger', estPrice:'Ca. Preis', like:'Gefällt mir', liked:'Geliked', readList:'Liste öffnen', ranked:'10 Rankings', compare:'Vergleichen', compareTitle:'Direktvergleich', editorial:'Redaktion', mostLiked:'Beliebteste', community:'Community-Ranking', winner:'Bester', tie:'Gleich', origRank:'Redaktion' },
+      fr: { readMore:'Lire plus', showLess:'Réduire', estPrice:'Prix est.', like:'J’aime', liked:'Aimé', readList:'Voir la liste', ranked:'10 Classés', compare:'Comparer', compareTitle:'Comparatif côte à côte', editorial:'Éditorial', mostLiked:'Les plus aimés', community:'Classement communauté', winner:'Meilleur', tie:'Égalité', origRank:'Éditorial' },
+      ja: { readMore:'続きを読む', showLess:'閉じる', estPrice:'推定価格', like:'いいね', liked:'いいね済', readList:'リストを見る', ranked:'トップ10', compare:'比較', compareTitle:'スペック比較', editorial:'編集部', mostLiked:'人気順', community:'コミュニティ順位', winner:'優位', tie:'同値', origRank:'編集部' },
+      pt: { readMore:'Ler mais', showLess:'Mostrar menos', estPrice:'Preço est.', like:'Curtir', liked:'Curtido', readList:'Ver lista', ranked:'10 Ranqueados', compare:'Comparar', compareTitle:'Comparação lado a lado', editorial:'Editorial', mostLiked:'Mais curtidos', community:'Ranking comunidade', winner:'Melhor', tie:'Empate', origRank:'Editorial' },
+      hi: { readMore:'और पढ़ें', showLess:'कम दिखाएं', estPrice:'अनुमानित कीमत', like:'पसंद', liked:'पसंद किया', readList:'सूची देखें', ranked:'10 रैंक किए गए', compare:'तुलना करें', compareTitle:'सीधी तुलना', editorial:'संपादकीय', mostLiked:'सबसे पसंदीदा', community:'समुदाय रैंकिंग', winner:'सर्वश्रेष्ठ', tie:'बराबर', origRank:'संपादकीय' },
+      ar: { readMore:'اقرأ المزيد', showLess:'إخفاء', estPrice:'السعر التقديري', like:'أعجبني', liked:'تم الإعجاب', readList:'عرض القائمة', ranked:'10 مصنفة', compare:'قارن', compareTitle:'مقارنة جنباً إلى جنب', editorial:'التحريري', mostLiked:'الأكثر إعجاباً', community:'تصنيف المجتمع', winner:'الأفضل', tie:'تعادل', origRank:'التحريري' },
+      ko: { readMore:'더 보기', showLess:'접기', estPrice:'예상 가격', like:'좋아요', liked:'좋아요 완료', readList:'목록 보기', ranked:'10개 순위', compare:'비교', compareTitle:'스펙 비교', editorial:'에디토리얼', mostLiked:'인기순', community:'커뮤니티 순위', winner:'우세', tie:'동일', origRank:'에디토리얼' },
+      it: { readMore:'Leggi di più', showLess:'Mostra meno', estPrice:'Prezzo st.', like:'Mi piace', liked:'Piaciuto', readList:'Apri lista', ranked:'10 Classificati', compare:'Confronta', compareTitle:'Confronto fianco a fianco', editorial:'Editoriale', mostLiked:'Più votati', community:'Classifica community', winner:'Migliore', tie:'Parità', origRank:'Editoriale' }
+    };
+    function t(key) {
+      const lc = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+      return (UI_STRINGS[lc] && UI_STRINGS[lc][key]) || UI_STRINGS.en[key] || key;
+    }
+
     function convertUnit(str) {
       if (region === 'US' || !str) return str;
-      const m = str.match(/^([\d,.+]+)\s*([\w/Ã‚Â°]+)$/);
+      const m = str.match(/^([\d,.+]+)\s*([\w/°]+)$/);
       if (m) {
         const num = parseFloat(m[1].replace(/,/g,''));
         const unit = m[2];
@@ -85,7 +104,7 @@
           return (235.21/parseFloat(m2[1])).toFixed(1) + '/' + (235.21/parseFloat(m2[2])).toFixed(1) + ' L/100km';
         }
       }
-      // Handle "$3.9M" Ã¢â€ â€™ local currency based on detected country
+      // Handle "$3.9M" → local currency based on detected country
       if (str.startsWith('$')) {
         const m3 = str.match(/^\$([\d.]+)([MK]?)$/);
         if (m3) {
@@ -114,10 +133,10 @@
             }).format(converted);
           } catch(e) {
             // Fallback if locale doesn't support the currency
-            if (converted >= 1e7) return 'Ã¢â€šÂ¹' + (converted/1e7).toFixed(1) + 'Cr';
-            if (converted >= 1e5) return 'Ã¢â€šÂ¹' + Math.round(converted/1e5) + 'L';
-            if (converted >= 1e3) return 'Ã¢â€šÂ¹' + Math.round(converted/1e3) + 'K';
-            return 'Ã¢â€šÂ¹' + Math.round(converted);
+            if (converted >= 1e7) return '₹' + (converted/1e7).toFixed(1) + 'Cr';
+            if (converted >= 1e5) return '₹' + Math.round(converted/1e5) + 'L';
+            if (converted >= 1e3) return '₹' + Math.round(converted/1e3) + 'K';
+            return '₹' + Math.round(converted);
           }
         }
       }
@@ -133,15 +152,19 @@
     }
 
     if (typeof cars !== 'undefined') {
-    // Disable automatic browser scroll restoration so refresh always starts at top (Car #10)
+    // Reset scroll to top (Car #1) on fresh load/refresh, but preserve position on back/forward navigation
+    const navEntries = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation') : [];
+    const isBackForward = navEntries.length > 0 && navEntries[0].type === 'back_forward';
     if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
+      history.scrollRestoration = isBackForward ? 'auto' : 'manual';
     }
     const scrollContainer = document.getElementById('scrollContainer');
-    if (scrollContainer && !window.location.hash) {
+    if (scrollContainer && !window.location.hash && !isBackForward) {
       scrollContainer.scrollTop = 0;
     }
-    window.scrollTo(0, 0);
+    if (!window.location.hash && !isBackForward) {
+      window.scrollTo(0, 0);
+    }
 
     const loadOrder = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     const container = document.getElementById('container');
@@ -290,9 +313,9 @@
         overlay.classList.toggle('expanded');
         const textSpan = expandBtn.querySelector('.expand-text');
         if (overlay.classList.contains('expanded')) {
-          textSpan.textContent = 'Show Less';
+          textSpan.textContent = t('showLess');
         } else {
-          textSpan.textContent = 'Read More';
+          textSpan.textContent = t('readMore');
         }
         return;
       }
@@ -326,6 +349,13 @@
         dot.addEventListener('click', () => {
           const section = document.getElementById('car-' + c.rank);
           if (section) section.scrollIntoView({ behavior: 'smooth' });
+        });
+        dot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const section = document.getElementById('car-' + c.rank);
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+          }
         });
         sideNav.appendChild(dot);
 
@@ -390,7 +420,7 @@
               <h2>${escapeHtml(c.name)}</h2>
             </div>
             <div class="specs">
-              <span><i class="fas fa-engine"></i> ${escapeHtml(c.engine)}</span>
+              <span><i class="fa-solid fa-gear"></i> ${escapeHtml(c.engine)}</span>
               <span><i class="fas fa-horse-head"></i> ${convertUnit(c.hp)}</span>
               <span><i class="fas fa-tachometer-alt"></i> ${convertUnit(c.speed)}</span>
             </div>
@@ -399,18 +429,22 @@
               <div class="price-row">
                 <div class="price">${convertUnit(c.price)}</div>
                 <div class="price-divider"></div>
-                <div class="price-label">Est. Price</div>
+                <div class="price-label">${escapeHtml(t('estPrice'))}</div>
               </div>
             </div>
             <div class="card-action-row">
               <button class="expand-btn" aria-label="Toggle details">
-                <span class="expand-text">Read More</span>
+                <span class="expand-text">${escapeHtml(t('readMore'))}</span>
                 <i class="fas fa-chevron-down"></i>
               </button>
               <button class="vote-btn" data-category="cars" data-item="${c.folder}" aria-label="Vote for ${escapeHtml(c.name)}">
                 <i class="fa-solid fa-heart vote-heart"></i>
-                <span class="vote-text">Like</span>
+                <span class="vote-text">${escapeHtml(t('like'))}</span>
                 <span class="vote-count">0</span>
+              </button>
+              <button class="compare-trigger-btn" data-compare-idx="${c.rank - 1}" aria-label="${escapeHtml(t('compare'))} ${escapeHtml(c.name)}">
+                <i class="fa-solid fa-code-compare"></i>
+                <span>${escapeHtml(t('compare'))}</span>
               </button>
             </div>
             <div class="angle-selector">${angleBtnsHtml}</div>
@@ -571,20 +605,19 @@
         firstCarEl.dataset.bgLoaded = "true";
       }
 
-      // Ensure scroll container is strictly at top (Car #1) on load & refresh
-      function ensureTopCar() {
-        if (!window.location.hash) {
-          if (scrollContainer) scrollContainer.scrollTop = 0;
-          window.scrollTo(0, 0);
-        }
+      // Ensure scroll container starts at top (Car #1) on fresh load & refresh, not back/forward
+      function ensureTopCar(evt) {
+        if (window.location.hash || isBackForward || (evt && evt.persisted)) return;
+        if (scrollContainer) scrollContainer.scrollTop = 0;
+        window.scrollTo(0, 0);
       }
       ensureTopCar();
       updateTrayReduction();
-      window.addEventListener('pageshow', () => { ensureTopCar(); updateTrayReduction(); });
+      window.addEventListener('pageshow', (evt) => { ensureTopCar(evt); updateTrayReduction(); });
       window.addEventListener('load', () => { ensureTopCar(); updateTrayReduction(); });
     }
 
-    // Site search â€” instant client-side filter
+    // Site search — instant client-side filter
     const searchInput = document.getElementById('searchInput');
     let _searchTrackTimer = null;
     if (searchInput) {
@@ -709,8 +742,12 @@
             <i class="fa-solid fa-shield-halved"></i>
             <span>Manufacturer Benchmarked Data</span>
           </div>
+          <button type="button" class="compare-trigger-btn spec-compare-btn" data-compare-idx="${c.rank - 1}">
+            <i class="fa-solid fa-code-compare"></i>
+            <span>${escapeHtml(t('compare'))}</span>
+          </button>
           <div class="spec-footer-price">
-            <span class="spec-footer-price-label">EST. PRICE</span>
+            <span class="spec-footer-price-label">${escapeHtml(t('estPrice').toUpperCase())}</span>
             <span class="spec-footer-price-val">${convertUnit(c.price)}</span>
           </div>
         </div>`;
@@ -743,6 +780,49 @@
       if (e.target === specOverlay || e.target.closest('#specClose')) {
         specOverlay.classList.remove('open');
         document.body.classList.remove('spec-open');
+      }
+    });
+
+    // Keyboard navigation: Escape closes specs overlay; Arrow keys browse cars & angles
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && specOverlay && specOverlay.classList.contains('open')) {
+        specOverlay.classList.remove('open');
+        document.body.classList.remove('spec-open');
+        return;
+      }
+      if (document.body.classList.contains('mobile-menu-open') || (specOverlay && specOverlay.classList.contains('open'))) {
+        return;
+      }
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) {
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (document.body.classList.contains('recent-visible')) return;
+        const visibleSections = Array.from(document.querySelectorAll('.car-section')).filter(sec => sec.style.display !== 'none');
+        if (!visibleSections.length) return;
+        const currentIdx = visibleSections.findIndex(sec => parseInt(sec.id.replace('car-', ''), 10) === currentCarRank);
+        const baseIdx = currentIdx >= 0 ? currentIdx : 0;
+        const targetIdx = e.key === 'ArrowDown' ? baseIdx + 1 : baseIdx - 1;
+        if (targetIdx >= 0 && targetIdx < visibleSections.length) {
+          e.preventDefault();
+          visibleSections[targetIdx].scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'ArrowDown' && baseIdx === visibleSections.length - 1) {
+          const recent = document.getElementById('recentPosts');
+          if (recent) {
+            e.preventDefault();
+            recent.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        if (document.body.classList.contains('recent-visible')) return;
+        const currentSection = document.getElementById('car-' + currentCarRank);
+        if (!currentSection || typeof angleNames === 'undefined') return;
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const cur = currentSection._currentAngle || 0;
+        const next = (cur + dir + angleNames.length) % angleNames.length;
+        setAngle(currentSection, next, true);
       }
     });
 
@@ -901,6 +981,12 @@
     document.querySelectorAll('.mobile-menu-link').forEach(link => {
       link.addEventListener('click', closeMobileMenu);
     });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) {
+        closeMobileMenu();
+        if (hamburgerBtn) hamburgerBtn.focus();
+      }
+    });
 
     // Mobile search expand on tap
     const searchFormEl = document.getElementById('siteSearchForm');
@@ -1025,26 +1111,26 @@
     };
 
     const articleMetadata = {
-      'top-10-sports-bikes-2026': { img: '/covers/sports-bikes.svg', categoryKey: 'vehicles', badge: 'Sports Bikes', icon: 'fa-motorcycle' },
-      'top-10-luxury-yachts': { img: '/covers/luxury-yachts.svg', categoryKey: 'vehicles', badge: 'Luxury Yachts', icon: 'fa-ship' },
-      'top-10-airplanes': { img: '/covers/airplanes.svg', categoryKey: 'vehicles', badge: 'Aviation', icon: 'fa-plane' },
-      'top-10-f1-cars-all-time': { img: '/covers/f1-cars.svg', categoryKey: 'vehicles', badge: 'Formula 1', icon: 'fa-flag-checkered' },
-      'top-10-must-have-tech-gadgets': { img: '/covers/tech-gadgets.svg', categoryKey: 'tech', badge: 'Tech Gadgets', icon: 'fa-microchip' },
-      'top-10-electric-sports-bikes': { img: '/covers/electric-sports-bikes.svg', categoryKey: 'vehicles', badge: 'Electric Bikes', icon: 'fa-bolt' },
-      'top-10-high-speed-trains': { img: '/covers/high-speed-trains.svg', categoryKey: 'vehicles', badge: 'High-Speed Rail', icon: 'fa-train' },
-      'top-10-professional-cameras': { img: '/covers/professional-cameras.svg', categoryKey: 'tech', badge: 'Photography', icon: 'fa-camera' },
-      'top-10-powerboats': { img: '/covers/powerboats.svg', categoryKey: 'vehicles', badge: 'Speedboats', icon: 'fa-water' },
-      'top-10-gaming-consoles': { img: '/covers/gaming-consoles.svg', categoryKey: 'tech', badge: 'Gaming Hardware', icon: 'fa-gamepad' },
-      'top-10-electric-sports-cars': { img: '/covers/electric-sports-cars.svg', categoryKey: 'vehicles', badge: 'EV Performance', icon: 'fa-bolt-lightning' },
-      'top-10-smartphones': { img: '/covers/smartphones.svg', categoryKey: 'tech', badge: 'Smartphones', icon: 'fa-mobile-screen' },
-      'top-10-gaming-laptops': { img: '/covers/gaming-laptops.svg', categoryKey: 'tech', badge: 'Gaming Laptops', icon: 'fa-laptop' },
-      'top-10-pc-games': { img: '/covers/pc-games.svg', categoryKey: 'tech', badge: 'PC Gaming', icon: 'fa-desktop' },
-      'top-10-mobile-games': { img: '/covers/mobile-games.svg', categoryKey: 'tech', badge: 'Mobile Games', icon: 'fa-mobile' },
-      'top-10-most-interesting-websites': { img: '/covers/interesting-websites.svg', categoryKey: 'tech', badge: 'Web Culture', icon: 'fa-globe' },
-      'top-10-gaming-companies': { img: '/covers/gaming-companies.svg', categoryKey: 'tech', badge: 'Gaming Industry', icon: 'fa-building' },
-      'top-10-greatest-movies': { img: '/covers/greatest-movies.svg', categoryKey: 'entertainment', badge: 'Cinema', icon: 'fa-film' },
-      'top-10-bingeworthy-series': { img: '/covers/bingeworthy-series.svg', categoryKey: 'entertainment', badge: 'Television', icon: 'fa-tv' },
-      'top-10-greatest-albums': { img: '/covers/greatest-albums.svg', categoryKey: 'entertainment', badge: 'Music History', icon: 'fa-record-vinyl' }
+      'top-10-sports-bikes-2026': { img: '/covers/sports-bikes.svg', categoryKey: 'vehicles', badge: 'Sports Bikes', icon: 'fa-motorcycle', title: 'Top 10 Sports Bikes of 2026' },
+      'top-10-luxury-yachts': { img: '/covers/luxury-yachts.svg', categoryKey: 'vehicles', badge: 'Luxury Yachts', icon: 'fa-ship', title: 'Top 10 Luxury Yachts of 2026' },
+      'top-10-airplanes': { img: '/covers/airplanes.svg', categoryKey: 'vehicles', badge: 'Aviation', icon: 'fa-plane', title: 'Top 10 Airplanes & Private Jets' },
+      'top-10-f1-cars-all-time': { img: '/covers/f1-cars.svg', categoryKey: 'vehicles', badge: 'Formula 1', icon: 'fa-flag-checkered', title: 'Top 10 Formula 1 Cars of All Time' },
+      'top-10-must-have-tech-gadgets': { img: '/covers/tech-gadgets.svg', categoryKey: 'tech', badge: 'Tech Gadgets', icon: 'fa-microchip', title: 'Top 10 Must-Have Tech Gadgets of 2026' },
+      'top-10-electric-sports-bikes': { img: '/covers/electric-sports-bikes.svg', categoryKey: 'vehicles', badge: 'Electric Bikes', icon: 'fa-bolt', title: 'Top 10 Electric Sports Bikes of 2026' },
+      'top-10-high-speed-trains': { img: '/covers/high-speed-trains.svg', categoryKey: 'vehicles', badge: 'High-Speed Rail', icon: 'fa-train', title: 'Top 10 Fastest Trains in the World' },
+      'top-10-professional-cameras': { img: '/covers/professional-cameras.svg', categoryKey: 'tech', badge: 'Photography', icon: 'fa-camera', title: 'Top 10 Professional Cameras of 2026' },
+      'top-10-powerboats': { img: '/covers/powerboats.svg', categoryKey: 'vehicles', badge: 'Speedboats', icon: 'fa-water', title: 'Top 10 Powerboats & Speedboats' },
+      'top-10-gaming-consoles': { img: '/covers/gaming-consoles.svg', categoryKey: 'tech', badge: 'Gaming Hardware', icon: 'fa-gamepad', title: 'Top 10 Gaming Consoles & Handhelds' },
+      'top-10-electric-sports-cars': { img: '/covers/electric-sports-cars.svg', categoryKey: 'vehicles', badge: 'EV Performance', icon: 'fa-bolt-lightning', title: 'Top 10 Electric Sports Cars of 2026' },
+      'top-10-smartphones': { img: '/covers/smartphones.svg', categoryKey: 'tech', badge: 'Smartphones', icon: 'fa-mobile-screen', title: 'Top 10 Flagship Smartphones of 2026' },
+      'top-10-gaming-laptops': { img: '/covers/gaming-laptops.svg', categoryKey: 'tech', badge: 'Gaming Laptops', icon: 'fa-laptop', title: 'Top 10 Gaming Laptops of 2026' },
+      'top-10-pc-games': { img: '/covers/pc-games.svg', categoryKey: 'tech', badge: 'PC Gaming', icon: 'fa-desktop', title: 'Top 10 Graphically Demanding PC Games' },
+      'top-10-mobile-games': { img: '/covers/mobile-games.svg', categoryKey: 'tech', badge: 'Mobile Games', icon: 'fa-mobile', title: 'Top 10 High-Fidelity Mobile Games' },
+      'top-10-most-interesting-websites': { img: '/covers/interesting-websites.svg', categoryKey: 'tech', badge: 'Web Culture', icon: 'fa-globe', title: 'Top 10 Most Fascinating Websites' },
+      'top-10-gaming-companies': { img: '/covers/gaming-companies.svg', categoryKey: 'tech', badge: 'Gaming Industry', icon: 'fa-building', title: 'Top 10 Influential Video Game Companies' },
+      'top-10-greatest-movies': { img: '/covers/greatest-movies.svg', categoryKey: 'entertainment', badge: 'Cinema', icon: 'fa-film', title: 'Top 10 Greatest Movies Ever Made' },
+      'top-10-bingeworthy-series': { img: '/covers/bingeworthy-series.svg', categoryKey: 'entertainment', badge: 'Television', icon: 'fa-tv', title: 'Top 10 Most Gripping TV Series' },
+      'top-10-greatest-albums': { img: '/covers/greatest-albums.svg', categoryKey: 'entertainment', badge: 'Music History', icon: 'fa-record-vinyl', title: 'Top 10 Groundbreaking Music Albums' }
     };
 
     function getArticleSlug(href) {
@@ -1077,14 +1163,14 @@
             <img src="${thumbSrc}" alt="${escapeHtml(title)}" class="card-thumb" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/covers/default-thumb.svg';">
             <div class="card-thumb-overlay"></div>
             <span class="card-badge"><i class="fa-solid ${meta.icon}"></i> ${escapeHtml(badgeText)}</span>
-            <span class="card-count-badge"><i class="fa-solid fa-list-ol"></i> 10 Ranked</span>
+            <span class="card-count-badge"><i class="fa-solid fa-list-ol"></i> ${escapeHtml(t('ranked'))}</span>
           </div>
           <div class="card-body">
             <h3>${escapeHtml(title)}</h3>
             <p>${escapeHtml(desc)}</p>
             <div class="card-action-bar">
-              <span class="card-read-more">Read List <i class="fa-solid fa-arrow-right"></i></span>
-              <button class="vote-btn card-vote-btn" data-category="articles" data-item="${slug}" aria-label="Like article">
+              <span class="card-read-more">${escapeHtml(t('readList'))} <i class="fa-solid fa-arrow-right"></i></span>
+              <button class="vote-btn card-vote-btn" data-category="articles" data-item="${slug}" aria-label="${escapeHtml(t('like'))}">
                 <i class="fa-solid fa-heart vote-heart"></i>
                 <span class="vote-count">0</span>
               </button>
@@ -1112,6 +1198,9 @@
         btn.classList.add('active');
 
         const filterValue = btn.dataset.filter;
+        if (typeof gtag === 'function') {
+          gtag('event', 'category_filter_click', { 'filter_value': filterValue });
+        }
 
         articleCards.forEach(card => {
           if (filterValue === 'all' || card.dataset.category === filterValue) {
@@ -1148,8 +1237,46 @@
 
     // Explore Dock Button & Jump Pill Click Delegation
     document.addEventListener('click', function(e) {
+      const quickPill = e.target.closest('.quick-pill');
+      if (quickPill && typeof gtag === 'function') {
+        gtag('event', 'quick_pill_click', {
+          'pill_category': quickPill.dataset.pillCategory || 'all',
+          'destination': quickPill.getAttribute('href') || ''
+        });
+      }
+
+      const trayCard = e.target.closest('.tray-card');
+      if (trayCard && typeof gtag === 'function') {
+        const trayTitle = trayCard.querySelector('h4');
+        gtag('event', 'tray_card_click', {
+          'destination': trayCard.getAttribute('href') || '',
+          'label': trayTitle ? trayTitle.textContent.trim() : ''
+        });
+      }
+
+      const promoBanner = e.target.closest('.floating-promo-banner');
+      if (promoBanner && typeof gtag === 'function') {
+        gtag('event', 'promo_banner_click', {
+          'destination': promoBanner.getAttribute('href') || ''
+        });
+      }
+
+      const heroLightboxImg = e.target.closest('.bento-item.hero img');
+      if (heroLightboxImg && typeof gtag === 'function') {
+        const dock = document.getElementById('bikeRankDock');
+        gtag('event', 'lightbox_open', {
+          'showcase_type': (dock && dock.dataset.showcase) || 'showcase',
+          'image_alt': heroLightboxImg.alt || ''
+        });
+      }
+
       const jumpTrigger = e.target.closest('#jumpToArticlesPill, #exploreDockBtn, .tray-view-all, [data-jump="articles"]');
       if (jumpTrigger) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'explore_dock_click', {
+            'source': jumpTrigger.id || jumpTrigger.className || 'jump_trigger'
+          });
+        }
         e.preventDefault();
         smoothScrollToArticles();
       }
@@ -1258,6 +1385,9 @@ setTimeout(() => {
         if (countEl) countEl.textContent = count;
       }
     });
+    if (typeof window.refreshActiveSort === 'function') {
+      window.refreshActiveSort();
+    }
   }
 
   function initVoting() {
@@ -1276,7 +1406,7 @@ setTimeout(() => {
         const icon = btn.querySelector('.vote-heart');
         if (icon) icon.className = 'fa-solid fa-heart vote-heart';
         const txt = btn.querySelector('.vote-text');
-        if (txt) txt.textContent = 'Liked';
+        if (txt) txt.textContent = t('liked');
       }
     });
 
@@ -1332,10 +1462,13 @@ setTimeout(() => {
     if (countEl) countEl.textContent = newCount;
     btn.classList.add('voted');
     const txt = btn.querySelector('.vote-text');
-    if (txt) txt.textContent = 'Liked';
+    if (txt) txt.textContent = t('liked');
     const icon = btn.querySelector('.vote-heart');
     if (icon) icon.className = 'fa-solid fa-heart vote-heart';
     localStorage.setItem('voted_' + cat + '_' + item, '1');
+    if (typeof gtag === 'function') {
+      gtag('event', 'vote_cast', { 'category': cat, 'item_id': item });
+    }
 
     // Update local cache immediately
     const cachedVotes = getCachedVotes(cat) || {};
@@ -1399,9 +1532,15 @@ setTimeout(() => {
             feedback.className = 'newsletter-feedback success';
             feedback.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + (data.message || 'Subscribed successfully!');
             input.value = '';
+            if (typeof gtag === 'function') {
+              gtag('event', 'newsletter_subscribe', { 'status': 'success' });
+            }
           } else {
             feedback.className = 'newsletter-feedback error';
             feedback.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> ' + (data.error || 'Failed to subscribe.');
+            if (typeof gtag === 'function') {
+              gtag('event', 'newsletter_subscribe', { 'status': 'error' });
+            }
           }
         }
       })
@@ -1412,6 +1551,9 @@ setTimeout(() => {
           feedback.style.display = 'flex';
           feedback.className = 'newsletter-feedback error';
           feedback.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Connection error. Please try again.';
+        }
+        if (typeof gtag === 'function') {
+          gtag('event', 'newsletter_subscribe', { 'status': 'network_error' });
         }
       });
     });
@@ -1493,15 +1635,965 @@ setTimeout(() => {
     }
   }
 
+  // 5. Batch 2 Engagement Suite: Toast, Reading Progress, Article Tools, Related Rankings, Global Search, Lightbox Arrows
+  function getLocalePrefix() {
+    const m = window.location.pathname.match(/^\/(ar|de|es|fr|hi|it|ja|ko|pt)(?:\/|$)/);
+    return m ? '/' + m[1] : '';
+  }
+
+  function slugify(str) {
+    return String(str || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'item';
+  }
+
+  let toastTimer = null;
+  function showToast(message) {
+    let toast = document.getElementById('top10Toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'top10Toast';
+      toast.className = 'top10-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + escapeHtml(message);
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function copyOrShare(url, title, source) {
+    if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ title: title || document.title, url }).catch(() => {});
+      if (typeof gtag === 'function') gtag('event', 'share_click', { 'method': 'native', 'source': source });
+      return;
+    }
+    const done = () => {
+      showToast('Link copied!');
+      if (typeof gtag === 'function') gtag('event', 'share_click', { 'method': 'copy', 'source': source });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+    } else {
+      fallbackCopy(url, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      if (cb) cb();
+    } catch (e) {}
+  }
+
+  function initReadingProgress() {
+    const hasLongContent = document.querySelector('.rank-list, .showcase-feed');
+    if (!hasLongContent || document.getElementById('readingProgressBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'readingProgressBar';
+    bar.className = 'reading-progress-bar';
+    document.body.appendChild(bar);
+
+    let ticking = false;
+    function updateBar() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct + '%';
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateBar);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateBar();
+  }
+
+  function initArticleEnhancements() {
+    const articleSlug = getArticleSlug(window.location.pathname);
+    const rankList = document.querySelector('.rank-list');
+    const showcaseCards = document.querySelectorAll('.showcase-card');
+    const isRankingArticle = Boolean(rankList || showcaseCards.length);
+    if (!isRankingArticle) return;
+
+    const hero = document.querySelector('.article-hero');
+    if (hero && !hero.querySelector('.article-share-bar')) {
+      const shareBar = document.createElement('div');
+      shareBar.className = 'article-share-bar';
+      const firstTarget = rankList ? '#rank-1' : (showcaseCards[0] && showcaseCards[0].id ? '#' + showcaseCards[0].id : '#');
+      shareBar.innerHTML = `
+        <button type="button" class="share-pill-btn" data-action="share-article">
+          <i class="fa-solid fa-share-nodes"></i> <span>Share List</span>
+        </button>
+        <button type="button" class="share-pill-btn" data-action="copy-article">
+          <i class="fa-solid fa-link"></i> <span>Copy Link</span>
+        </button>
+        <a href="${firstTarget}" class="share-pill-btn jump-pill-btn" data-action="jump-first">
+          <i class="fa-solid fa-arrow-down"></i> <span>Start at #1</span>
+        </a>
+      `;
+      hero.appendChild(shareBar);
+
+      shareBar.addEventListener('click', (e) => {
+        const shareBtn = e.target.closest('[data-action="share-article"]');
+        const copyBtn = e.target.closest('[data-action="copy-article"]');
+        const jumpBtn = e.target.closest('[data-action="jump-first"]');
+        if (shareBtn) {
+          copyOrShare(window.location.href.split('#')[0], document.title, 'article_hero_share');
+        } else if (copyBtn) {
+          const url = window.location.href.split('#')[0];
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => showToast('Link copied!')).catch(() => fallbackCopy(url, () => showToast('Link copied!')));
+          } else {
+            fallbackCopy(url, () => showToast('Link copied!'));
+          }
+          if (typeof gtag === 'function') gtag('event', 'share_click', { 'method': 'copy_explicit', 'source': 'article_hero' });
+        } else if (jumpBtn) {
+          const first = document.querySelector('.rank-list > li, .showcase-card');
+          if (first) {
+            e.preventDefault();
+            first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    }
+
+    // Standard article .rank-list enhancements: sticky #1-#10 jump bar, per-item Like & Share
+    if (rankList) {
+      const items = Array.from(rankList.querySelectorAll(':scope > li'));
+      if (items.length) {
+        const jumpBar = document.createElement('nav');
+        jumpBar.className = 'rank-jump-bar';
+        jumpBar.setAttribute('aria-label', 'Jump to ranked item');
+        const pillMap = [];
+
+        items.forEach((li, idx) => {
+          const rankNum = idx + 1;
+          li.id = 'rank-' + rankNum;
+          const heading = li.querySelector('h2, h3');
+          const itemTitle = heading ? heading.textContent.trim() : ('Item #' + rankNum);
+          const itemSlug = slugify(itemTitle);
+
+          const pill = document.createElement('a');
+          pill.className = 'rank-jump-pill' + (rankNum === 1 ? ' active' : '');
+          pill.href = '#rank-' + rankNum;
+          pill.textContent = '#' + rankNum;
+          pill.title = '#' + rankNum + ' ' + itemTitle;
+          pill.setAttribute('aria-label', 'Jump to rank ' + rankNum + ': ' + itemTitle);
+          pill.addEventListener('click', (e) => {
+            e.preventDefault();
+            li.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (typeof gtag === 'function') {
+              gtag('event', 'rank_jump_click', { 'article': articleSlug, 'rank_position': rankNum });
+            }
+          });
+          jumpBar.appendChild(pill);
+          pillMap.push({ li, pill, rankNum });
+
+          if (!li.querySelector('.item-action-row')) {
+            const actionRow = document.createElement('div');
+            actionRow.className = 'item-action-row';
+            actionRow.innerHTML = `
+              <button type="button" class="vote-btn item-vote-btn" data-category="${escapeHtml(articleSlug || 'articles')}" data-item="${escapeHtml(itemSlug)}" aria-label="Like ${escapeHtml(itemTitle)}">
+                <i class="fa-solid fa-heart vote-heart"></i>
+                <span class="vote-text">Like</span>
+                <span class="vote-count">0</span>
+              </button>
+              <button type="button" class="item-share-btn" data-rank-id="rank-${rankNum}" data-item-title="${escapeHtml(itemTitle)}" aria-label="Copy link to #${rankNum}">
+                <i class="fa-solid fa-link"></i>
+                <span>Link</span>
+              </button>
+            `;
+            li.appendChild(actionRow);
+          }
+        });
+
+        rankList.parentNode.insertBefore(jumpBar, rankList);
+
+        if ('IntersectionObserver' in window) {
+          const rankObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                const match = pillMap.find(p => p.li === entry.target);
+                if (match) {
+                  pillMap.forEach(p => p.pill.classList.toggle('active', p === match));
+                  if (match.pill.scrollIntoView) {
+                    const barRect = jumpBar.getBoundingClientRect();
+                    const pillRect = match.pill.getBoundingClientRect();
+                    if (pillRect.left < barRect.left || pillRect.right > barRect.right) {
+                      jumpBar.scrollTo({ left: match.pill.offsetLeft - jumpBar.clientWidth / 2 + match.pill.clientWidth / 2, behavior: 'smooth' });
+                    }
+                  }
+                }
+              }
+            });
+          }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 });
+          items.forEach(li => rankObs.observe(li));
+        }
+      }
+    }
+
+    // Showcase cards: add compact copy-link button next to vote button
+    if (showcaseCards.length) {
+      showcaseCards.forEach((card, idx) => {
+        const cardTop = card.querySelector('.card-top');
+        if (cardTop && !cardTop.querySelector('.item-share-btn')) {
+          const h2 = card.querySelector('h2');
+          const title = h2 ? h2.textContent.trim() : ('Item #' + (idx + 1));
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'item-share-btn showcase-share-btn';
+          btn.dataset.rankId = card.id || '';
+          btn.dataset.itemTitle = title;
+          btn.setAttribute('aria-label', 'Copy link to ' + title);
+          btn.innerHTML = '<i class="fa-solid fa-link"></i>';
+          cardTop.appendChild(btn);
+        }
+      });
+    }
+
+    // Delegated handler for per-item share/copy buttons
+    document.addEventListener('click', (e) => {
+      const shareBtn = e.target.closest('.item-share-btn');
+      if (!shareBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const card = shareBtn.closest('.showcase-card');
+      const rankId = shareBtn.dataset.rankId || (card ? card.id : '');
+      const url = window.location.href.split('#')[0] + (rankId ? '#' + rankId : '');
+      copyOrShare(url, shareBtn.dataset.itemTitle || document.title, 'item_link');
+    });
+
+    // Inject Related Rankings section right before newsletter or footer
+    if (articleSlug && typeof articleMetadata === 'object' && !document.querySelector('.related-rankings-section')) {
+      const currentMeta = articleMetadata[articleSlug];
+      const currentCat = currentMeta ? currentMeta.categoryKey : null;
+      const allSlugs = Object.keys(articleMetadata).filter(s => s !== articleSlug);
+      const sameCat = currentCat ? allSlugs.filter(s => articleMetadata[s].categoryKey === currentCat) : [];
+      const otherCat = currentCat ? allSlugs.filter(s => articleMetadata[s].categoryKey !== currentCat) : allSlugs;
+      // Rotate deterministically by slug hash so every article shows varied neighbors
+      const hash = articleSlug.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      const rotate = (arr, n) => arr.length ? arr.slice(n % arr.length).concat(arr.slice(0, n % arr.length)) : [];
+      const picks = rotate(sameCat, hash).concat(rotate(otherCat, hash)).slice(0, 3);
+      const localePrefix = getLocalePrefix();
+
+      if (picks.length) {
+        const relSec = document.createElement('section');
+        relSec.className = 'related-rankings-section';
+        relSec.setAttribute('aria-label', 'Related Top 10 Rankings');
+        relSec.innerHTML = `
+          <div class="related-header">
+            <span class="label">Keep Exploring</span>
+            <h2>Related Top 10 Lists</h2>
+          </div>
+          <div class="related-grid">
+            ${picks.map(slug => {
+              const m = articleMetadata[slug];
+              return `
+                <a href="${localePrefix}/articles/${slug}.html" class="related-card" data-related-slug="${escapeHtml(slug)}">
+                  <div class="related-thumb-wrap">
+                    <img src="${m.img}" alt="${escapeHtml(m.title)}" class="card-thumb" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/covers/default-thumb.svg';">
+                    <span class="related-badge"><i class="fa-solid ${m.icon}"></i> ${escapeHtml(m.badge)}</span>
+                  </div>
+                  <div class="related-body">
+                    <h3>${escapeHtml(m.title)}</h3>
+                    <span class="related-cta">Explore List <i class="fa-solid fa-arrow-right"></i></span>
+                  </div>
+                </a>
+              `;
+            }).join('')}
+          </div>
+        `;
+        const newsletter = document.querySelector('.newsletter-section');
+        const footer = document.querySelector('.footer');
+        const anchor = newsletter || footer;
+        if (anchor && anchor.parentNode) {
+          anchor.parentNode.insertBefore(relSec, anchor);
+        }
+        relSec.addEventListener('click', (e) => {
+          const card = e.target.closest('.related-card');
+          if (card && typeof gtag === 'function') {
+            gtag('event', 'related_card_click', {
+              'from_article': articleSlug,
+              'to_article': card.dataset.relatedSlug || ''
+            });
+          }
+        });
+      }
+    }
+  }
+
+  function buildSearchItems() {
+    const prefix = getLocalePrefix();
+    const items = [];
+    if (typeof cars !== 'undefined' && Array.isArray(cars)) {
+      cars.forEach(c => {
+        items.push({
+          type: 'car',
+          rank: c.rank,
+          title: '#' + c.rank + ' ' + c.name,
+          sub: c.maker + ' · ' + c.hp,
+          badge: 'Hypercar',
+          icon: 'fa-car',
+          href: '#car-' + c.rank,
+          searchText: (c.name + ' ' + c.maker + ' ' + c.engine + ' hypercar car').toLowerCase()
+        });
+      });
+    }
+    if (typeof articleMetadata === 'object') {
+      Object.keys(articleMetadata).forEach(slug => {
+        const m = articleMetadata[slug];
+        items.push({
+          type: 'article',
+          title: m.title,
+          sub: m.badge + ' · 10 Ranked',
+          badge: m.badge,
+          icon: m.icon,
+          img: m.img,
+          href: prefix + '/articles/' + slug + '.html',
+          searchText: (m.title + ' ' + m.badge + ' ' + m.categoryKey + ' ' + slug.replace(/-/g, ' ')).toLowerCase()
+        });
+      });
+    }
+    return items;
+  }
+
+  function renderSearchResults(containerEl, query, items) {
+    const q = (query || '').trim().toLowerCase();
+    const matches = q
+      ? items.filter(it => it.searchText.includes(q))
+      : items.filter(it => it.type === 'article').slice(0, 6);
+
+    if (!matches.length) {
+      containerEl.innerHTML = '<div class="search-empty"><i class="fa-solid fa-magnifying-glass"></i> No rankings found for "<strong>' + escapeHtml(query) + '</strong>"</div>';
+      return [];
+    }
+
+    containerEl.innerHTML = matches.slice(0, 8).map((it, idx) => `
+      <a href="${escapeHtml(it.href)}" class="search-result-item${idx === 0 ? ' active' : ''}" data-result-type="${it.type}" data-result-rank="${it.rank || ''}">
+        ${it.img
+          ? `<img src="${it.img}" alt="" class="search-result-thumb" loading="lazy" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">`
+          : `<span class="search-result-icon"><i class="fa-solid ${it.icon}"></i></span>`}
+        <div class="search-result-info">
+          <div class="search-result-title">${escapeHtml(it.title)}</div>
+          <div class="search-result-sub">${escapeHtml(it.sub)}</div>
+        </div>
+        <i class="fa-solid fa-arrow-right search-result-arrow"></i>
+      </a>
+    `).join('');
+    return matches.slice(0, 8);
+  }
+
+  function initGlobalSearch() {
+    const allItems = buildSearchItems();
+    const navRight = document.querySelector('.nav .nav-right');
+    const inlineForm = document.getElementById('siteSearchForm');
+    const inlineInput = document.getElementById('searchInput');
+
+    // Quick Search Modal (used on article/showcase/static pages & via '/' shortcut)
+    let modal = null;
+    let modalInput = null;
+    let modalResults = null;
+
+    function ensureQuickModal() {
+      if (modal) return modal;
+      modal = document.createElement('div');
+      modal.id = 'quickSearchModal';
+      modal.className = 'quick-search-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'Search Top 10 rankings');
+      modal.innerHTML = `
+        <div class="quick-search-dialog">
+          <div class="quick-search-header">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="quickSearchInput" placeholder="Search Top 10 lists, cars, tech, movies..." autocomplete="off" aria-label="Search rankings">
+            <button type="button" id="quickSearchClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="quick-search-hint">Popular rankings &middot; Use ↑↓ and Enter &middot; Esc to close</div>
+          <div class="quick-search-results" id="quickSearchResults"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modalInput = modal.querySelector('#quickSearchInput');
+      modalResults = modal.querySelector('#quickSearchResults');
+
+      let searchTrackTimer = null;
+      modalInput.addEventListener('input', () => {
+        const q = modalInput.value;
+        renderSearchResults(modalResults, q, allItems);
+        clearTimeout(searchTrackTimer);
+        if (q.trim().length >= 2 && typeof gtag === 'function') {
+          searchTrackTimer = setTimeout(() => {
+            gtag('event', 'instant_search_query', { 'search_term': q.trim(), 'source': 'modal' });
+          }, 800);
+        }
+      });
+
+      modalInput.addEventListener('keydown', (e) => handleSearchKeyNav(e, modalResults, closeQuickModal));
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('#quickSearchClose')) {
+          closeQuickModal();
+          return;
+        }
+        const item = e.target.closest('.search-result-item');
+        if (item) {
+          handleResultSelect(item, closeQuickModal);
+        }
+      });
+      return modal;
+    }
+
+    function openQuickModal() {
+      ensureQuickModal();
+      renderSearchResults(modalResults, modalInput.value, allItems);
+      modal.classList.add('open');
+      setTimeout(() => modalInput.focus(), 40);
+    }
+
+    function closeQuickModal() {
+      if (modal) modal.classList.remove('open');
+    }
+
+    function handleResultSelect(itemEl, closeFn) {
+      if (itemEl.dataset.resultType === 'car' && itemEl.dataset.resultRank) {
+        const sec = document.getElementById('car-' + itemEl.dataset.resultRank);
+        if (sec) {
+          sec.style.display = '';
+          sec.scrollIntoView({ behavior: 'smooth' });
+        }
+        if (closeFn) closeFn();
+      }
+    }
+
+    function handleSearchKeyNav(e, resultsEl, closeFn) {
+      const links = Array.from(resultsEl.querySelectorAll('.search-result-item'));
+      if (!links.length) return;
+      const activeIdx = links.findIndex(el => el.classList.contains('active'));
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const next = activeIdx < links.length - 1 ? activeIdx + 1 : 0;
+        links.forEach((el, i) => el.classList.toggle('active', i === next));
+        links[next].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prev = activeIdx > 0 ? activeIdx - 1 : links.length - 1;
+        links.forEach((el, i) => el.classList.toggle('active', i === prev));
+        links[prev].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        const target = links[activeIdx >= 0 ? activeIdx : 0];
+        if (target) {
+          e.preventDefault();
+          if (target.dataset.resultType === 'car') {
+            handleResultSelect(target, closeFn);
+          } else {
+            window.location.href = target.href;
+          }
+        }
+      }
+    }
+
+    // Add live dropdown under homepage inline search input
+    if (inlineForm && inlineInput) {
+      const dropdown = document.createElement('div');
+      dropdown.id = 'searchDropdown';
+      dropdown.className = 'search-dropdown';
+      inlineForm.appendChild(dropdown);
+
+      function updateInlineDropdown() {
+        const q = inlineInput.value;
+        if (!q.trim()) {
+          dropdown.classList.remove('open');
+          return;
+        }
+        renderSearchResults(dropdown, q, allItems);
+        dropdown.classList.add('open');
+      }
+
+      inlineInput.addEventListener('input', updateInlineDropdown);
+      inlineInput.addEventListener('focus', () => {
+        if (inlineInput.value.trim()) updateInlineDropdown();
+      });
+      inlineInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dropdown.classList.remove('open');
+          inlineInput.blur();
+          return;
+        }
+        handleSearchKeyNav(e, dropdown, () => dropdown.classList.remove('open'));
+      });
+      dropdown.addEventListener('click', (e) => {
+        const item = e.target.closest('.search-result-item');
+        if (item && item.dataset.resultType === 'car') {
+          e.preventDefault();
+          handleResultSelect(item, () => dropdown.classList.remove('open'));
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!inlineForm.contains(e.target)) dropdown.classList.remove('open');
+      });
+    } else if (navRight && !document.getElementById('navSearchTrigger')) {
+      // Inject compact search trigger button on article/showcase/static pages
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.id = 'navSearchTrigger';
+      trigger.className = 'nav-search-trigger';
+      trigger.setAttribute('aria-label', 'Search Top 10 rankings (/)');
+      trigger.title = 'Search rankings (/)';
+      trigger.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i>';
+      trigger.addEventListener('click', openQuickModal);
+      navRight.insertBefore(trigger, navRight.firstChild);
+    }
+
+    // Global '/' shortcut to open/focus search, and Escape to close modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+        closeQuickModal();
+        return;
+      }
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      if (document.body.classList.contains('mobile-menu-open')) return;
+      e.preventDefault();
+      if (inlineInput && window.innerWidth > 768) {
+        inlineInput.focus();
+      } else {
+        openQuickModal();
+      }
+    });
+  }
+
+  function initLightboxNav() {
+    const lightbox = document.getElementById('imageLightbox');
+    if (!lightbox || lightbox.querySelector('#lightboxPrev')) return;
+    const lightboxImg = lightbox.querySelector('.lightbox-img');
+    if (!lightboxImg) return;
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.id = 'lightboxPrev';
+    prevBtn.className = 'lightbox-nav prev';
+    prevBtn.setAttribute('aria-label', 'Previous image');
+    prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.id = 'lightboxNext';
+    nextBtn.className = 'lightbox-nav next';
+    nextBtn.setAttribute('aria-label', 'Next image');
+    nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+
+    const counter = document.createElement('div');
+    counter.id = 'lightboxCounter';
+    counter.className = 'lightbox-counter';
+
+    lightbox.appendChild(prevBtn);
+    lightbox.appendChild(nextBtn);
+    lightbox.appendChild(counter);
+
+    let activeImages = [];
+    let activeIdx = 0;
+
+    function syncActiveSet() {
+      const currentSrc = lightboxImg.currentSrc || lightboxImg.src;
+      const galleries = Array.from(document.querySelectorAll('.bento-gallery'));
+      for (const g of galleries) {
+        const imgs = Array.from(g.querySelectorAll('img'));
+        const idx = imgs.findIndex(im => im.src === currentSrc || im.currentSrc === currentSrc);
+        if (idx >= 0) {
+          activeImages = imgs;
+          activeIdx = idx;
+          counter.textContent = (activeIdx + 1) + ' / ' + activeImages.length;
+          return;
+        }
+      }
+    }
+
+    function step(dir) {
+      if (!activeImages.length) syncActiveSet();
+      if (!activeImages.length) return;
+      activeIdx = (activeIdx + dir + activeImages.length) % activeImages.length;
+      const target = activeImages[activeIdx];
+      lightboxImg.src = target.src;
+      lightboxImg.alt = target.alt;
+      counter.textContent = (activeIdx + 1) + ' / ' + activeImages.length;
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.bento-item.hero img')) {
+        setTimeout(syncActiveSet, 20);
+      }
+    });
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+  }
+
+  // 6. Batch 3 Differentiators: Side-by-Side Compare Modal & Editorial vs Community Sort Toggle
+  function parseMetricNumber(raw) {
+    if (!raw) return null;
+    const s = String(raw).replace(/,/g, '');
+    const dollarMatch = s.match(/^\$\s*([\d.]+)\s*([MK]?)/i);
+    if (dollarMatch) {
+      const n = parseFloat(dollarMatch[1]);
+      const mult = dollarMatch[2].toUpperCase() === 'M' ? 1e6 : dollarMatch[2].toUpperCase() === 'K' ? 1e3 : 1;
+      return isNaN(n) ? null : n * mult;
+    }
+    const numMatch = s.match(/([\d.]+)/);
+    return numMatch ? parseFloat(numMatch[1]) : null;
+  }
+
+  function metricDirection(label) {
+    const l = (label || '').toLowerCase();
+    if (l.includes('0-60') || l.includes('0-100') || l.includes('0-124') || l.includes('0-200') ||
+        l.includes('quarter') || l.includes('weight') || l.includes('gewicht') || l.includes('poids') ||
+        l.includes('peso') || l.includes('price') || l.includes('prix') || l.includes('preis') ||
+        l.includes('precio') || l.includes('prezzo')) {
+      return 'lower';
+    }
+    if (l.includes('horse') || l.includes('power') || l.includes('leistung') || l.includes('puissance') ||
+        l.includes('potencia') || l.includes('potenza') || l.includes('speed') || l.includes('vmax') ||
+        l.includes('vitesse') || l.includes('velocidad') || l.includes('velocità') ||
+        l.includes('torque') || l.includes('range') || l.includes('reichweite') || l.includes('rayon') ||
+        l.includes('alcance') || l.includes('autonomia') || l.includes('length') || l.includes('länge') ||
+        l.includes('longueur') || l.includes('eslora') || l.includes('lunghezza') || l.includes('guests') ||
+        l.includes('battery') || l.includes('range') || l.includes('passengers') || l.includes('seats')) {
+      return 'higher';
+    }
+    return null;
+  }
+
+  function buildCompareItems() {
+    if (typeof cars !== 'undefined' && Array.isArray(cars) && cars.length) {
+      return cars.map(c => {
+        const specs = [
+          { label: t('estPrice'), display: convertUnit(c.price), raw: c.price }
+        ];
+        (c.details || []).forEach(d => {
+          specs.push({ label: convertLabel(d.label), display: convertUnit(d.val), raw: d.val });
+        });
+        return {
+          name: c.name,
+          rank: c.rank,
+          img: IMAGEKIT_CDN + '/cars/' + c.folder + '/front.webp' + THUMB_TRANSFORM,
+          specs
+        };
+      });
+    }
+    const showcaseCards = Array.from(document.querySelectorAll('.showcase-card'));
+    if (showcaseCards.length) {
+      return showcaseCards.map((card, idx) => {
+        const h2 = card.querySelector('h2');
+        const heroImg = card.querySelector('.bento-item.hero img, img');
+        const specs = Array.from(card.querySelectorAll('.spec-pill')).map(pill => {
+          const lbl = pill.querySelector('.label');
+          const val = pill.querySelector('.val');
+          return {
+            label: lbl ? lbl.textContent.trim() : '',
+            display: val ? val.textContent.trim() : '',
+            raw: val ? val.textContent.trim() : ''
+          };
+        }).filter(s => s.label && s.display);
+        return {
+          name: h2 ? h2.textContent.trim() : ('#' + (idx + 1)),
+          rank: idx + 1,
+          img: heroImg ? (heroImg.getAttribute('src') || heroImg.src) : '/covers/default-thumb.svg',
+          specs
+        };
+      });
+    }
+    return [];
+  }
+
+  function initCompareFeature() {
+    const showcaseCards = document.querySelectorAll('.showcase-card');
+    if (showcaseCards.length) {
+      showcaseCards.forEach((card, idx) => {
+        const cardTop = card.querySelector('.card-top');
+        if (cardTop && !cardTop.querySelector('.compare-trigger-btn')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'compare-trigger-btn showcase-compare-btn';
+          btn.dataset.compareIdx = String(idx);
+          btn.setAttribute('aria-label', t('compare'));
+          btn.title = t('compare');
+          btn.innerHTML = '<i class="fa-solid fa-code-compare"></i>';
+          cardTop.appendChild(btn);
+        }
+      });
+    }
+
+    let modal = null;
+    function ensureCompareModal(items) {
+      if (modal) return modal;
+      modal = document.createElement('div');
+      modal.id = 'compareModal';
+      modal.className = 'compare-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', t('compareTitle'));
+
+      const optsHtml = items.map((it, idx) => `<option value="${idx}">#${it.rank} ${escapeHtml(it.name)}</option>`).join('');
+      modal.innerHTML = `
+        <div class="compare-dialog">
+          <div class="compare-header">
+            <h3><i class="fa-solid fa-code-compare"></i> ${escapeHtml(t('compareTitle'))}</h3>
+            <button type="button" class="compare-close" id="compareClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="compare-pickers">
+            <select id="compareSelectA" aria-label="First item">${optsHtml}</select>
+            <span class="compare-vs">VS</span>
+            <select id="compareSelectB" aria-label="Second item">${optsHtml}</select>
+          </div>
+          <div class="compare-preview-row" id="comparePreviewRow"></div>
+          <div class="compare-table" id="compareTable"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const selA = modal.querySelector('#compareSelectA');
+      const selB = modal.querySelector('#compareSelectB');
+      selA.addEventListener('change', () => { renderCompare(items, parseInt(selA.value, 10), parseInt(selB.value, 10)); });
+      selB.addEventListener('change', () => { renderCompare(items, parseInt(selA.value, 10), parseInt(selB.value, 10)); });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('#compareClose')) {
+          modal.classList.remove('open');
+          document.body.classList.remove('compare-open');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+          modal.classList.remove('open');
+          document.body.classList.remove('compare-open');
+        }
+      });
+      return modal;
+    }
+
+    function renderCompare(items, idxA, idxB) {
+      if (!modal) return;
+      const a = items[idxA];
+      const b = items[idxB];
+      if (!a || !b) return;
+      const previewRow = modal.querySelector('#comparePreviewRow');
+      previewRow.innerHTML = `
+        <div class="compare-hero-card">
+          <img src="${a.img}" alt="${escapeHtml(a.name)}" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
+          <div class="compare-hero-name">#${a.rank} ${escapeHtml(a.name)}</div>
+        </div>
+        <div class="compare-hero-card">
+          <img src="${b.img}" alt="${escapeHtml(b.name)}" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
+          <div class="compare-hero-name">#${b.rank} ${escapeHtml(b.name)}</div>
+        </div>
+      `;
+
+      const labels = [];
+      const seen = new Set();
+      a.specs.concat(b.specs).forEach(s => {
+        if (s.label && !seen.has(s.label)) {
+          seen.add(s.label);
+          labels.push(s.label);
+        }
+      });
+
+      const table = modal.querySelector('#compareTable');
+      table.innerHTML = labels.map(lbl => {
+        const sa = a.specs.find(s => s.label === lbl);
+        const sb = b.specs.find(s => s.label === lbl);
+        const va = sa ? sa.display : '—';
+        const vb = sb ? sb.display : '—';
+        let winA = false, winB = false;
+        const dir = metricDirection(lbl);
+        if (dir && sa && sb) {
+          const na = parseMetricNumber(sa.raw);
+          const nb = parseMetricNumber(sb.raw);
+          if (na !== null && nb !== null && na !== nb) {
+            if (dir === 'higher') { winA = na > nb; winB = nb > na; }
+            else { winA = na < nb; winB = nb < na; }
+          }
+        }
+        return `
+          <div class="compare-row">
+            <div class="compare-cell a${winA ? ' win' : ''}">${escapeHtml(va)}${winA ? ` <span class="win-badge">${escapeHtml(t('winner'))}</span>` : ''}</div>
+            <div class="compare-label">${escapeHtml(lbl)}</div>
+            <div class="compare-cell b${winB ? ' win' : ''}">${escapeHtml(vb)}${winB ? ` <span class="win-badge">${escapeHtml(t('winner'))}</span>` : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.compare-trigger-btn');
+      if (!trigger) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const items = buildCompareItems();
+      if (items.length < 2) return;
+      const specOverlayEl = document.getElementById('specOverlay');
+      if (specOverlayEl && specOverlayEl.classList.contains('open')) {
+        specOverlayEl.classList.remove('open');
+        document.body.classList.remove('spec-open');
+      }
+      const idxA = Math.max(0, Math.min(items.length - 1, parseInt(trigger.dataset.compareIdx || '0', 10) || 0));
+      const idxB = idxA === 0 ? 1 : 0;
+      ensureCompareModal(items);
+      modal.querySelector('#compareSelectA').value = String(idxA);
+      modal.querySelector('#compareSelectB').value = String(idxB);
+      renderCompare(items, idxA, idxB);
+      modal.classList.add('open');
+      document.body.classList.add('compare-open');
+      if (typeof gtag === 'function') {
+        gtag('event', 'compare_open', { 'item_a': items[idxA].name, 'item_b': items[idxB].name });
+      }
+    });
+  }
+
+  function initRankingSortToggle() {
+    let activeSorter = null;
+    window.refreshActiveSort = function() {
+      if (typeof activeSorter === 'function') activeSorter();
+    };
+
+    function getVotesFromEl(el) {
+      const countEl = el.querySelector('.vote-count');
+      return countEl ? (parseInt(countEl.textContent, 10) || 0) : 0;
+    }
+
+    // A) Homepage .recent-posts card grid sort toggle
+    const filterBar = document.getElementById('categoryFilterBar');
+    const cardGrid = document.querySelector('.recent-posts .card-grid');
+    if (filterBar && cardGrid && !filterBar.querySelector('.sort-toggle')) {
+      const cards = Array.from(cardGrid.querySelectorAll('.card'));
+      cards.forEach((c, i) => { c.dataset.origOrder = String(i); });
+
+      const toggleWrap = document.createElement('div');
+      toggleWrap.className = 'sort-toggle';
+      toggleWrap.innerHTML = `
+        <button type="button" class="sort-pill active" data-sort="editorial"><i class="fa-solid fa-list-ol"></i> ${escapeHtml(t('editorial'))}</button>
+        <button type="button" class="sort-pill" data-sort="votes"><i class="fa-solid fa-fire"></i> ${escapeHtml(t('mostLiked'))}</button>
+      `;
+      filterBar.appendChild(toggleWrap);
+
+      let mode = 'editorial';
+      function applyCardSort() {
+        const list = Array.from(cardGrid.querySelectorAll('.card'));
+        list.sort((a, b) => {
+          if (mode === 'votes') {
+            const diff = getVotesFromEl(b) - getVotesFromEl(a);
+            if (diff !== 0) return diff;
+          }
+          return (parseInt(a.dataset.origOrder, 10) || 0) - (parseInt(b.dataset.origOrder, 10) || 0);
+        });
+        list.forEach(el => cardGrid.appendChild(el));
+      }
+      activeSorter = applyCardSort;
+
+      toggleWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sort-pill');
+        if (!btn) return;
+        mode = btn.dataset.sort;
+        toggleWrap.querySelectorAll('.sort-pill').forEach(p => p.classList.toggle('active', p === btn));
+        applyCardSort();
+        if (typeof gtag === 'function') gtag('event', 'ranking_sort_toggle', { 'scope': 'homepage_grid', 'mode': mode });
+      });
+    }
+
+    // B) Showcase (.showcase-feed) or Standard Article (.rank-list) sort toggle
+    const feed = document.querySelector('.showcase-feed') || document.querySelector('.rank-list');
+    if (feed && !document.querySelector('.rank-sort-bar')) {
+      const isShowcase = feed.classList.contains('showcase-feed');
+      const items = Array.from(feed.querySelectorAll(isShowcase ? ':scope > .showcase-card' : ':scope > li'));
+      if (items.length < 2) return;
+      items.forEach((el, i) => { el.dataset.origOrder = String(i); });
+
+      const sortBar = document.createElement('div');
+      sortBar.className = 'rank-sort-bar';
+      sortBar.innerHTML = `
+        <div class="sort-toggle">
+          <button type="button" class="sort-pill active" data-sort="editorial"><i class="fa-solid fa-list-ol"></i> ${escapeHtml(t('editorial'))}</button>
+          <button type="button" class="sort-pill" data-sort="votes"><i class="fa-solid fa-fire"></i> ${escapeHtml(t('community'))}</button>
+        </div>
+      `;
+      const jumpBar = document.querySelector('.rank-jump-bar');
+      const anchor = (!isShowcase && jumpBar) ? jumpBar : feed;
+      anchor.parentNode.insertBefore(sortBar, anchor);
+
+      let mode = 'editorial';
+      function applyItemSort() {
+        const list = Array.from(feed.querySelectorAll(isShowcase ? ':scope > .showcase-card' : ':scope > li'));
+        list.sort((a, b) => {
+          if (mode === 'votes') {
+            const diff = getVotesFromEl(b) - getVotesFromEl(a);
+            if (diff !== 0) return diff;
+          }
+          return (parseInt(a.dataset.origOrder, 10) || 0) - (parseInt(b.dataset.origOrder, 10) || 0);
+        });
+        list.forEach((el, newIdx) => {
+          feed.appendChild(el);
+          let badge = el.querySelector('.community-rank-badge');
+          if (mode === 'votes') {
+            const origRank = (parseInt(el.dataset.origOrder, 10) || 0) + 1;
+            if (!badge) {
+              badge = document.createElement('span');
+              badge.className = 'community-rank-badge';
+              const target = isShowcase ? (el.querySelector('.card-top') || el) : el;
+              target.insertBefore(badge, target.firstChild);
+            }
+            badge.innerHTML = `<i class="fa-solid fa-fire"></i> #${newIdx + 1} · ${escapeHtml(t('origRank'))} #${origRank}`;
+          } else if (badge) {
+            badge.remove();
+          }
+        });
+      }
+      activeSorter = applyItemSort;
+
+      sortBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sort-pill');
+        if (!btn) return;
+        mode = btn.dataset.sort;
+        sortBar.querySelectorAll('.sort-pill').forEach(p => p.classList.toggle('active', p === btn));
+        applyItemSort();
+        if (typeof gtag === 'function') gtag('event', 'ranking_sort_toggle', { 'scope': isShowcase ? 'showcase' : 'article', 'mode': mode });
+      });
+    }
+  }
+
   // Initialize once DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
+      initReadingProgress();
+      initArticleEnhancements();
+      initCompareFeature();
+      initRankingSortToggle();
+      initGlobalSearch();
+      initLightboxNav();
       initVoting();
       initNewsletter();
       initInstantPrefetch();
       initServiceWorker();
     });
   } else {
+    initReadingProgress();
+    initArticleEnhancements();
+    initCompareFeature();
+    initRankingSortToggle();
+    initGlobalSearch();
+    initLightboxNav();
     initVoting();
     initNewsletter();
     initInstantPrefetch();

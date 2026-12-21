@@ -97,7 +97,7 @@ headTailHtml: |-
   <nav class="nav" aria-label="Site navigation">
     <div class="nav-left">
       <div class="logo-wrap">
-        <a href="/" class="logo">TOP<span style="color:var(--accent)">10</span></a>
+        <a href="/ja/" class="logo">TOP<span style="color:var(--accent)">10</span></a>
         <span class="region-badge" id="regionBadge"></span>
       </div>
       <div class="nav-pages">
@@ -141,6 +141,26 @@ headTailHtml: |-
     </div>
   </nav>
 
+  <div class="category-quick-bar" id="categoryQuickBar" aria-label="Quick category selector">
+    <div class="quick-bar-track">
+      <a href="#car-1" class="quick-pill active" data-pill-category="cars">
+        <i class="fa-solid fa-car"></i> <span>ハイパーカー (10)</span>
+      </a>
+      <a href="/ja/articles/top-10-sports-bikes-2026.html" class="quick-pill" data-pill-category="bikes">
+        <i class="fa-solid fa-motorcycle"></i> <span>スポーツバイク</span>
+      </a>
+      <a href="/ja/articles/top-10-luxury-yachts.html" class="quick-pill" data-pill-category="yachts">
+        <i class="fa-solid fa-ship"></i> <span>高級ヨット</span>
+      </a>
+      <a href="/ja/articles/top-10-airplanes.html" class="quick-pill" data-pill-category="airplanes">
+        <i class="fa-solid fa-plane"></i> <span>航空</span>
+      </a>
+      <a href="#recentPosts" class="quick-pill jump-all" id="jumpToArticlesPill">
+        <i class="fa-solid fa-compass"></i> <span>全20+ランキング ▾</span>
+      </a>
+    </div>
+  </div>
+
   <button class="specs-fab" id="specsFabBtn" aria-label="仕様を開く">
     <i class="fas fa-list"></i> &nbsp;スペック
   </button>
@@ -156,6 +176,48 @@ headTailHtml: |-
   </div>
 
   <nav class="side-nav" id="sideNav" aria-label="Car navigation"></nav>
+
+  <div class="trending-preview-tray" id="trendingPreviewTray">
+    <div class="tray-header">
+      <span class="tray-title"><i class="fa-solid fa-fire-flame-curved"></i> Top10のおすすめ</span>
+      <div class="tray-header-actions">
+        <a href="#recentPosts" class="tray-view-all">全20件を見る ▾</a>
+        <button class="tray-close-btn" id="trayCloseBtn" aria-label="Close recommendations">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <div class="tray-cards">
+      <a href="/ja/articles/top-10-sports-bikes-2026.html" class="tray-card">
+        <img src="https://ik.imagekit.io/toptenpicker/bikes/ducati-panigale-v4-r/angle1.webp" alt="スポーツバイク" loading="lazy" onerror="this.onerror=null; this.src='/covers/default-thumb.svg';">
+        <div class="tray-card-info">
+          <span class="tray-badge">スポーツバイク</span>
+          <h4>Ducati Panigale V4 R</h4>
+        </div>
+      </a>
+      <a href="/ja/articles/top-10-luxury-yachts.html" class="tray-card">
+        <img src="https://ik.imagekit.io/toptenpicker/yachts/rev-ocean/angle1.webp" alt="高級ヨット" loading="lazy" onerror="this.onerror=null; this.src='/covers/default-thumb.svg';">
+        <div class="tray-card-info">
+          <span class="tray-badge">高級ヨット</span>
+          <h4>REV Ocean 183m</h4>
+        </div>
+      </a>
+      <a href="/ja/articles/top-10-airplanes.html" class="tray-card">
+        <img src="https://ik.imagekit.io/toptenpicker/airplanes/bombardier-global-8000/angle1.webp" alt="プライベートジェット" loading="lazy" onerror="this.onerror=null; this.src='/covers/default-thumb.svg';">
+        <div class="tray-card-info">
+          <span class="tray-badge">プライベートジェット</span>
+          <h4>Bombardier Global 8000</h4>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <a href="#recentPosts" class="explore-dock-btn" id="exploreDockBtn" aria-label="20+ランキングを見る">
+    <span class="dock-pulse"></span>
+    <i class="fa-solid fa-layer-group"></i>
+    <span class="dock-text">20+ランキングを見る</span>
+    <i class="fa-solid fa-arrow-down-long"></i>
+  </a>
 
   <div class="scroll-hint" id="scrollHint">
     <div class="text">Scroll</div>
@@ -288,7 +350,7 @@ headTailHtml: |-
       <div class="newsletter-card">
         <div class="newsletter-glow"></div>
         <div class="newsletter-inner">
-          <div class="newsletter-badge"><i class="fa-solid fa-sparkles"></i> STAY AHEAD</div>
+          <div class="newsletter-badge"><i class="fa-solid fa-star"></i> STAY AHEAD</div>
           <h3 class="newsletter-title">Get the World's Best Top 10 Lists</h3>
           <p class="newsletter-sub">Join thousands of enthusiasts. Receive our curated rankings, deep-dive specs, and exclusive editorial analysis directly in your inbox.</p>
           <form class="newsletter-form">

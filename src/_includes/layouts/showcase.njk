@@ -27,7 +27,7 @@ layout: layouts/base.njk
       <div class="newsletter-card">
         <div class="newsletter-glow"></div>
         <div class="newsletter-inner">
-          <div class="newsletter-badge"><i class="fa-solid fa-sparkles"></i> STAY AHEAD</div>
+          <div class="newsletter-badge"><i class="fa-solid fa-star"></i> STAY AHEAD</div>
           <h3 class="newsletter-title">Get the World's Best Top 10 Lists</h3>
           <p class="newsletter-sub">Join thousands of enthusiasts. Receive our curated rankings, deep-dive specs, and exclusive editorial analysis directly in your inbox.</p>
           <form class="newsletter-form">
@@ -203,6 +203,12 @@ layout: layouts/base.njk
 
         node.addEventListener('click', function(e) {
           e.preventDefault();
+          if (typeof gtag === 'function') {
+            gtag('event', 'showcase_dock_click', {
+              'showcase_type': dock.dataset.showcase || 'bikes',
+              'rank_position': rankNum
+            });
+          }
           node.classList.add('revving');
           setTimeout(function() { node.classList.remove('revving'); }, 350);
           card.scrollIntoView({ behavior: 'smooth' });
