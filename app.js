@@ -2680,11 +2680,11 @@ setTimeout(() => {
       .catch(() => {});
   }
 
-  // 8. Razorpay Direct Monetization Links (hydrates /advertise.html & optional footer Support button from /data/monetization.json)
+  // 8. Razorpay Direct Monetization Links (hydrates /advertise.html & header Support button from /data/monetization.json)
   function initMonetizationLinks() {
     const slotBtns = document.querySelectorAll('[data-rzp-slot]');
-    const footerEl = document.querySelector('.footer, .site-footer');
-    if (!slotBtns.length && !footerEl) return;
+    const navRight = document.querySelector('.nav .nav-right');
+    if (!slotBtns.length && !navRight) return;
 
     function isSafeUrl(u) {
       return typeof u === 'string' && u.startsWith('https://');
@@ -2708,20 +2708,20 @@ setTimeout(() => {
         });
       });
 
-      if (isSafeUrl(cfg.supportUrl) && footerEl && !document.getElementById('supportTop10Btn')) {
+      if (isSafeUrl(cfg.supportUrl) && navRight && !document.getElementById('supportTop10Btn')) {
         const sup = document.createElement('a');
         sup.id = 'supportTop10Btn';
-        sup.className = 'support-pill-link';
+        sup.className = 'nav-support-btn';
         sup.href = cfg.supportUrl;
         sup.target = '_blank';
         sup.rel = 'noopener noreferrer';
-        sup.innerHTML = '<i class="fa-solid fa-mug-hot"></i> Support Top10';
+        sup.setAttribute('aria-label', 'Support Top10');
+        sup.title = 'Support Top10';
+        sup.innerHTML = '<i class="fa-solid fa-mug-hot"></i> <span>Support</span>';
         sup.addEventListener('click', () => {
           if (typeof gtag === 'function') gtag('event', 'razorpay_cta_click', { 'slot': 'supportUrl', 'configured': true });
         });
-        const extra = footerEl.querySelector('.footer-extra-links, .footer-links');
-        if (extra && extra.parentNode) extra.parentNode.insertBefore(sup, extra.nextSibling);
-        else footerEl.appendChild(sup);
+        navRight.insertBefore(sup, navRight.firstChild);
       }
     }
 

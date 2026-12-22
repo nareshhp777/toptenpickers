@@ -3648,16 +3648,16 @@ html[dir="rtl"] .nav-pages {
       .site-footer {
         background: rgba(6, 8, 15, 0.95);
         border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 60px 24px 30px;
+        padding: 44px 24px 96px;
         font-family: 'Inter', sans-serif;
         color: rgba(255, 255, 255, 0.5);
         scroll-snap-align: start;
       }
       .footer-top {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
-        gap: 40px;
+        gap: 32px;
         max-width: 1100px;
         margin: 0 auto;
       }
@@ -3685,8 +3685,11 @@ html[dir="rtl"] .nav-pages {
       }
       .footer-links {
         display: flex;
-        flex-direction: column;
-        gap: 10px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px 24px;
         list-style: none;
         padding: 0;
         margin: 0;
@@ -3699,30 +3702,33 @@ html[dir="rtl"] .nav-pages {
         text-transform: uppercase;
         color: rgba(255, 255, 255, 0.5);
         text-decoration: none;
+        white-space: nowrap;
         transition: color 0.3s ease;
       }
       .footer-links a:hover { color: var(--accent2); }
       .footer-bottom {
         max-width: 1100px;
-        margin: 40px auto 0;
-        padding-top: 20px;
+        margin: 28px auto 0;
+        padding-top: 18px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         text-align: center;
         font-size: 0.72rem;
         letter-spacing: 1px;
         color: rgba(255, 255, 255, 0.35);
       }
-      @media (max-width: 640px) {
-        .site-footer { padding: 40px 20px 24px; }
+      @media (max-width: 768px) {
+        .site-footer { padding: 36px 20px 104px; }
         .footer-top {
           flex-direction: column;
           align-items: center;
           text-align: center;
-          gap: 28px;
+          gap: 22px;
         }
         .footer-links {
           flex-direction: row;
-          gap: 20px;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 12px 18px;
           text-align: center;
         }
       }
@@ -7546,26 +7552,59 @@ a.btn, a.btn:hover, a.btn:visited, a.btn:focus {
   color: var(--accent2, #ff9a3c);
   margin-right: 6px;
 }
-.support-pill-link {
+.nav-support-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  margin: 10px 0 8px;
-  padding: 6px 14px;
+  height: 36px;
+  padding: 0 14px;
   border-radius: 999px;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #fff;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  color: #ffffff !important;
   background: rgba(255, 154, 60, 0.16);
-  border: 1px solid rgba(255, 154, 60, 0.4);
+  border: 1px solid rgba(255, 154, 60, 0.45);
   text-decoration: none;
-  transition: all 0.2s ease;
+  flex-shrink: 0;
+  transition: all 0.25s var(--ease);
 }
-.support-pill-link:hover {
+.nav-support-btn i {
+  color: var(--accent2, #ff9a3c);
+}
+.nav-support-btn:hover {
   background: linear-gradient(135deg, var(--accent, #ff4d4d), var(--accent2, #ff9a3c));
   border-color: transparent;
-  color: #fff;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 111, 0, 0.35);
+}
+.nav-support-btn:hover i {
+  color: #ffffff;
+}
+html.light-theme .nav-support-btn {
+  color: #c2410c !important;
+  background: rgba(255, 154, 60, 0.12);
+  border-color: rgba(234, 88, 12, 0.38);
+}
+html.light-theme .nav-support-btn i {
+  color: #ea580c;
+}
+html.light-theme .nav-support-btn:hover,
+html.light-theme .nav-support-btn:hover i {
+  color: #ffffff !important;
+}
+@media (max-width: 768px) {
+  .nav-support-btn {
+    width: 36px;
+    padding: 0;
+  }
+  .nav-support-btn span {
+    display: none;
+  }
 }
 
 html.light-theme .pricing-card {
@@ -7586,8 +7625,6 @@ html.light-theme .pricing-footnote {
   border-color: rgba(15, 23, 42, 0.08);
   color: #475569;
 }
-html.light-theme .support-pill-link { color: #c2410c; }
-html.light-theme .support-pill-link:hover { color: #fff; }
 
 @media (max-width: 768px) {
   .pricing-grid {
