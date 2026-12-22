@@ -3,7 +3,7 @@
  * Enables offline viewing, instant image switching, and stale-while-revalidate caching.
  */
 
-const SHELL_CACHE = 'top10-shell-v7';
+const SHELL_CACHE = 'top10-shell-v8';
 const MEDIA_CACHE = 'top10-media-v1';
 const MAX_MEDIA_ENTRIES = 80;
 
@@ -112,7 +112,22 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Strategy C: Static Assets (CSS, JS, Fonts, Covers — Stale-While-Revalidate)
+  // Strategy C: Static Assets (Network-First for same-origin CSS/JS so deploys take effect immediately; SWR for fonts/icons/covers)
+  if (url.origin === self.location.origin && (url.pathname.endsWith('.css') || url.pathname.endsWith('.js'))) {
+    event.respondWith(
+      fetch(req)
+        .then(networkResponse => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(SHELL_CACHE).then(cache => cache.put(req, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
   if (url.origin === self.location.origin || url.hostname.includes('cdnjs.cloudflare.com')) {
     event.respondWith(
       caches.match(req).then(cached => {

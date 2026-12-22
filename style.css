@@ -311,21 +311,24 @@ strong { color: #e8edf5; }
 }
 .form-group textarea { min-height: 140px; resize: vertical; }
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 0.65rem;
-  letter-spacing: 1.5px;
+  font-size: 0.74rem;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  padding: 10px 28px;
+  padding: 12px 26px;
   border-radius: 30px;
   border: none;
   background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: #fff;
+  color: #ffffff !important;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.3s var(--ease);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,77,77,0.3); }
+.btn:hover { transform: translateY(-2px); color: #ffffff !important; box-shadow: 0 8px 30px rgba(255,77,77,0.3); }
 
 /* Recent posts section on homepage */
 .recent-posts {
@@ -7429,11 +7432,14 @@ html.light-theme .key-takeaways h3 { color: #0f172a; }
 html.light-theme .key-takeaways ul { color: #334155; }
 
 /* Razorpay Pricing Grid & Support Pill */
+.content:has(.pricing-grid) {
+  max-width: 960px;
+}
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 24px 0 18px;
+  gap: 18px;
+  margin: 26px 0 20px;
 }
 .pricing-card {
   position: relative;
@@ -7522,6 +7528,11 @@ html.light-theme .key-takeaways ul { color: #334155; }
   width: 100%;
   text-align: center;
   justify-content: center;
+  margin-top: auto;
+}
+a.btn, a.btn:hover, a.btn:visited, a.btn:focus {
+  color: #ffffff !important;
+  text-decoration: none;
 }
 .pricing-footnote {
   font-size: 0.78rem;
