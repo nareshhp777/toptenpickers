@@ -7427,3 +7427,159 @@ html.light-theme .key-takeaways {
 }
 html.light-theme .key-takeaways h3 { color: #0f172a; }
 html.light-theme .key-takeaways ul { color: #334155; }
+
+/* Razorpay Pricing Grid & Support Pill */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 18px;
+}
+.pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg, rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 22px 18px;
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 154, 60, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+.pricing-card.featured {
+  border-color: rgba(255, 154, 60, 0.6);
+  background: linear-gradient(160deg, rgba(255, 77, 77, 0.1), rgba(255, 154, 60, 0.06));
+}
+.pricing-popular {
+  position: absolute;
+  top: -11px;
+  right: 16px;
+  background: linear-gradient(135deg, var(--accent, #ff4d4d), var(--accent2, #ff9a3c));
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.pricing-tier {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent2, #ff9a3c);
+}
+.pricing-price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 8px 0;
+}
+.pricing-price small {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(232, 237, 245, 0.62);
+}
+.pricing-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+.pricing-features {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  flex: 1;
+}
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pricing-features i {
+  color: #4ade80;
+  margin-top: 3px;
+  font-size: 0.72rem;
+}
+.pricing-features code {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.pricing-btn {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
+.pricing-footnote {
+  font-size: 0.78rem;
+  color: rgba(232, 237, 245, 0.65);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.pricing-footnote i {
+  color: var(--accent2, #ff9a3c);
+  margin-right: 6px;
+}
+.support-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 154, 60, 0.16);
+  border: 1px solid rgba(255, 154, 60, 0.4);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.support-pill-link:hover {
+  background: linear-gradient(135deg, var(--accent, #ff4d4d), var(--accent2, #ff9a3c));
+  border-color: transparent;
+  color: #fff;
+}
+
+html.light-theme .pricing-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+html.light-theme .pricing-card.featured {
+  background: linear-gradient(160deg, rgba(255, 77, 77, 0.06), rgba(255, 154, 60, 0.06));
+  border-color: rgba(255, 154, 60, 0.65);
+}
+html.light-theme .pricing-price { color: #0f172a; }
+html.light-theme .pricing-price small { color: #475569; }
+html.light-theme .pricing-features code { background: #f1f5f9; color: #0f172a; }
+html.light-theme .pricing-features i { color: #16a34a; }
+html.light-theme .pricing-footnote {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #475569;
+}
+html.light-theme .support-pill-link { color: #c2410c; }
+html.light-theme .support-pill-link:hover { color: #fff; }
+
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}

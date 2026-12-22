@@ -2680,6 +2680,74 @@ setTimeout(() => {
       .catch(() => {});
   }
 
+  // 8. Razorpay Direct Monetization Links (hydrates /advertise.html & optional footer Support button from /data/monetization.json)
+  function initMonetizationLinks() {
+    const slotBtns = document.querySelectorAll('[data-rzp-slot]');
+    const footerEl = document.querySelector('.footer, .site-footer');
+    if (!slotBtns.length && !footerEl) return;
+
+    function isSafeUrl(u) {
+      return typeof u === 'string' && u.startsWith('https://');
+    }
+
+    function applyMonetization(cfg) {
+      if (!cfg || typeof cfg !== 'object') return;
+      slotBtns.forEach(btn => {
+        const key = btn.dataset.rzpSlot;
+        const url = cfg[key];
+        const configured = isSafeUrl(url);
+        if (configured) {
+          btn.href = url;
+          btn.target = '_blank';
+          btn.rel = 'noopener noreferrer';
+        }
+        btn.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', 'razorpay_cta_click', { 'slot': key, 'configured': configured });
+          }
+        });
+      });
+
+      if (isSafeUrl(cfg.supportUrl) && footerEl && !document.getElementById('supportTop10Btn')) {
+        const sup = document.createElement('a');
+        sup.id = 'supportTop10Btn';
+        sup.className = 'support-pill-link';
+        sup.href = cfg.supportUrl;
+        sup.target = '_blank';
+        sup.rel = 'noopener noreferrer';
+        sup.innerHTML = '<i class="fa-solid fa-mug-hot"></i> Support Top10';
+        sup.addEventListener('click', () => {
+          if (typeof gtag === 'function') gtag('event', 'razorpay_cta_click', { 'slot': 'supportUrl', 'configured': true });
+        });
+        const extra = footerEl.querySelector('.footer-extra-links, .footer-links');
+        if (extra && extra.parentNode) extra.parentNode.insertBefore(sup, extra.nextSibling);
+        else footerEl.appendChild(sup);
+      }
+    }
+
+    try {
+      const cached = sessionStorage.getItem('top10_monetization_v1');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Date.now() - parsed.ts < 5 * 60 * 1000) {
+          applyMonetization(parsed.data);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    fetch('/data/monetization.json')
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!data) return;
+        try {
+          sessionStorage.setItem('top10_monetization_v1', JSON.stringify({ data, ts: Date.now() }));
+        } catch (e) {}
+        applyMonetization(data);
+      })
+      .catch(() => {});
+  }
+
   // Initialize once DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
@@ -2688,6 +2756,7 @@ setTimeout(() => {
       initCompareFeature();
       initRankingSortToggle();
       initAffiliateCTAs();
+      initMonetizationLinks();
       initGlobalSearch();
       initLightboxNav();
       initVoting();
@@ -2701,6 +2770,7 @@ setTimeout(() => {
     initCompareFeature();
     initRankingSortToggle();
     initAffiliateCTAs();
+    initMonetizationLinks();
     initGlobalSearch();
     initLightboxNav();
     initVoting();

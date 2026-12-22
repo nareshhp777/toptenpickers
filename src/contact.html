@@ -157,6 +157,14 @@ mobileMenuHtml: |-
             }
           });
         });
+
+        // Prefill subject from query parameter (e.g., from /advertise.html pricing cards)
+        try {
+          const subjectParam = new URLSearchParams(window.location.search).get('subject');
+          if (subjectParam) {
+            document.getElementById('subject').value = subjectParam;
+          }
+        } catch (e) {}
       </script>
       <div class="contact-direct-email">
         <a href="mailto:nareshhp777@gmail.com">
