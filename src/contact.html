@@ -158,7 +158,7 @@ mobileMenuHtml: |-
           });
         });
 
-        // Prefill subject from query parameter (e.g., from /advertise.html pricing cards)
+        // Prefill subject from query parameter if provided
         try {
           const subjectParam = new URLSearchParams(window.location.search).get('subject');
           if (subjectParam) {

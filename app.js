@@ -2680,11 +2680,10 @@ setTimeout(() => {
       .catch(() => {});
   }
 
-  // 8. Razorpay Direct Monetization Links (hydrates /advertise.html & header Support button from /data/monetization.json)
+  // 8. Support / Buy Me a Coffee Header Button (loaded from /data/monetization.json)
   function initMonetizationLinks() {
-    const slotBtns = document.querySelectorAll('[data-rzp-slot]');
     const navRight = document.querySelector('.nav .nav-right');
-    if (!slotBtns.length && !navRight) return;
+    if (!navRight) return;
 
     function isSafeUrl(u) {
       return typeof u === 'string' && u.startsWith('https://');
@@ -2692,23 +2691,7 @@ setTimeout(() => {
 
     function applyMonetization(cfg) {
       if (!cfg || typeof cfg !== 'object') return;
-      slotBtns.forEach(btn => {
-        const key = btn.dataset.rzpSlot;
-        const url = cfg[key];
-        const configured = isSafeUrl(url);
-        if (configured) {
-          btn.href = url;
-          btn.target = '_blank';
-          btn.rel = 'noopener noreferrer';
-        }
-        btn.addEventListener('click', () => {
-          if (typeof gtag === 'function') {
-            gtag('event', 'razorpay_cta_click', { 'slot': key, 'configured': configured });
-          }
-        });
-      });
-
-      if (isSafeUrl(cfg.supportUrl) && navRight && !document.getElementById('supportTop10Btn')) {
+      if (isSafeUrl(cfg.supportUrl) && !document.getElementById('supportTop10Btn')) {
         const sup = document.createElement('a');
         sup.id = 'supportTop10Btn';
         sup.className = 'nav-support-btn';
@@ -2719,7 +2702,7 @@ setTimeout(() => {
         sup.title = 'Support Top10';
         sup.innerHTML = '<i class="fa-solid fa-mug-hot"></i> <span>Support</span>';
         sup.addEventListener('click', () => {
-          if (typeof gtag === 'function') gtag('event', 'razorpay_cta_click', { 'slot': 'supportUrl', 'configured': true });
+          if (typeof gtag === 'function') gtag('event', 'support_btn_click', { 'destination': cfg.supportUrl });
         });
         navRight.insertBefore(sup, navRight.firstChild);
       }
