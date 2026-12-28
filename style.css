@@ -7571,10 +7571,11 @@ html.light-theme a.share-pill-btn.jump-pill-btn:hover {
   padding: 0 13px;
 }
 
-/* Homepage Article Card Thumbnail Top-Right Floating Pill */
+/* Homepage Article Card Thumbnail Bottom-Right Floating Pill (keeps top-right "10 Ranked" badge clear) */
 .card-thumb-wrap .card-vote-btn {
   position: absolute;
-  top: 12px;
+  top: auto;
+  bottom: 12px;
   right: 12px;
   z-index: 5;
   height: 34px;

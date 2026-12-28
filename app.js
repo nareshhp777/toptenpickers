@@ -1180,7 +1180,7 @@
         `;
       }
 
-      // Promote card Like button to top-right floating pill over thumbnail with visible label
+      // Promote card Like button to bottom-right floating pill over thumbnail (keeps top-right "10 Ranked" badge visible)
       const thumbWrap = card.querySelector('.card-thumb-wrap');
       const cardVoteBtn = card.querySelector('.card-vote-btn');
       if (thumbWrap && cardVoteBtn) {
