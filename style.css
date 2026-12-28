@@ -5953,26 +5953,29 @@ html.light-theme .vote-btn:hover,
 
 html.light-theme .vote-btn.voted,
 .light-theme .vote-btn.voted {
-  background: #ffe4e6;
-  border-color: #e11d48;
-  color: #9f1239;
-  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.12);
+  background: linear-gradient(135deg, #ff3366, #e11d48) !important;
+  border-color: #ff3366 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(255, 51, 102, 0.38) !important;
+}
+
+html.light-theme .vote-btn.voted:hover,
+.light-theme .vote-btn.voted:hover {
+  background: linear-gradient(135deg, #e11d48, #be123c) !important;
+  border-color: #e11d48 !important;
 }
 
 html.light-theme .vote-btn.voted .vote-heart,
-.light-theme .vote-btn.voted .vote-heart {
-  color: #e11d48;
-}
-
+.light-theme .vote-btn.voted .vote-heart,
 html.light-theme .vote-btn.voted .vote-text,
 .light-theme .vote-btn.voted .vote-text {
-  color: #be123c;
+  color: #ffffff !important;
 }
 
 html.light-theme .vote-btn.voted .vote-count,
 .light-theme .vote-btn.voted .vote-count {
-  background: #e11d48;
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
 }
 
 /* --- Contact Page Styles & Theme Compatibility --- */
@@ -7432,5 +7435,387 @@ html.light-theme .nav-support-btn:hover i {
   }
   .nav-support-btn span {
     display: none;
+  }
+}
+
+/* ============================================================================
+ * Option B — High-Visibility Like System, Vertical Social Rail,
+ * Thumbnail Floating Like Pill, Car Top-Row Like & +1 Burst Animation
+ * ============================================================================ */
+
+@keyframes voteGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.36); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 51, 102, 0); }
+}
+@keyframes votePlusOne {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -36px) scale(1.2); }
+}
+
+/* Clear Binary Vote States: Neutral + Hollow Outline = NOT Liked | Solid Crimson + Solid White = ALREADY Liked */
+.vote-btn {
+  position: relative;
+  height: 36px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 0.74rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e8edf5;
+  animation: none;
+  box-shadow: none;
+}
+.vote-btn .vote-heart {
+  font-size: 0.88rem;
+  color: #e8edf5;
+  filter: none;
+  animation: none;
+}
+.vote-btn .vote-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.6px;
+  color: #e8edf5;
+}
+.vote-btn .vote-count {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(232, 237, 245, 0.85);
+}
+.vote-btn .vote-count[data-zero="true"] {
+  display: none;
+}
+.vote-btn:not(.voted):hover {
+  background: rgba(255, 51, 102, 0.12);
+  border-color: rgba(255, 51, 102, 0.6);
+  color: #ff6b8f;
+  box-shadow: 0 4px 14px rgba(255, 51, 102, 0.22);
+}
+.vote-btn:not(.voted):hover .vote-heart,
+.vote-btn:not(.voted):hover .vote-text {
+  color: #ff6b8f;
+}
+.vote-btn.voted {
+  animation: none;
+  background: linear-gradient(135deg, #ff3366, #e11d48);
+  border-color: #ff3366;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(255, 51, 102, 0.4);
+}
+.vote-btn.voted .vote-heart,
+.vote-btn.voted .vote-text,
+.vote-btn.voted .vote-count {
+  color: #ffffff !important;
+}
+.vote-btn.voted .vote-count {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+.vote-btn.voted:hover {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: #e11d48;
+  color: #ffffff;
+}
+/* Ensure crisp white text on Start at #1 orange CTA */
+a.share-pill-btn.jump-pill-btn,
+a.share-pill-btn.jump-pill-btn:hover,
+a.share-pill-btn.jump-pill-btn:visited,
+html.light-theme a.share-pill-btn.jump-pill-btn,
+html.light-theme a.share-pill-btn.jump-pill-btn:hover {
+  color: #ffffff !important;
+}
+.vote-plus-one {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #ff3366;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 20;
+  animation: votePlusOne 0.75s ease-out forwards;
+}
+
+/* Hero & End-of-Article Like CTA */
+.hero-like-btn {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 0.76rem;
+}
+.end-like-card {
+  margin: 34px 0 10px;
+  padding: 24px 20px;
+  border-radius: 18px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(255, 51, 102, 0.12), rgba(255, 154, 60, 0.06));
+  border: 1px solid rgba(255, 51, 102, 0.35);
+}
+.end-like-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.12rem;
+  color: #fff;
+}
+.end-like-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Homepage Car Top-Row Like Pill (no 0.55s delay!) */
+.car-top-vote-btn {
+  height: 36px;
+  padding: 0 13px;
+}
+
+/* Homepage Article Card Thumbnail Top-Right Floating Pill */
+.card-thumb-wrap .card-vote-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  height: 34px;
+  padding: 0 12px;
+  background: rgba(8, 12, 24, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.card-thumb-wrap .card-vote-btn.voted {
+  background: linear-gradient(135deg, #ff3366, #e11d48);
+  border-color: #ff3366;
+}
+html[dir="rtl"] .card-thumb-wrap .card-vote-btn {
+  right: auto;
+  left: 12px;
+}
+
+/* Option B — Fixed Left Vertical Social Rail (Desktop) */
+.article-social-rail {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+html[dir="rtl"] .article-social-rail {
+  left: auto;
+  right: 24px;
+}
+body.spec-open .article-social-rail,
+body.compare-open .article-social-rail,
+body.mobile-menu-open .article-social-rail {
+  opacity: 0;
+  pointer-events: none;
+}
+.social-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.social-rail-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: rgba(232, 237, 245, 0.72);
+  transition: color 0.2s ease;
+}
+.social-rail-item.is-liked .social-rail-label {
+  color: #ff4d73;
+  font-weight: 800;
+}
+.article-social-rail .rail-like-btn {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 50%;
+  line-height: 1;
+  background: rgba(12, 16, 30, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.article-social-rail .rail-like-btn .vote-heart {
+  font-size: 1.05rem;
+  line-height: 1;
+  margin: 0;
+  display: block;
+}
+.article-social-rail .rail-like-btn .vote-text {
+  display: none;
+}
+.article-social-rail .rail-like-btn .vote-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  background: transparent !important;
+  color: rgba(232, 237, 245, 0.85);
+}
+.article-social-rail .rail-like-btn.voted {
+  background: linear-gradient(135deg, #ff3366, #e11d48);
+  border-color: #ff3366;
+}
+.article-social-rail .rail-like-btn.voted .vote-count {
+  color: #ffffff !important;
+}
+.rail-action-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 16, 30, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #e8edf5;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.rail-action-btn:hover {
+  border-color: var(--accent2, #ff9a3c);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.rail-btn-text {
+  display: none;
+}
+
+/* Light Theme Overrides for Binary Vote States & Option B Rail */
+html.light-theme .vote-btn:not(.voted),
+.light-theme .vote-btn:not(.voted) {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+html.light-theme .vote-btn:not(.voted) .vote-heart,
+.light-theme .vote-btn:not(.voted) .vote-heart {
+  color: #334155;
+  filter: none;
+}
+html.light-theme .vote-btn:not(.voted) .vote-text,
+.light-theme .vote-btn:not(.voted) .vote-text {
+  color: #0f172a;
+}
+html.light-theme .vote-btn:not(.voted) .vote-count,
+.light-theme .vote-btn:not(.voted) .vote-count {
+  background: #f1f5f9;
+  color: #475569;
+}
+html.light-theme .vote-btn:not(.voted):hover,
+.light-theme .vote-btn:not(.voted):hover {
+  background: rgba(255, 51, 102, 0.08);
+  border-color: rgba(225, 29, 72, 0.55);
+  color: #be123c;
+}
+html.light-theme .vote-btn:not(.voted):hover .vote-heart,
+html.light-theme .vote-btn:not(.voted):hover .vote-text {
+  color: #be123c;
+}
+html.light-theme .card-thumb-wrap .card-vote-btn:not(.voted) {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+html.light-theme .end-like-card h3 {
+  color: #0f172a;
+}
+html.light-theme .social-rail-label {
+  color: #475569;
+}
+html.light-theme .social-rail-item.is-liked .social-rail-label {
+  color: #e11d48;
+}
+html.light-theme .article-social-rail .rail-like-btn:not(.voted),
+html.light-theme .rail-action-btn {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+html.light-theme .article-social-rail .rail-like-btn:not(.voted) .vote-count {
+  color: #475569;
+}
+html.light-theme .article-social-rail .rail-like-btn.voted {
+  background: linear-gradient(135deg, #ff3366, #e11d48);
+  border-color: #ff3366;
+  color: #ffffff;
+}
+
+/* Mobile (≤ 960px): Collapse Vertical Rail into Sleek Bottom Pill Bar */
+@media (max-width: 960px) {
+  .article-social-rail {
+    top: auto;
+    left: 50%;
+    right: auto;
+    bottom: 18px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(10, 14, 26, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+  html[dir="rtl"] .article-social-rail {
+    right: auto;
+    left: 50%;
+  }
+  .social-rail-label {
+    display: none;
+  }
+  .article-social-rail .rail-like-btn {
+    width: auto;
+    height: 38px;
+    padding: 0 14px;
+    flex-direction: row;
+    gap: 6px;
+    border-radius: 999px;
+  }
+  .article-social-rail .rail-like-btn .vote-text {
+    display: inline;
+  }
+  .rail-action-btn {
+    width: auto;
+    height: 38px;
+    padding: 0 13px;
+    gap: 6px;
+    border-radius: 999px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .rail-btn-text {
+    display: inline;
+  }
+  body.has-social-rail .footer {
+    padding-bottom: 84px;
+  }
+  html.light-theme .article-social-rail {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
   }
 }

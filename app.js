@@ -67,16 +67,16 @@
 
     // Localized UI strings for dynamically rendered widgets across all 10 locales
     const UI_STRINGS = {
-      en: { readMore:'Read More', showLess:'Show Less', estPrice:'Est. Price', like:'Like', liked:'Liked', readList:'Read List', ranked:'10 Ranked', compare:'Compare', compareTitle:'Side-by-Side Compare', editorial:'Editorial', mostLiked:'Most Liked', community:'Community Ranked', winner:'Best', tie:'Tie', origRank:'Editorial' },
-      es: { readMore:'Leer más', showLess:'Ver menos', estPrice:'Precio Est.', like:'Me gusta', liked:'Gustado', readList:'Ver lista', ranked:'10 Clasificados', compare:'Comparar', compareTitle:'Comparación lado a lado', editorial:'Editorial', mostLiked:'Más votados', community:'Ranking comunidad', winner:'Mejor', tie:'Empate', origRank:'Editorial' },
-      de: { readMore:'Mehr lesen', showLess:'Weniger', estPrice:'Ca. Preis', like:'Gefällt mir', liked:'Geliked', readList:'Liste öffnen', ranked:'10 Rankings', compare:'Vergleichen', compareTitle:'Direktvergleich', editorial:'Redaktion', mostLiked:'Beliebteste', community:'Community-Ranking', winner:'Bester', tie:'Gleich', origRank:'Redaktion' },
-      fr: { readMore:'Lire plus', showLess:'Réduire', estPrice:'Prix est.', like:'J’aime', liked:'Aimé', readList:'Voir la liste', ranked:'10 Classés', compare:'Comparer', compareTitle:'Comparatif côte à côte', editorial:'Éditorial', mostLiked:'Les plus aimés', community:'Classement communauté', winner:'Meilleur', tie:'Égalité', origRank:'Éditorial' },
-      ja: { readMore:'続きを読む', showLess:'閉じる', estPrice:'推定価格', like:'いいね', liked:'いいね済', readList:'リストを見る', ranked:'トップ10', compare:'比較', compareTitle:'スペック比較', editorial:'編集部', mostLiked:'人気順', community:'コミュニティ順位', winner:'優位', tie:'同値', origRank:'編集部' },
-      pt: { readMore:'Ler mais', showLess:'Mostrar menos', estPrice:'Preço est.', like:'Curtir', liked:'Curtido', readList:'Ver lista', ranked:'10 Ranqueados', compare:'Comparar', compareTitle:'Comparação lado a lado', editorial:'Editorial', mostLiked:'Mais curtidos', community:'Ranking comunidade', winner:'Melhor', tie:'Empate', origRank:'Editorial' },
-      hi: { readMore:'और पढ़ें', showLess:'कम दिखाएं', estPrice:'अनुमानित कीमत', like:'पसंद', liked:'पसंद किया', readList:'सूची देखें', ranked:'10 रैंक किए गए', compare:'तुलना करें', compareTitle:'सीधी तुलना', editorial:'संपादकीय', mostLiked:'सबसे पसंदीदा', community:'समुदाय रैंकिंग', winner:'सर्वश्रेष्ठ', tie:'बराबर', origRank:'संपादकीय' },
-      ar: { readMore:'اقرأ المزيد', showLess:'إخفاء', estPrice:'السعر التقديري', like:'أعجبني', liked:'تم الإعجاب', readList:'عرض القائمة', ranked:'10 مصنفة', compare:'قارن', compareTitle:'مقارنة جنباً إلى جنب', editorial:'التحريري', mostLiked:'الأكثر إعجاباً', community:'تصنيف المجتمع', winner:'الأفضل', tie:'تعادل', origRank:'التحريري' },
-      ko: { readMore:'더 보기', showLess:'접기', estPrice:'예상 가격', like:'좋아요', liked:'좋아요 완료', readList:'목록 보기', ranked:'10개 순위', compare:'비교', compareTitle:'스펙 비교', editorial:'에디토리얼', mostLiked:'인기순', community:'커뮤니티 순위', winner:'우세', tie:'동일', origRank:'에디토리얼' },
-      it: { readMore:'Leggi di più', showLess:'Mostra meno', estPrice:'Prezzo st.', like:'Mi piace', liked:'Piaciuto', readList:'Apri lista', ranked:'10 Classificati', compare:'Confronta', compareTitle:'Confronto fianco a fianco', editorial:'Editoriale', mostLiked:'Più votati', community:'Classifica community', winner:'Migliore', tie:'Parità', origRank:'Editoriale' }
+      en: { readMore:'Read More', showLess:'Show Less', estPrice:'Est. Price', like:'Like', liked:'Liked', likeList:'Like this List', enjoyedList:'Enjoyed this Top 10?', share:'Share', top:'Top', copyLink:'Copy Link', likedToast:'Thanks for liking!', readList:'Read List', ranked:'10 Ranked', compare:'Compare', compareTitle:'Side-by-Side Compare', editorial:'Editorial', mostLiked:'Most Liked', community:'Community Ranked', winner:'Best', tie:'Tie', origRank:'Editorial' },
+      es: { readMore:'Leer más', showLess:'Ver menos', estPrice:'Precio Est.', like:'Me gusta', liked:'Gustado', likeList:'Me gusta esta lista', enjoyedList:'¿Te gustó este Top 10?', share:'Compartir', top:'Arriba', copyLink:'Copiar enlace', likedToast:'¡Gracias por tu voto!', readList:'Ver lista', ranked:'10 Clasificados', compare:'Comparar', compareTitle:'Comparación lado a lado', editorial:'Editorial', mostLiked:'Más votados', community:'Ranking comunidad', winner:'Mejor', tie:'Empate', origRank:'Editorial' },
+      de: { readMore:'Mehr lesen', showLess:'Weniger', estPrice:'Ca. Preis', like:'Gefällt mir', liked:'Geliked', likeList:'Liste liken', enjoyedList:'Gefiel dir diese Top 10?', share:'Teilen', top:'Oben', copyLink:'Link kopieren', likedToast:'Danke für dein Like!', readList:'Liste öffnen', ranked:'10 Rankings', compare:'Vergleichen', compareTitle:'Direktvergleich', editorial:'Redaktion', mostLiked:'Beliebteste', community:'Community-Ranking', winner:'Bester', tie:'Gleich', origRank:'Redaktion' },
+      fr: { readMore:'Lire plus', showLess:'Réduire', estPrice:'Prix est.', like:'J’aime', liked:'Aimé', likeList:'Aimer cette liste', enjoyedList:'Vous avez aimé ce Top 10 ?', share:'Partager', top:'Haut', copyLink:'Copier le lien', likedToast:'Merci pour votre j’aime !', readList:'Voir la liste', ranked:'10 Classés', compare:'Comparer', compareTitle:'Comparatif côte à côte', editorial:'Éditorial', mostLiked:'Les plus aimés', community:'Classement communauté', winner:'Meilleur', tie:'Égalité', origRank:'Éditorial' },
+      ja: { readMore:'続きを読む', showLess:'閉じる', estPrice:'推定価格', like:'いいね', liked:'いいね済', likeList:'このリストにいいね', enjoyedList:'このTop10はいかがでしたか？', share:'共有', top:'トップ', copyLink:'リンクをコピー', likedToast:'いいねありがとうございます！', readList:'リストを見る', ranked:'トップ10', compare:'比較', compareTitle:'スペック比較', editorial:'編集部', mostLiked:'人気順', community:'コミュニティ順位', winner:'優位', tie:'同値', origRank:'編集部' },
+      pt: { readMore:'Ler mais', showLess:'Mostrar menos', estPrice:'Preço est.', like:'Curtir', liked:'Curtido', likeList:'Curtir esta lista', enjoyedList:'Curtiu este Top 10?', share:'Compartilhar', top:'Topo', copyLink:'Copiar link', likedToast:'Obrigado pela curtida!', readList:'Ver lista', ranked:'10 Ranqueados', compare:'Comparar', compareTitle:'Comparação lado a lado', editorial:'Editorial', mostLiked:'Mais curtidos', community:'Ranking comunidade', winner:'Melhor', tie:'Empate', origRank:'Editorial' },
+      hi: { readMore:'और पढ़ें', showLess:'कम दिखाएं', estPrice:'अनुमानित कीमत', like:'पसंद', liked:'पसंद किया', likeList:'इस सूची को लाइक करें', enjoyedList:'क्या यह टॉप 10 पसंद आया?', share:'शेयर', top:'ऊपर', copyLink:'लिंक कॉपी करें', likedToast:'लाइक करने के लिए धन्यवाद!', readList:'सूची देखें', ranked:'10 रैंक किए गए', compare:'तुलना करें', compareTitle:'सीधी तुलना', editorial:'संपादकीय', mostLiked:'सबसे पसंदीदा', community:'समुदाय रैंकिंग', winner:'सर्वश्रेष्ठ', tie:'बराबर', origRank:'संपादकीय' },
+      ar: { readMore:'اقرأ المزيد', showLess:'إخفاء', estPrice:'السعر التقديري', like:'أعجبني', liked:'تم الإعجاب', likeList:'أعجبني هذه القائمة', enjoyedList:'هل أعجبتك قائمة التوب 10؟', share:'مشاركة', top:'أعلى', copyLink:'نسخ الرابط', likedToast:'شكراً لإعجابك!', readList:'عرض القائمة', ranked:'10 مصنفة', compare:'قارن', compareTitle:'مقارنة جنباً إلى جنب', editorial:'التحريري', mostLiked:'الأكثر إعجاباً', community:'تصنيف المجتمع', winner:'الأفضل', tie:'تعادل', origRank:'التحريري' },
+      ko: { readMore:'더 보기', showLess:'접기', estPrice:'예상 가격', like:'좋아요', liked:'좋아요 완료', likeList:'이 목록 좋아요', enjoyedList:'이 Top 10 어떠셨나요?', share:'공유', top:'위로', copyLink:'링크 복사', likedToast:'좋아요 감사합니다!', readList:'목록 보기', ranked:'10개 순위', compare:'비교', compareTitle:'스펙 비교', editorial:'에디토리얼', mostLiked:'인기순', community:'커뮤니티 순위', winner:'우세', tie:'동일', origRank:'에디토리얼' },
+      it: { readMore:'Leggi di più', showLess:'Mostra meno', estPrice:'Prezzo st.', like:'Mi piace', liked:'Piaciuto', likeList:'Metti Mi piace', enjoyedList:'Ti è piaciuta questa Top 10?', share:'Condividi', top:'Su', copyLink:'Copia link', likedToast:'Grazie per il Mi piace!', readList:'Apri lista', ranked:'10 Classificati', compare:'Confronta', compareTitle:'Confronto fianco a fianco', editorial:'Editoriale', mostLiked:'Più votati', community:'Classifica community', winner:'Migliore', tie:'Parità', origRank:'Editoriale' }
     };
     function t(key) {
       const lc = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
@@ -410,9 +410,16 @@
                 <span class="rank-badge">#${c.rank}</span>
                 <span class="maker-tag">${escapeHtml(c.maker)}</span>
               </div>
-              <button class="inline-specs-btn" data-rank="${c.rank}" aria-label="View Full Specs">
-                <i class="fas fa-list"></i> <span>Specs</span>
-              </button>
+              <div class="top-row-actions">
+                <button class="vote-btn car-top-vote-btn" data-category="cars" data-item="${c.folder}" aria-label="Like ${escapeHtml(c.name)}">
+                  <i class="fa-regular fa-heart vote-heart"></i>
+                  <span class="vote-text">${escapeHtml(t('like'))}</span>
+                  <span class="vote-count" data-zero="true">0</span>
+                </button>
+                <button class="inline-specs-btn" data-rank="${c.rank}" aria-label="View Full Specs">
+                  <i class="fas fa-list"></i> <span>Specs</span>
+                </button>
+              </div>
             </div>
             <div class="name-row">
               <h2>${escapeHtml(c.name)}</h2>
@@ -434,11 +441,6 @@
               <button class="expand-btn" aria-label="Toggle details">
                 <span class="expand-text">${escapeHtml(t('readMore'))}</span>
                 <i class="fas fa-chevron-down"></i>
-              </button>
-              <button class="vote-btn" data-category="cars" data-item="${c.folder}" aria-label="Vote for ${escapeHtml(c.name)}">
-                <i class="fa-solid fa-heart vote-heart"></i>
-                <span class="vote-text">${escapeHtml(t('like'))}</span>
-                <span class="vote-count">0</span>
               </button>
               <button class="compare-trigger-btn" data-compare-idx="${c.rank - 1}" aria-label="${escapeHtml(t('compare'))} ${escapeHtml(c.name)}">
                 <i class="fa-solid fa-code-compare"></i>
@@ -1169,12 +1171,31 @@
             <div class="card-action-bar">
               <span class="card-read-more">${escapeHtml(t('readList'))} <i class="fa-solid fa-arrow-right"></i></span>
               <button class="vote-btn card-vote-btn" data-category="articles" data-item="${slug}" aria-label="${escapeHtml(t('like'))}">
-                <i class="fa-solid fa-heart vote-heart"></i>
-                <span class="vote-count">0</span>
+                <i class="fa-regular fa-heart vote-heart"></i>
+                <span class="vote-text">${escapeHtml(t('like'))}</span>
+                <span class="vote-count" data-zero="true">0</span>
               </button>
             </div>
           </div>
         `;
+      }
+
+      // Promote card Like button to top-right floating pill over thumbnail with visible label
+      const thumbWrap = card.querySelector('.card-thumb-wrap');
+      const cardVoteBtn = card.querySelector('.card-vote-btn');
+      if (thumbWrap && cardVoteBtn) {
+        if (!cardVoteBtn.querySelector('.vote-text')) {
+          const heart = cardVoteBtn.querySelector('.vote-heart');
+          const txtSpan = document.createElement('span');
+          txtSpan.className = 'vote-text';
+          txtSpan.textContent = t('like');
+          if (heart && heart.nextSibling) {
+            cardVoteBtn.insertBefore(txtSpan, heart.nextSibling);
+          } else {
+            cardVoteBtn.appendChild(txtSpan);
+          }
+        }
+        thumbWrap.appendChild(cardVoteBtn);
       }
     });
 
@@ -1373,14 +1394,58 @@ setTimeout(() => {
     } catch (e) {}
   }
 
-  // 1. Community Voting Engine
+  // 1. Community Voting Engine (with smart zero-state, multi-button sync & +1 burst)
+  function syncVoteButtonVisual(btn, count, isVoted) {
+    const liked = Boolean(isVoted);
+    const safeCount = Math.max(0, parseInt(count, 10) || 0);
+    const countEl = btn.querySelector('.vote-count');
+    if (countEl) {
+      countEl.textContent = safeCount;
+      countEl.dataset.zero = safeCount === 0 ? 'true' : 'false';
+    }
+    btn.classList.toggle('voted', liked);
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    const txt = btn.querySelector('.vote-text');
+    if (txt) {
+      const defaultLbl = txt.dataset.defaultLabel || t('like');
+      txt.textContent = liked ? t('liked') : defaultLbl;
+    }
+    const icon = btn.querySelector('.vote-heart');
+    if (icon) {
+      icon.className = (liked ? 'fa-solid' : 'fa-regular') + ' fa-heart vote-heart';
+    }
+    // Sync caption label on Left Vertical Social Rail
+    const railItem = btn.closest('.social-rail-item');
+    if (railItem) {
+      railItem.classList.toggle('is-liked', liked);
+      const railLabel = railItem.querySelector('.social-rail-label');
+      if (railLabel) railLabel.textContent = liked ? t('liked') : t('like');
+    }
+  }
+
+  function spawnHeartBurst(btn) {
+    const plus = document.createElement('span');
+    plus.className = 'vote-plus-one';
+    plus.textContent = '+1';
+    btn.appendChild(plus);
+    setTimeout(() => plus.remove(), 750);
+  }
+
+  function syncAllMatchingVoteButtons(cat, item, count, isVoted) {
+    document.querySelectorAll('.vote-btn').forEach(b => {
+      if (b.dataset.category === cat && b.dataset.item === item) {
+        syncVoteButtonVisual(b, count, isVoted);
+      }
+    });
+  }
+
   function applyVotesToButtons(cat, votes) {
     const voteButtons = document.querySelectorAll('.vote-btn');
     voteButtons.forEach(btn => {
       if (btn.dataset.category === cat) {
         const count = votes[btn.dataset.item] || 0;
-        const countEl = btn.querySelector('.vote-count');
-        if (countEl) countEl.textContent = count;
+        const isVoted = Boolean(localStorage.getItem('voted_' + cat + '_' + btn.dataset.item));
+        syncVoteButtonVisual(btn, count, isVoted);
       }
     });
     if (typeof window.refreshActiveSort === 'function') {
@@ -1392,20 +1457,16 @@ setTimeout(() => {
     const voteButtons = document.querySelectorAll('.vote-btn');
     if (!voteButtons.length) return;
 
-    // Collect all unique categories on page
+    // Collect all unique categories on page & apply initial zero-state / saved state
     const categories = new Set();
     voteButtons.forEach(btn => {
       const cat = btn.dataset.category;
       const item = btn.dataset.item;
       if (cat) categories.add(cat);
-      // Restore user's vote state from localStorage
-      if (cat && item && localStorage.getItem('voted_' + cat + '_' + item)) {
-        btn.classList.add('voted');
-        const icon = btn.querySelector('.vote-heart');
-        if (icon) icon.className = 'fa-solid fa-heart vote-heart';
-        const txt = btn.querySelector('.vote-text');
-        if (txt) txt.textContent = t('liked');
-      }
+      const countEl = btn.querySelector('.vote-count');
+      const curCount = countEl ? (parseInt(countEl.textContent, 10) || 0) : 0;
+      const isVoted = Boolean(cat && item && localStorage.getItem('voted_' + cat + '_' + item));
+      syncVoteButtonVisual(btn, curCount, isVoted);
     });
 
     // Fetch live votes for each category with cache-first strategy
@@ -1453,17 +1514,16 @@ setTimeout(() => {
       return;
     }
 
-    // Optimistic UI update
+    // Optimistic UI update synced across ALL matching buttons on page
     const countEl = btn.querySelector('.vote-count');
     const current = parseInt(countEl ? countEl.textContent : '0', 10) || 0;
     const newCount = current + 1;
-    if (countEl) countEl.textContent = newCount;
-    btn.classList.add('voted');
-    const txt = btn.querySelector('.vote-text');
-    if (txt) txt.textContent = t('liked');
-    const icon = btn.querySelector('.vote-heart');
-    if (icon) icon.className = 'fa-solid fa-heart vote-heart';
     localStorage.setItem('voted_' + cat + '_' + item, '1');
+    syncAllMatchingVoteButtons(cat, item, newCount, true);
+    spawnHeartBurst(btn);
+    if (cat === 'articles' && typeof showToast === 'function') {
+      showToast(t('likedToast'));
+    }
     if (typeof gtag === 'function') {
       gtag('event', 'vote_cast', { 'category': cat, 'item_id': item });
     }
@@ -1485,7 +1545,7 @@ setTimeout(() => {
     .then(res => res.json())
     .then(resData => {
       if (resData && typeof resData.votes === 'number') {
-        if (countEl) countEl.textContent = resData.votes;
+        syncAllMatchingVoteButtons(cat, item, resData.votes, true);
         cachedVotes[item] = resData.votes;
         setCachedVotes(cat, cachedVotes);
       }
@@ -1741,11 +1801,17 @@ setTimeout(() => {
       shareBar.className = 'article-share-bar';
       const firstTarget = rankList ? '#rank-1' : (showcaseCards[0] && showcaseCards[0].id ? '#' + showcaseCards[0].id : '#');
       shareBar.innerHTML = `
+        ${articleSlug ? `
+        <button type="button" class="vote-btn hero-like-btn" data-category="articles" data-item="${escapeHtml(articleSlug)}" aria-label="${escapeHtml(t('likeList'))}">
+          <i class="fa-regular fa-heart vote-heart"></i>
+          <span class="vote-text" data-default-label="${escapeHtml(t('likeList'))}">${escapeHtml(t('likeList'))}</span>
+          <span class="vote-count" data-zero="true">0</span>
+        </button>` : ''}
         <button type="button" class="share-pill-btn" data-action="share-article">
-          <i class="fa-solid fa-share-nodes"></i> <span>Share List</span>
+          <i class="fa-solid fa-share-nodes"></i> <span>${escapeHtml(t('share'))}</span>
         </button>
         <button type="button" class="share-pill-btn" data-action="copy-article">
-          <i class="fa-solid fa-link"></i> <span>Copy Link</span>
+          <i class="fa-solid fa-link"></i> <span>${escapeHtml(t('copyLink'))}</span>
         </button>
         <a href="${firstTarget}" class="share-pill-btn jump-pill-btn" data-action="jump-first">
           <i class="fa-solid fa-arrow-down"></i> <span>Start at #1</span>
@@ -1775,6 +1841,77 @@ setTimeout(() => {
           }
         }
       });
+    }
+
+    // Option B — Fixed Left Vertical Social Rail (desktop) / Bottom Pill Bar (mobile)
+    if (articleSlug && !document.getElementById('articleSocialRail')) {
+      const rail = document.createElement('aside');
+      rail.id = 'articleSocialRail';
+      rail.className = 'article-social-rail';
+      rail.setAttribute('aria-label', 'Article actions');
+      rail.innerHTML = `
+        <div class="social-rail-item">
+          <button type="button" class="vote-btn rail-like-btn" data-category="articles" data-item="${escapeHtml(articleSlug)}" aria-label="${escapeHtml(t('likeList'))}">
+            <i class="fa-regular fa-heart vote-heart"></i>
+            <span class="vote-text">${escapeHtml(t('like'))}</span>
+            <span class="vote-count" data-zero="true">0</span>
+          </button>
+          <span class="social-rail-label">${escapeHtml(t('like'))}</span>
+        </div>
+        <div class="social-rail-item">
+          <button type="button" class="rail-action-btn" data-rail-action="share" aria-label="${escapeHtml(t('share'))}">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span class="rail-btn-text">${escapeHtml(t('share'))}</span>
+          </button>
+          <span class="social-rail-label">${escapeHtml(t('share'))}</span>
+        </div>
+        <div class="social-rail-item">
+          <button type="button" class="rail-action-btn" data-rail-action="top" aria-label="${escapeHtml(t('top'))}">
+            <i class="fa-solid fa-arrow-up"></i>
+            <span class="rail-btn-text">${escapeHtml(t('top'))}</span>
+          </button>
+          <span class="social-rail-label">${escapeHtml(t('top'))}</span>
+        </div>
+      `;
+      document.body.appendChild(rail);
+      document.body.classList.add('has-social-rail');
+
+      rail.addEventListener('click', (e) => {
+        if (e.target.closest('[data-rail-action="share"]')) {
+          copyOrShare(window.location.href.split('#')[0], document.title, 'social_rail');
+        } else if (e.target.closest('[data-rail-action="top"]')) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    // End-of-Article Like & Share prompt card right before Related Rankings
+    if (articleSlug && !document.querySelector('.end-like-card')) {
+      const endCard = document.createElement('section');
+      endCard.className = 'end-like-card';
+      endCard.setAttribute('aria-label', t('enjoyedList'));
+      endCard.innerHTML = `
+        <h3>${escapeHtml(t('enjoyedList'))}</h3>
+        <div class="end-like-actions">
+          <button type="button" class="vote-btn hero-like-btn" data-category="articles" data-item="${escapeHtml(articleSlug)}" aria-label="${escapeHtml(t('likeList'))}">
+            <i class="fa-regular fa-heart vote-heart"></i>
+            <span class="vote-text" data-default-label="${escapeHtml(t('likeList'))}">${escapeHtml(t('likeList'))}</span>
+            <span class="vote-count" data-zero="true">0</span>
+          </button>
+          <button type="button" class="share-pill-btn" data-action="end-copy">
+            <i class="fa-solid fa-link"></i> <span>${escapeHtml(t('copyLink'))}</span>
+          </button>
+        </div>
+      `;
+      const contentEl = document.querySelector('.page-wrap .content');
+      if (contentEl) {
+        contentEl.appendChild(endCard);
+        endCard.addEventListener('click', (e) => {
+          if (e.target.closest('[data-action="end-copy"]')) {
+            copyOrShare(window.location.href.split('#')[0], document.title, 'end_like_card');
+          }
+        });
+      }
     }
 
     // Standard article .rank-list enhancements: sticky #1-#10 jump bar, per-item Like & Share
@@ -1813,10 +1950,10 @@ setTimeout(() => {
             const actionRow = document.createElement('div');
             actionRow.className = 'item-action-row';
             actionRow.innerHTML = `
-              <button type="button" class="vote-btn item-vote-btn" data-category="${escapeHtml(articleSlug || 'articles')}" data-item="${escapeHtml(itemSlug)}" aria-label="Like ${escapeHtml(itemTitle)}">
-                <i class="fa-solid fa-heart vote-heart"></i>
-                <span class="vote-text">Like</span>
-                <span class="vote-count">0</span>
+              <button type="button" class="vote-btn item-vote-btn" data-category="${escapeHtml(articleSlug || 'articles')}" data-item="${escapeHtml(itemSlug)}" aria-label="${escapeHtml(t('like'))} #${rankNum} ${escapeHtml(itemTitle)}">
+                <i class="fa-regular fa-heart vote-heart"></i>
+                <span class="vote-text" data-default-label="${escapeHtml(t('like'))} #${rankNum}">${escapeHtml(t('like'))} #${rankNum}</span>
+                <span class="vote-count" data-zero="true">0</span>
               </button>
               <button type="button" class="item-share-btn" data-rank-id="rank-${rankNum}" data-item-title="${escapeHtml(itemTitle)}" aria-label="Copy link to #${rankNum}">
                 <i class="fa-solid fa-link"></i>
