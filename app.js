@@ -67,16 +67,16 @@
 
     // Localized UI strings for dynamically rendered widgets across all 10 locales
     const UI_STRINGS = {
-      en: { readMore:'Read More', showLess:'Show Less', estPrice:'Est. Price', like:'Like', liked:'Liked', likeList:'Like this List', enjoyedList:'Enjoyed this Top 10?', share:'Share', top:'Top', copyLink:'Copy Link', likedToast:'Thanks for liking!', readList:'Read List', ranked:'10 Ranked', compare:'Compare', compareTitle:'Side-by-Side Compare', editorial:'Editorial', mostLiked:'Most Liked', community:'Community Ranked', winner:'Best', tie:'Tie', origRank:'Editorial' },
-      es: { readMore:'Leer más', showLess:'Ver menos', estPrice:'Precio Est.', like:'Me gusta', liked:'Gustado', likeList:'Me gusta esta lista', enjoyedList:'¿Te gustó este Top 10?', share:'Compartir', top:'Arriba', copyLink:'Copiar enlace', likedToast:'¡Gracias por tu voto!', readList:'Ver lista', ranked:'10 Clasificados', compare:'Comparar', compareTitle:'Comparación lado a lado', editorial:'Editorial', mostLiked:'Más votados', community:'Ranking comunidad', winner:'Mejor', tie:'Empate', origRank:'Editorial' },
-      de: { readMore:'Mehr lesen', showLess:'Weniger', estPrice:'Ca. Preis', like:'Gefällt mir', liked:'Geliked', likeList:'Liste liken', enjoyedList:'Gefiel dir diese Top 10?', share:'Teilen', top:'Oben', copyLink:'Link kopieren', likedToast:'Danke für dein Like!', readList:'Liste öffnen', ranked:'10 Rankings', compare:'Vergleichen', compareTitle:'Direktvergleich', editorial:'Redaktion', mostLiked:'Beliebteste', community:'Community-Ranking', winner:'Bester', tie:'Gleich', origRank:'Redaktion' },
-      fr: { readMore:'Lire plus', showLess:'Réduire', estPrice:'Prix est.', like:'J’aime', liked:'Aimé', likeList:'Aimer cette liste', enjoyedList:'Vous avez aimé ce Top 10 ?', share:'Partager', top:'Haut', copyLink:'Copier le lien', likedToast:'Merci pour votre j’aime !', readList:'Voir la liste', ranked:'10 Classés', compare:'Comparer', compareTitle:'Comparatif côte à côte', editorial:'Éditorial', mostLiked:'Les plus aimés', community:'Classement communauté', winner:'Meilleur', tie:'Égalité', origRank:'Éditorial' },
-      ja: { readMore:'続きを読む', showLess:'閉じる', estPrice:'推定価格', like:'いいね', liked:'いいね済', likeList:'このリストにいいね', enjoyedList:'このTop10はいかがでしたか？', share:'共有', top:'トップ', copyLink:'リンクをコピー', likedToast:'いいねありがとうございます！', readList:'リストを見る', ranked:'トップ10', compare:'比較', compareTitle:'スペック比較', editorial:'編集部', mostLiked:'人気順', community:'コミュニティ順位', winner:'優位', tie:'同値', origRank:'編集部' },
-      pt: { readMore:'Ler mais', showLess:'Mostrar menos', estPrice:'Preço est.', like:'Curtir', liked:'Curtido', likeList:'Curtir esta lista', enjoyedList:'Curtiu este Top 10?', share:'Compartilhar', top:'Topo', copyLink:'Copiar link', likedToast:'Obrigado pela curtida!', readList:'Ver lista', ranked:'10 Ranqueados', compare:'Comparar', compareTitle:'Comparação lado a lado', editorial:'Editorial', mostLiked:'Mais curtidos', community:'Ranking comunidade', winner:'Melhor', tie:'Empate', origRank:'Editorial' },
-      hi: { readMore:'और पढ़ें', showLess:'कम दिखाएं', estPrice:'अनुमानित कीमत', like:'पसंद', liked:'पसंद किया', likeList:'इस सूची को लाइक करें', enjoyedList:'क्या यह टॉप 10 पसंद आया?', share:'शेयर', top:'ऊपर', copyLink:'लिंक कॉपी करें', likedToast:'लाइक करने के लिए धन्यवाद!', readList:'सूची देखें', ranked:'10 रैंक किए गए', compare:'तुलना करें', compareTitle:'सीधी तुलना', editorial:'संपादकीय', mostLiked:'सबसे पसंदीदा', community:'समुदाय रैंकिंग', winner:'सर्वश्रेष्ठ', tie:'बराबर', origRank:'संपादकीय' },
-      ar: { readMore:'اقرأ المزيد', showLess:'إخفاء', estPrice:'السعر التقديري', like:'أعجبني', liked:'تم الإعجاب', likeList:'أعجبني هذه القائمة', enjoyedList:'هل أعجبتك قائمة التوب 10؟', share:'مشاركة', top:'أعلى', copyLink:'نسخ الرابط', likedToast:'شكراً لإعجابك!', readList:'عرض القائمة', ranked:'10 مصنفة', compare:'قارن', compareTitle:'مقارنة جنباً إلى جنب', editorial:'التحريري', mostLiked:'الأكثر إعجاباً', community:'تصنيف المجتمع', winner:'الأفضل', tie:'تعادل', origRank:'التحريري' },
-      ko: { readMore:'더 보기', showLess:'접기', estPrice:'예상 가격', like:'좋아요', liked:'좋아요 완료', likeList:'이 목록 좋아요', enjoyedList:'이 Top 10 어떠셨나요?', share:'공유', top:'위로', copyLink:'링크 복사', likedToast:'좋아요 감사합니다!', readList:'목록 보기', ranked:'10개 순위', compare:'비교', compareTitle:'스펙 비교', editorial:'에디토리얼', mostLiked:'인기순', community:'커뮤니티 순위', winner:'우세', tie:'동일', origRank:'에디토리얼' },
-      it: { readMore:'Leggi di più', showLess:'Mostra meno', estPrice:'Prezzo st.', like:'Mi piace', liked:'Piaciuto', likeList:'Metti Mi piace', enjoyedList:'Ti è piaciuta questa Top 10?', share:'Condividi', top:'Su', copyLink:'Copia link', likedToast:'Grazie per il Mi piace!', readList:'Apri lista', ranked:'10 Classificati', compare:'Confronta', compareTitle:'Confronto fianco a fianco', editorial:'Editoriale', mostLiked:'Più votati', community:'Classifica community', winner:'Migliore', tie:'Parità', origRank:'Editoriale' }
+      en: { readMore:'Read More', showLess:'Show Less', estPrice:'Est. Price', specs:'Specs', like:'Like', liked:'Liked', likeList:'Like this List', enjoyedList:'Enjoyed this Top 10?', share:'Share', top:'Top', copyLink:'Copy Link', likedToast:'Thanks for liking!', support:'Support', readList:'Read List', ranked:'10 Ranked', compare:'Compare', compareTitle:'Side-by-Side Compare', editorial:'Editorial', mostLiked:'Most Liked', community:'Community Ranked', winner:'Best', tie:'Tie', origRank:'Editorial' },
+      es: { readMore:'Leer más', showLess:'Ver menos', estPrice:'Precio Est.', specs:'Specs', like:'Me gusta', liked:'Gustado', likeList:'Me gusta esta lista', enjoyedList:'¿Te gustó este Top 10?', share:'Compartir', top:'Arriba', copyLink:'Copiar enlace', likedToast:'¡Gracias por tu voto!', support:'Apoyar', readList:'Ver lista', ranked:'10 Clasificados', compare:'Comparar', compareTitle:'Comparación lado a lado', editorial:'Editorial', mostLiked:'Más votados', community:'Ranking comunidad', winner:'Mejor', tie:'Empate', origRank:'Editorial' },
+      de: { readMore:'Mehr lesen', showLess:'Weniger', estPrice:'Ca. Preis', specs:'Daten', like:'Gefällt mir', liked:'Geliked', likeList:'Liste liken', enjoyedList:'Gefiel dir diese Top 10?', share:'Teilen', top:'Oben', copyLink:'Link kopieren', likedToast:'Danke für dein Like!', support:'Support', readList:'Liste öffnen', ranked:'10 Rankings', compare:'Vergleichen', compareTitle:'Direktvergleich', editorial:'Redaktion', mostLiked:'Beliebteste', community:'Community-Ranking', winner:'Bester', tie:'Gleich', origRank:'Redaktion' },
+      fr: { readMore:'Lire plus', showLess:'Réduire', estPrice:'Prix est.', specs:'Fiche', like:'J’aime', liked:'Aimé', likeList:'Aimer cette liste', enjoyedList:'Vous avez aimé ce Top 10 ?', share:'Partager', top:'Haut', copyLink:'Copier le lien', likedToast:'Merci pour votre j’aime !', support:'Soutenir', readList:'Voir la liste', ranked:'10 Classés', compare:'Comparer', compareTitle:'Comparatif côte à côte', editorial:'Éditorial', mostLiked:'Les plus aimés', community:'Classement communauté', winner:'Meilleur', tie:'Égalité', origRank:'Éditorial' },
+      ja: { readMore:'続きを読む', showLess:'閉じる', estPrice:'推定価格', specs:'スペック', like:'いいね', liked:'いいね済', likeList:'このリストにいいね', enjoyedList:'このTop10はいかがでしたか？', share:'共有', top:'トップ', copyLink:'リンクをコピー', likedToast:'いいねありがとうございます！', support:'応援する', readList:'リストを見る', ranked:'トップ10', compare:'比較', compareTitle:'スペック比較', editorial:'編集部', mostLiked:'人気順', community:'コミュニティ順位', winner:'優位', tie:'同値', origRank:'編集部' },
+      pt: { readMore:'Ler mais', showLess:'Mostrar menos', estPrice:'Preço est.', specs:'Specs', like:'Curtir', liked:'Curtido', likeList:'Curtir esta lista', enjoyedList:'Curtiu este Top 10?', share:'Compartilhar', top:'Topo', copyLink:'Copiar link', likedToast:'Obrigado pela curtida!', support:'Apoiar', readList:'Ver lista', ranked:'10 Ranqueados', compare:'Comparar', compareTitle:'Comparação lado a lado', editorial:'Editorial', mostLiked:'Mais curtidos', community:'Ranking comunidade', winner:'Melhor', tie:'Empate', origRank:'Editorial' },
+      hi: { readMore:'और पढ़ें', showLess:'कम दिखाएं', estPrice:'अनुमानित कीमत', specs:'स्पेक्स', like:'पसंद', liked:'पसंद किया', likeList:'इस सूची को लाइक करें', enjoyedList:'क्या यह टॉप 10 पसंद आया?', share:'शेयर', top:'ऊपर', copyLink:'लिंक कॉपी करें', likedToast:'लाइक करने के लिए धन्यवाद!', support:'सहायता', readList:'सूची देखें', ranked:'10 रैंक किए गए', compare:'तुलना करें', compareTitle:'सीधी तुलना', editorial:'संपादकीय', mostLiked:'सबसे पसंदीदा', community:'समुदाय रैंकिंग', winner:'सर्वश्रेष्ठ', tie:'बराबर', origRank:'संपादकीय' },
+      ar: { readMore:'اقرأ المزيد', showLess:'إخفاء', estPrice:'السعر التقديري', specs:'المواصفات', like:'أعجبني', liked:'تم الإعجاب', likeList:'أعجبني هذه القائمة', enjoyedList:'هل أعجبتك قائمة التوب 10؟', share:'مشاركة', top:'أعلى', copyLink:'نسخ الرابط', likedToast:'شكراً لإعجابك!', support:'دعم', readList:'عرض القائمة', ranked:'10 مصنفة', compare:'قارن', compareTitle:'مقارنة جنباً إلى جنب', editorial:'التحريري', mostLiked:'الأكثر إعجاباً', community:'تصنيف المجتمع', winner:'الأفضل', tie:'تعادل', origRank:'التحريري' },
+      ko: { readMore:'더 보기', showLess:'접기', estPrice:'예상 가격', specs:'스펙', like:'좋아요', liked:'좋아요 완료', likeList:'이 목록 좋아요', enjoyedList:'이 Top 10 어떠셨나요?', share:'공유', top:'위로', copyLink:'링크 복사', likedToast:'좋아요 감사합니다!', support:'후원', readList:'목록 보기', ranked:'10개 순위', compare:'비교', compareTitle:'스펙 비교', editorial:'에디토리얼', mostLiked:'인기순', community:'커뮤니티 순위', winner:'우세', tie:'동일', origRank:'에디토리얼' },
+      it: { readMore:'Leggi di più', showLess:'Mostra meno', estPrice:'Prezzo st.', specs:'Scheda', like:'Mi piace', liked:'Piaciuto', likeList:'Metti Mi piace', enjoyedList:'Ti è piaciuta questa Top 10?', share:'Condividi', top:'Su', copyLink:'Copia link', likedToast:'Grazie per il Mi piace!', support:'Supporta', readList:'Apri lista', ranked:'10 Classificati', compare:'Confronta', compareTitle:'Confronto fianco a fianco', editorial:'Editoriale', mostLiked:'Più votati', community:'Classifica community', winner:'Migliore', tie:'Parità', origRank:'Editoriale' }
     };
     function t(key) {
       const lc = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
@@ -180,13 +180,17 @@
     let mx = 0, my = 0, cx = 0, cy = 0;
     const isPointerFine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
-    if (isPointerFine && cursor) {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isPointerFine && cursor && !prefersReducedMotion) {
       const vw = window.innerWidth, vh = window.innerHeight;
       cx = vw / 2;
       cy = vh / 2;
       mx = cx; my = cy;
-      cursor.style.left = cx + 'px';
-      cursor.style.top = cy + 'px';
+      let cursorActivated = false;
+      let cachedTrailColor = getComputedStyle(document.documentElement).getPropertyValue('--trail-color').trim() || '#fff';
+      window.__refreshTrailColor = () => {
+        cachedTrailColor = getComputedStyle(document.documentElement).getPropertyValue('--trail-color').trim() || '#fff';
+      };
 
       // Light trail initialization with Canvas (Performance Optimization)
       const canvas = document.createElement('canvas');
@@ -194,7 +198,7 @@
       canvas.style.top = '0';
       canvas.style.left = '0';
       canvas.style.pointerEvents = 'none';
-      canvas.style.zIndex = '9998'; 
+      canvas.style.zIndex = '200000'; 
       document.body.appendChild(canvas);
       const ctx = canvas.getContext('2d');
       
@@ -208,29 +212,40 @@
       const trailCount = 8;
       const trailCoords = Array(trailCount).fill().map(() => ({ x: cx, y: cy }));
 
-      let mouseOnScreen = true;
+      let mouseOnScreen = false;
       document.addEventListener('mouseleave', () => { mouseOnScreen = false; });
-      document.addEventListener('mouseenter', () => { mouseOnScreen = true; });
-      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; mouseOnScreen = true; });
+      document.addEventListener('mouseenter', () => { if (cursorActivated) mouseOnScreen = true; });
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX;
+        my = e.clientY;
+        mouseOnScreen = true;
+        if (!cursorActivated) {
+          cursorActivated = true;
+          cx = mx;
+          cy = my;
+          trailCoords.forEach(pt => { pt.x = mx; pt.y = my; });
+          cursor.classList.add('is-active');
+        }
+      });
 
-      // Cursor trail loop with idle/visibility pause to reduce CPU + battery
+      // Cursor trail loop with GPU transform + idle/visibility pause
       let cursorLoopId = null;
-      let lastMoveTime = Date.now();
-      let cursorPaused = false;
-      document.addEventListener('mousemove', () => { lastMoveTime = Date.now(); });
+      let lastMoveTime = 0;
+      let cursorPaused = true;
+      document.addEventListener('mousemove', () => {
+        lastMoveTime = Date.now();
+        resumeCursorLoop();
+      });
 
       function cursorLoop() {
         cx += (mx - cx) * 0.35;
         cy += (my - cy) * 0.35;
-        cursor.style.left = cx + 'px';
-        cursor.style.top = cy + 'px';
+        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        if (mouseOnScreen) {
+        if (mouseOnScreen && cursorActivated) {
           let tx = cx, ty = cy;
-          const trailColor = getComputedStyle(document.documentElement).getPropertyValue('--trail-color').trim() || '#fff';
-          
           trailCoords.forEach((coords, i) => {
             coords.x += (tx - coords.x) * 0.45;
             coords.y += (ty - coords.y) * 0.45;
@@ -238,7 +253,7 @@
             
             ctx.beginPath();
             ctx.arc(coords.x, coords.y, 4 * ratio, 0, Math.PI * 2);
-            ctx.fillStyle = trailColor;
+            ctx.fillStyle = cachedTrailColor;
             ctx.globalAlpha = ratio * 0.55;
             ctx.fill();
             
@@ -262,7 +277,7 @@
       }
 
       function resumeCursorLoop() {
-        if (!cursorPaused) return;
+        if (!cursorPaused || document.hidden) return;
         cursorPaused = false;
         cursorLoopId = requestAnimationFrame(cursorLoop);
       }
@@ -270,16 +285,12 @@
       setInterval(() => {
         if (!mouseOnScreen || document.hidden || (Date.now() - lastMoveTime > 2000)) {
           pauseCursorLoop();
-        } else {
-          resumeCursorLoop();
         }
       }, 500);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) pauseCursorLoop();
-        else if (Date.now() - lastMoveTime <= 2000) resumeCursorLoop();
+        else if (cursorActivated && Date.now() - lastMoveTime <= 2000) resumeCursorLoop();
       });
-
-      cursorLoop();
     } else if (cursor) {
       cursor.style.display = 'none';
     }
@@ -565,6 +576,7 @@
             // Update cursor brand
             cursor.style.borderColor = brand.border || brand.color;
             document.documentElement.style.setProperty('--trail-color', brand.color);
+            if (typeof window.__refreshTrailColor === 'function') window.__refreshTrailColor();
             cursorLogo.innerHTML = '<img src="' + brand.img + '" alt="' + c.name + ' logo">';
             cursor.classList.add('has-brand');
 
@@ -590,15 +602,22 @@
         s._currentAngle = 0;
         obs.observe(s);
       });
-      // Observe recent posts + footer to hide side-nav and cursor logo
+      // Observe recent posts + footer to hide side-nav, cursor logo, scroll-hint, and promo banner
       const recentPosts = document.getElementById('recentPosts');
       const siteFooter = document.querySelector('.site-footer');
       const recentObs = new IntersectionObserver(entries => {
         const anyVisible = entries.some(e => e.isIntersecting);
         document.body.classList.toggle('recent-visible', anyVisible);
+        if (anyVisible && scrollHint) scrollHint.classList.add('hidden');
       }, { threshold: 0.05 });
       if (recentPosts) recentObs.observe(recentPosts);
-      if (siteFooter) recentObs.observe(siteFooter);
+      if (siteFooter) {
+        recentObs.observe(siteFooter);
+        const footerObs = new IntersectionObserver(entries => {
+          document.body.classList.toggle('footer-visible', entries.some(e => e.isIntersecting));
+        }, { threshold: 0.05 });
+        footerObs.observe(siteFooter);
+      }
       // Initialize first car as loaded
       const firstCarEl = document.getElementById('car-1');
       if (firstCarEl) {
@@ -688,33 +707,35 @@
       const heroSpecs = c.details.filter(d => spotlightLabels.includes(d.label)).slice(0, 4);
       const remainingSpecs = c.details.filter(d => !heroSpecs.includes(d));
 
+      const heroImgSrc = (typeof IMAGEKIT_CDN !== 'undefined' && c.folder)
+        ? `${IMAGEKIT_CDN}/cars/${c.folder}/front.webp${HERO_TRANSFORM}`
+        : '/covers/default-thumb.svg';
+      const brandPillHtml = brand
+        ? `<div class="spec-brand-pill"><img src="${brand.img}" alt="${escapeHtml(c.maker)} logo" class="spec-brand-logo"><span>${escapeHtml(c.maker)}</span></div>`
+        : '';
+
+      specPanel.classList.add('has-cinema-hero');
+      const _heroHtml = (typeof window.buildCinemaHeroHtml === 'function')
+        ? window.buildCinemaHeroHtml({
+            theme: 'cars',
+            img: heroImgSrc,
+            title: `${c.name} Telemetry`,
+            rank: `#${c.rank}`,
+            brandHtml: brandPillHtml,
+            showClose: true
+          })
+        : `<div class="spec-header"><div class="spec-header-left"><h3 class="spec-car-title">${escapeHtml(c.name)} Telemetry</h3></div><button class="spec-close" id="specClose" aria-label="Close specifications"><i class="fa-solid fa-xmark"></i></button></div>`;
       specPanel.innerHTML = `
-        <div class="spec-header">
-          <div class="spec-header-left">
-            <div class="spec-tags-row">
-              <span class="spec-rank-badge">#${c.rank}</span>
-              ${brand ? `
-              <div class="spec-brand-pill">
-                <img src="${brand.img}" alt="${c.maker} logo" class="spec-brand-logo">
-                <span>${escapeHtml(c.maker)}</span>
-              </div>` : ''}
-              <span class="spec-live-tag"><span class="spec-live-dot"></span> Official Dossier</span>
-            </div>
-            <h3 class="spec-car-title">${escapeHtml(c.name)} <span class="spec-title-accent">Telemetry</span></h3>
-          </div>
-          <button class="spec-close" id="specClose" aria-label="Close specifications">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
+        ${_heroHtml}
 
         <div class="spec-spotlight-bar">
-          ${heroSpecs.map(d => `
-            <div class="spec-spotlight-card">
+          ${heroSpecs.map((d, i) => `
+            <div class="spec-spotlight-card cinema-stat-anim" style="--stat-delay:${120 + i * 70}ms;">
               <div class="spec-spotlight-head">
                 <i class="fa-solid ${getSpecIcon(d.label)}"></i>
                 <span class="spec-spotlight-label">${convertLabel(d.label)}</span>
               </div>
-              <div class="spec-spotlight-val">${convertUnit(d.val)}</div>
+              <div class="spec-spotlight-val cinema-stat-count" data-raw-val="${escapeHtml(convertUnit(d.val))}">${convertUnit(d.val)}</div>
             </div>
           `).join('')}
         </div>
@@ -760,6 +781,7 @@
       }
       specOverlay.classList.add('open');
       document.body.classList.add('spec-open');
+      if (typeof window.animateCinemaStats === 'function') window.animateCinemaStats(specPanel);
     }
 
     document.addEventListener('click', function(e) {
@@ -780,6 +802,7 @@
       if (e.target === specOverlay || e.target.closest('#specClose')) {
         specOverlay.classList.remove('open');
         document.body.classList.remove('spec-open');
+        if (typeof window.cancelCinemaStats === 'function') window.cancelCinemaStats();
       }
     });
 
@@ -788,6 +811,7 @@
       if (e.key === 'Escape' && specOverlay && specOverlay.classList.contains('open')) {
         specOverlay.classList.remove('open');
         document.body.classList.remove('spec-open');
+        if (typeof window.cancelCinemaStats === 'function') window.cancelCinemaStats();
         return;
       }
       if (document.body.classList.contains('mobile-menu-open') || (specOverlay && specOverlay.classList.contains('open'))) {
@@ -1221,13 +1245,13 @@
           gtag('event', 'category_filter_click', { 'filter_value': filterValue });
         }
 
+        const visibleCards = [];
         articleCards.forEach(card => {
           if (filterValue === 'all' || card.dataset.category === filterValue) {
             card.style.display = 'flex';
-            setTimeout(() => {
-              card.classList.remove('filtering-out');
-              card.style.position = 'relative';
-            }, 10);
+            card.classList.remove('filtering-out');
+            card.style.position = 'relative';
+            visibleCards.push(card);
           } else {
             card.classList.add('filtering-out');
             setTimeout(() => {
@@ -1237,6 +1261,9 @@
             }, 400);
           }
         });
+        if (typeof window.replayRecentCardsWave === 'function' && visibleCards.length) {
+          window.replayRecentCardsWave(visibleCards, 35, 240);
+        }
       });
     });
 
@@ -1469,22 +1496,33 @@ setTimeout(() => {
       syncVoteButtonVisual(btn, curCount, isVoted);
     });
 
-    // Fetch live votes for each category with cache-first strategy
+    // Fetch live votes for each category with cache-first + in-flight deduplication
+    if (!window.__inFlightVoteFetches) window.__inFlightVoteFetches = new Map();
     categories.forEach(cat => {
       const cached = getCachedVotes(cat);
       if (cached) {
         applyVotesToButtons(cat, cached);
-      } else {
-        fetch(`${API_BASE}/api/votes?category=${encodeURIComponent(cat)}`)
+        return;
+      }
+      if (!window.__inFlightVoteFetches.has(cat)) {
+        const p = fetch(`${API_BASE}/api/votes?category=${encodeURIComponent(cat)}`)
           .then(res => res.json())
           .then(data => {
             if (data && data.votes) {
               setCachedVotes(cat, data.votes);
-              applyVotesToButtons(cat, data.votes);
+              return data.votes;
             }
+            return null;
           })
-          .catch(() => {});
+          .catch(() => null)
+          .finally(() => {
+            window.__inFlightVoteFetches.delete(cat);
+          });
+        window.__inFlightVoteFetches.set(cat, p);
       }
+      window.__inFlightVoteFetches.get(cat).then(votes => {
+        if (votes) applyVotesToButtons(cat, votes);
+      });
     });
   }
 
@@ -2496,16 +2534,37 @@ setTimeout(() => {
       modal.setAttribute('aria-label', t('compareTitle'));
 
       const optsHtml = items.map((it, idx) => `<option value="${idx}">#${it.rank} ${escapeHtml(it.name)}</option>`).join('');
+      function buildCustomDropdownHtml(id, ariaLabel) {
+        const listHtml = items.map((it, idx) => `
+          <button type="button" class="compare-dd-option" role="option" data-idx="${idx}" aria-selected="false">
+            <img src="${it.img}" alt="" class="compare-dd-thumb" loading="lazy" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
+            <span class="compare-dd-rank">#${it.rank}</span>
+            <span class="compare-dd-name">${escapeHtml(it.name)}</span>
+            <i class="fa-solid fa-check compare-dd-check" aria-hidden="true"></i>
+          </button>`).join('');
+        return `
+          <div class="compare-dd" data-select-id="${id}">
+            <select id="${id}" class="compare-native-select" aria-hidden="true" tabindex="-1">${optsHtml}</select>
+            <button type="button" class="compare-dd-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="${ariaLabel}">
+              <img src="${items[0].img}" alt="" class="compare-dd-thumb" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
+              <span class="compare-dd-rank">#${items[0].rank}</span>
+              <span class="compare-dd-label">${escapeHtml(items[0].name)}</span>
+              <i class="fa-solid fa-chevron-down compare-dd-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="compare-dd-menu" role="listbox">${listHtml}</div>
+          </div>`;
+      }
       modal.innerHTML = `
         <div class="compare-dialog">
           <div class="compare-header">
             <h3><i class="fa-solid fa-code-compare"></i> ${escapeHtml(t('compareTitle'))}</h3>
             <button type="button" class="compare-close" id="compareClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
           </div>
+          <div id="compareCinemaBanner"></div>
           <div class="compare-pickers">
-            <select id="compareSelectA" aria-label="First item">${optsHtml}</select>
+            ${buildCustomDropdownHtml('compareSelectA', 'First item')}
             <span class="compare-vs">VS</span>
-            <select id="compareSelectB" aria-label="Second item">${optsHtml}</select>
+            ${buildCustomDropdownHtml('compareSelectB', 'Second item')}
           </div>
           <div class="compare-preview-row" id="comparePreviewRow"></div>
           <div class="compare-table" id="compareTable"></div>
@@ -2515,16 +2574,127 @@ setTimeout(() => {
 
       const selA = modal.querySelector('#compareSelectA');
       const selB = modal.querySelector('#compareSelectB');
-      selA.addEventListener('change', () => { renderCompare(items, parseInt(selA.value, 10), parseInt(selB.value, 10)); });
-      selB.addEventListener('change', () => { renderCompare(items, parseInt(selA.value, 10), parseInt(selB.value, 10)); });
+      function closeAllDropdowns() {
+        modal.querySelectorAll('.compare-dd.open').forEach(dd => {
+          dd.classList.remove('open');
+          const tr = dd.querySelector('.compare-dd-trigger');
+          if (tr) tr.setAttribute('aria-expanded', 'false');
+        });
+      }
+      function syncDropdownVisual(selectEl, excludeIdx) {
+        const dd = selectEl.closest('.compare-dd');
+        if (!dd) return;
+        const idx = Math.max(0, Math.min(items.length - 1, parseInt(selectEl.value, 10) || 0));
+        const it = items[idx];
+        const trigger = dd.querySelector('.compare-dd-trigger');
+        if (trigger && it) {
+          const img = trigger.querySelector('.compare-dd-thumb');
+          const rank = trigger.querySelector('.compare-dd-rank');
+          const lbl = trigger.querySelector('.compare-dd-label');
+          if (img) img.src = it.img;
+          if (rank) rank.textContent = '#' + it.rank;
+          if (lbl) lbl.textContent = it.name;
+        }
+        // Hide the item currently selected in the opposite dropdown
+        Array.from(selectEl.options).forEach(opt => {
+          const isExcluded = parseInt(opt.value, 10) === excludeIdx;
+          opt.hidden = isExcluded;
+          opt.disabled = isExcluded;
+        });
+        dd.querySelectorAll('.compare-dd-option').forEach(opt => {
+          const optIdx = parseInt(opt.dataset.idx, 10);
+          const selected = optIdx === idx;
+          const isExcluded = optIdx === excludeIdx;
+          opt.classList.toggle('selected', selected);
+          opt.setAttribute('aria-selected', selected ? 'true' : 'false');
+          opt.hidden = isExcluded;
+          opt.style.display = isExcluded ? 'none' : '';
+        });
+      }
+      function ensureDistinctPair(changedSelect) {
+        let aIdx = Math.max(0, Math.min(items.length - 1, parseInt(selA.value, 10) || 0));
+        let bIdx = Math.max(0, Math.min(items.length - 1, parseInt(selB.value, 10) || 0));
+        if (aIdx === bIdx && items.length > 1) {
+          if (changedSelect === selA) bIdx = (aIdx + 1) % items.length;
+          else aIdx = (bIdx + 1) % items.length;
+          selA.value = String(aIdx);
+          selB.value = String(bIdx);
+        }
+        syncDropdownVisual(selA, bIdx);
+        syncDropdownVisual(selB, aIdx);
+        return [aIdx, bIdx];
+      }
+      modal.__syncCompareDropdowns = () => {
+        ensureDistinctPair(selA);
+        closeAllDropdowns();
+      };
+
+      modal.querySelectorAll('.compare-dd').forEach(dd => {
+        const trigger = dd.querySelector('.compare-dd-trigger');
+        const sel = dd.querySelector('select');
+        const otherSel = sel === selA ? selB : selA;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = dd.classList.contains('open');
+          closeAllDropdowns();
+          if (!wasOpen) {
+            dd.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+            const activeOpt = dd.querySelector('.compare-dd-option.selected:not([hidden])');
+            if (activeOpt) activeOpt.scrollIntoView({ block: 'nearest' });
+          }
+        });
+        dd.querySelectorAll('.compare-dd-option').forEach(opt => {
+          opt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const chosen = parseInt(opt.dataset.idx, 10);
+            const otherIdx = parseInt(otherSel.value, 10);
+            if (chosen === otherIdx) return;
+            sel.value = String(chosen);
+            const [aIdx, bIdx] = ensureDistinctPair(sel);
+            closeAllDropdowns();
+            renderCompare(items, aIdx, bIdx);
+          });
+        });
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowDown' ? 1 : -1;
+            const otherIdx = parseInt(otherSel.value, 10);
+            let next = (parseInt(sel.value, 10) || 0);
+            for (let step = 0; step < items.length; step++) {
+              next = (next + dir + items.length) % items.length;
+              if (next !== otherIdx) break;
+            }
+            sel.value = String(next);
+            const [aIdx, bIdx] = ensureDistinctPair(sel);
+            renderCompare(items, aIdx, bIdx);
+          }
+        });
+      });
+
+      selA.addEventListener('change', () => {
+        const [aIdx, bIdx] = ensureDistinctPair(selA);
+        renderCompare(items, aIdx, bIdx);
+      });
+      selB.addEventListener('change', () => {
+        const [aIdx, bIdx] = ensureDistinctPair(selB);
+        renderCompare(items, aIdx, bIdx);
+      });
       modal.addEventListener('click', (e) => {
+        if (!e.target.closest('.compare-dd')) closeAllDropdowns();
         if (e.target === modal || e.target.closest('#compareClose')) {
+          closeAllDropdowns();
           modal.classList.remove('open');
           document.body.classList.remove('compare-open');
         }
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+          if (modal.querySelector('.compare-dd.open')) {
+            closeAllDropdowns();
+            return;
+          }
           modal.classList.remove('open');
           document.body.classList.remove('compare-open');
         }
@@ -2537,6 +2707,16 @@ setTimeout(() => {
       const a = items[idxA];
       const b = items[idxB];
       if (!a || !b) return;
+      const bannerEl = modal.querySelector('#compareCinemaBanner');
+      if (bannerEl) {
+        bannerEl.innerHTML = buildCinemaHeroHtml({
+          theme: detectCinemaTheme(),
+          img: a.img,
+          title: `${a.name} vs ${b.name}`,
+          rank: `#${a.rank} vs #${b.rank}`,
+          compact: true
+        });
+      }
       const previewRow = modal.querySelector('#comparePreviewRow');
       previewRow.innerHTML = `
         <div class="compare-hero-card">
@@ -2601,6 +2781,7 @@ setTimeout(() => {
       ensureCompareModal(items);
       modal.querySelector('#compareSelectA').value = String(idxA);
       modal.querySelector('#compareSelectB').value = String(idxB);
+      if (typeof modal.__syncCompareDropdowns === 'function') modal.__syncCompareDropdowns();
       renderCompare(items, idxA, idxB);
       modal.classList.add('open');
       document.body.classList.add('compare-open');
@@ -2656,6 +2837,10 @@ setTimeout(() => {
         mode = btn.dataset.sort;
         toggleWrap.querySelectorAll('.sort-pill').forEach(p => p.classList.toggle('active', p === btn));
         applyCardSort();
+        if (typeof window.replayRecentCardsWave === 'function') {
+          const visible = Array.from(cardGrid.querySelectorAll('.card')).filter(c => c.style.display !== 'none' && !c.classList.contains('filtering-out'));
+          window.replayRecentCardsWave(visible, 35, 210);
+        }
         if (typeof gtag === 'function') gtag('event', 'ranking_sort_toggle', { 'scope': 'homepage_grid', 'mode': mode });
       });
     }
@@ -2698,8 +2883,12 @@ setTimeout(() => {
             if (!badge) {
               badge = document.createElement('span');
               badge.className = 'community-rank-badge';
-              const target = isShowcase ? (el.querySelector('.card-top') || el) : el;
-              target.insertBefore(badge, target.firstChild);
+              const cardTop = el.querySelector('.card-top');
+              if (cardTop && cardTop.parentNode === el) {
+                el.insertBefore(badge, cardTop);
+              } else {
+                el.insertBefore(badge, el.firstChild);
+              }
             }
             badge.innerHTML = `<i class="fa-solid fa-fire"></i> #${newIdx + 1} · ${escapeHtml(t('origRank'))} #${origRank}`;
           } else if (badge) {
@@ -2837,7 +3026,7 @@ setTimeout(() => {
         sup.rel = 'noopener noreferrer';
         sup.setAttribute('aria-label', 'Support Top10');
         sup.title = 'Support Top10';
-        sup.innerHTML = '<i class="fa-solid fa-mug-hot"></i> <span>Support</span>';
+        sup.innerHTML = '<i class="fa-solid fa-mug-hot"></i> <span>' + escapeHtml(t('support')) + '</span>';
         sup.addEventListener('click', () => {
           if (typeof gtag === 'function') gtag('event', 'support_btn_click', { 'destination': cfg.supportUrl });
         });
@@ -2868,12 +3057,424 @@ setTimeout(() => {
       .catch(() => {});
   }
 
+  // 9. Visual Polish: Sliding sort-toggle thumb, card hover spotlight, staggered scroll reveals
+  function initVisualEnhancements() {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // A) Sliding active pill indicator inside every .sort-toggle
+    function updateSortIndicator(toggle) {
+      const active = toggle.querySelector('.sort-pill.active');
+      const indicator = toggle.querySelector('.sort-pill-indicator');
+      if (!active || !indicator) return;
+      const tRect = toggle.getBoundingClientRect();
+      const aRect = active.getBoundingClientRect();
+      if (!aRect.width) return;
+      const offsetX = aRect.left - tRect.left;
+      indicator.style.width = aRect.width + 'px';
+      indicator.style.transform = `translateX(${offsetX}px)`;
+    }
+    document.querySelectorAll('.sort-toggle').forEach(toggle => {
+      if (toggle.dataset.indicatorReady) return;
+      toggle.dataset.indicatorReady = 'true';
+      const ind = document.createElement('span');
+      ind.className = 'sort-pill-indicator';
+      ind.setAttribute('aria-hidden', 'true');
+      toggle.insertBefore(ind, toggle.firstChild);
+      toggle.classList.add('has-indicator');
+      requestAnimationFrame(() => updateSortIndicator(toggle));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => updateSortIndicator(toggle));
+      }
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => updateSortIndicator(toggle));
+        ro.observe(toggle);
+        toggle.querySelectorAll('.sort-pill').forEach(p => ro.observe(p));
+      }
+      toggle.addEventListener('click', (e) => {
+        if (e.target.closest('.sort-pill')) {
+          requestAnimationFrame(() => updateSortIndicator(toggle));
+        }
+      });
+    });
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.sort-toggle.has-indicator').forEach(updateSortIndicator);
+    }, { passive: true });
+
+    // B) Cursor-following spotlight glow on Recent Posts cards
+    if (!reduced) {
+      document.querySelectorAll('.recent-posts .card').forEach(card => {
+        if (card.dataset.spotlightReady) return;
+        card.dataset.spotlightReady = 'true';
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    }
+
+    // C) Wave-load animation for Recent Posts section (heading, filter bar & cards) + staggered reveals
+    const scrollRoot = document.getElementById('scrollContainer') || null;
+    function playCardWave(card, delayMs) {
+      if (reduced || !card) return;
+      card.classList.remove('card-wave-pending', 'card-wave-in');
+      card.style.setProperty('--reveal-delay', delayMs + 'ms');
+      void card.offsetWidth; // restart keyframe cleanly
+      card.classList.add('card-wave-in');
+      const cleanup = () => {
+        card.classList.remove('card-wave-in');
+        card.style.removeProperty('--reveal-delay');
+        card.removeEventListener('animationend', cleanup);
+        clearTimeout(card._waveTimer);
+      };
+      card.addEventListener('animationend', cleanup, { once: true });
+      clearTimeout(card._waveTimer);
+      card._waveTimer = setTimeout(cleanup, delayMs + 700);
+    }
+    window.replayRecentCardsWave = function(cards, stepMs = 45, maxDelayMs = 270) {
+      if (reduced) return;
+      cards.forEach((card, i) => playCardWave(card, Math.min(i * stepMs, maxDelayMs)));
+    };
+
+    if (reduced || !('IntersectionObserver' in window)) return;
+
+    const recentSection = document.getElementById('recentPosts');
+    if (recentSection && !recentSection.dataset.animReady) {
+      recentSection.dataset.animReady = 'true';
+      const rRect = recentSection.getBoundingClientRect();
+      if (rRect.top < window.innerHeight * 0.92) {
+        recentSection.classList.add('section-entered');
+      } else {
+        recentSection.classList.add('anim-ready');
+        const secObs = new IntersectionObserver((entries, obs) => {
+          if (!entries.some(e => e.isIntersecting)) return;
+          recentSection.classList.add('section-entered');
+          obs.disconnect();
+        }, { root: scrollRoot, threshold: 0.04 });
+        secObs.observe(recentSection);
+      }
+
+      const recentCards = Array.from(recentSection.querySelectorAll('.card'));
+      if (recentCards.length) {
+        const cardWaveObs = new IntersectionObserver((entries, obs) => {
+          const entering = entries.filter(e => e.isIntersecting).map(e => e.target);
+          if (!entering.length) return;
+          // Sort top-to-bottom, left-to-right for crisp reading-order wave
+          entering.sort((a, b) => {
+            const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+            return Math.abs(ar.top - br.top) > 12 ? ar.top - br.top : ar.left - br.left;
+          });
+          entering.forEach((card, idx) => {
+            obs.unobserve(card);
+            playCardWave(card, Math.min(idx * 65, 390));
+          });
+        }, { root: scrollRoot, threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        recentCards.forEach((card, idx) => {
+          if (card.dataset.revealReady) return;
+          card.dataset.revealReady = 'true';
+          const rect = card.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+            playCardWave(card, Math.min(idx * 65, 390));
+          } else {
+            card.classList.add('card-wave-pending');
+            cardWaveObs.observe(card);
+          }
+        });
+      }
+    }
+
+    // D) Staggered scroll-reveal on article/showcase item cards
+    const revealTargets = document.querySelectorAll('.item-card, .vehicle-card, .article-item, .showcase-card');
+    if (!revealTargets.length) return;
+    const revObs = new IntersectionObserver((entries, obs) => {
+      let batch = 0;
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.style.setProperty('--reveal-delay', Math.min(batch * 50, 250) + 'ms');
+        el.classList.add('is-revealed');
+        obs.unobserve(el);
+        batch++;
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealTargets.forEach(el => {
+      if (el.dataset.revealReady) return;
+      el.dataset.revealReady = 'true';
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add('scroll-reveal-item', 'is-revealed');
+      } else {
+        el.classList.add('scroll-reveal-item');
+        revObs.observe(el);
+      }
+    });
+  }
+
+  // Shared Option B Helpers: Real Photo Cinema FX + Stat Count-Up + Showcase Specs Pop-Up
+  let __cinemaRafIds = [];
+  function cancelCinemaStats() {
+    __cinemaRafIds.forEach(id => cancelAnimationFrame(id));
+    __cinemaRafIds = [];
+  }
+  function detectCinemaTheme() {
+    const p = (window.location.pathname || '').toLowerCase();
+    if (p.includes('sports-bikes') || p.includes('electric-sports-bikes')) return 'bikes';
+    if (p.includes('luxury-yachts') || p.includes('powerboats')) return 'yachts';
+    if (p.includes('airplanes')) return 'airplanes';
+    return 'cars';
+  }
+  function buildCinemaHeroHtml({ theme, title, rank, brandHtml = '', showClose = false, compact = false }) {
+    const labels = {
+      cars: 'RACE TELEMETRY',
+      bikes: 'SHIFT TELEMETRY',
+      yachts: 'MARINE DOSSIER',
+      airplanes: 'FLIGHT TELEMETRY'
+    };
+    const tagText = labels[theme] || 'TELEMETRY';
+    let sceneHtml = '';
+    if (theme === 'cars') {
+      sceneHtml = `
+        <div class="svg-speed-line l1"></div>
+        <div class="svg-speed-line l2"></div>
+        <div class="svg-speed-line l3"></div>
+        <div class="svg-car-streak">
+          <svg viewBox="0 0 360 90" aria-hidden="true">
+            <defs>
+              <linearGradient id="cinemaCarGrad" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#f97316" stop-opacity="0.18"/>
+                <stop offset="50%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+            </defs>
+            <path d="M25 60 L58 46 L112 24 L208 22 L278 40 L330 48 L335 60 L292 60 A18 18 0 0 0 256 60 L114 60 A18 18 0 0 0 78 60 Z" fill="none" stroke="url(#cinemaCarGrad)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M118 28 L195 27 L240 41 L98 41 Z" fill="rgba(255,255,255,0.08)" stroke="#fb923c" stroke-width="1.5"/>
+            <circle cx="96" cy="60" r="14" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+            <circle cx="274" cy="60" r="14" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+            <line x1="0" y1="60" x2="55" y2="60" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="cinema-rpm-track"><div class="cinema-rpm-fill"></div></div>`;
+    } else if (theme === 'bikes') {
+      sceneHtml = `
+        <div class="svg-shift-leds">
+          <span class="cinema-led l1"></span><span class="cinema-led l2"></span>
+          <span class="cinema-led l3"></span><span class="cinema-led l4"></span>
+          <span class="cinema-led l5"></span>
+        </div>
+        <div class="svg-bike-trail">
+          <svg viewBox="0 0 320 90" aria-hidden="true">
+            <line x1="10" y1="62" x2="108" y2="62" stroke="#f43f5e" stroke-width="2.5" stroke-opacity="0.72" stroke-linecap="round"/>
+            <line x1="30" y1="54" x2="112" y2="54" stroke="#fb923c" stroke-width="1.5" stroke-opacity="0.62" stroke-linecap="round"/>
+            <circle cx="118" cy="60" r="15" fill="#0f172a" stroke="#ef4444" stroke-width="3"/>
+            <circle cx="222" cy="60" r="15" fill="#0f172a" stroke="#ef4444" stroke-width="3"/>
+            <path d="M118 60 L150 38 L194 34 L222 60 M150 38 L138 28 L120 34 M194 34 L210 26 L224 44" fill="none" stroke="#fda4af" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cinema-rpm-track"><div class="cinema-rpm-fill"></div></div>`;
+    } else if (theme === 'yachts') {
+      sceneHtml = `
+        <div class="svg-yacht-horizon"></div>
+        <div class="svg-yacht-glide">
+          <div class="svg-yacht-bob">
+            <svg viewBox="0 0 300 68" aria-hidden="true">
+              <path d="M22 46 L252 46 L278 31 L202 31 L188 18 L112 18 L94 31 L36 31 Z" fill="rgba(255,255,255,0.14)" stroke="#e0f2fe" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="116" y="10" width="52" height="8" rx="3" fill="rgba(255,255,255,0.22)" stroke="#bae6fd" stroke-width="1.5"/>
+              <line x1="65" y1="38" x2="230" y2="38" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.78"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cinema-wave w2"><svg viewBox="0 0 800 32" preserveAspectRatio="none"><path d="M0 16 Q50 4 100 16 T200 16 T300 16 T400 16 T500 16 T600 16 T700 16 T800 16 V32 H0 Z" fill="#38bdf8"/></svg></div>
+        <div class="cinema-wave w1"><svg viewBox="0 0 800 32" preserveAspectRatio="none"><path d="M0 18 Q50 28 100 18 T200 18 T300 18 T400 18 T500 18 T600 18 T700 18 T800 18 V32 H0 Z" fill="#0284c7"/></svg></div>`;
+    } else if (theme === 'airplanes') {
+      sceneHtml = `
+        <div class="cinema-radar"><div class="cinema-radar-sweep"></div></div>
+        <svg viewBox="0 0 420 112" class="cinema-contrail-svg" preserveAspectRatio="none" aria-hidden="true">
+          <path class="cinema-contrail-path" d="M-10 96 Q120 72 260 40" fill="none" stroke="rgba(224,231,255,0.75)" stroke-width="3" stroke-linecap="round"/>
+          <path class="cinema-contrail-path" d="M-10 102 Q125 78 262 46" fill="none" stroke="rgba(165,180,252,0.36)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="svg-jet-fly">
+          <svg viewBox="0 0 120 50" aria-hidden="true">
+            <path d="M8 28 L96 22 Q112 21 114 24 Q112 27 96 28 L8 32 Z" fill="#e0e7ff"/>
+            <path d="M52 24 L28 6 L40 6 L72 23 Z" fill="#c7d2fe"/>
+            <path d="M52 29 L34 44 L44 44 L68 29 Z" fill="#a5b4fc"/>
+            <path d="M10 26 L4 14 L14 14 L22 26 Z" fill="#818cf8"/>
+          </svg>
+        </div>`;
+    }
+    return `
+      <div class="cinema-hero svg-scene-hero theme-${theme}${compact ? ' cinema-hero-compact' : ''}">
+        <div class="cinema-fx-layer">${sceneHtml}</div>
+        <div class="cinema-hero-top">
+          <span class="cinema-tag-pill">${tagText}</span>
+          ${showClose ? '<button class="spec-close" id="specClose" type="button" aria-label="Close specifications"><i class="fa-solid fa-xmark"></i></button>' : ''}
+        </div>
+        <div class="cinema-hero-bottom">
+          <div>
+            ${brandHtml ? `<div class="cinema-hero-meta">${brandHtml}</div>` : ''}
+            <h3 class="cinema-hero-title">${escapeHtml(title)}</h3>
+          </div>
+          <span class="cinema-hero-rank">${escapeHtml(rank)}</span>
+        </div>
+      </div>`;
+  }
+  function animateCinemaStats(root) {
+    cancelCinemaStats();
+    if (!root) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.querySelectorAll('.cinema-stat-count[data-raw-val]').forEach(el => {
+      const raw = el.dataset.rawVal || '';
+      // Match first standalone number (skip specs that are pure descriptive codes like 8.0L W16)
+      const m = raw.match(/^([^0-9\-]*)([\d,]+(?:\.\d+)?)(.*)$/);
+      if (!m) return;
+      const prefix = m[1];
+      const numStr = m[2];
+      const suffix = m[3];
+      // Don't animate multi-number engine strings like "6.5L V12" where unit is attached to code
+      if (/^[Ll]\b/.test(suffix.trim())) return;
+      const target = parseFloat(numStr.replace(/,/g, ''));
+      if (!isFinite(target) || target === 0) return;
+      const decimals = (numStr.split('.')[1] || '').length;
+      const hasComma = numStr.includes(',');
+      const start = performance.now();
+      const duration = 780;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = target * eased;
+        const formatted = decimals > 0
+          ? cur.toFixed(decimals)
+          : (hasComma ? Math.round(cur).toLocaleString() : String(Math.round(cur)));
+        el.textContent = prefix + formatted + suffix;
+        if (p < 1) __cinemaRafIds.push(requestAnimationFrame(tick));
+      };
+      __cinemaRafIds.push(requestAnimationFrame(tick));
+    });
+  }
+  window.buildCinemaHeroHtml = buildCinemaHeroHtml;
+  window.animateCinemaStats = animateCinemaStats;
+  window.cancelCinemaStats = cancelCinemaStats;
+
+  function initShowcaseSpecsModal() {
+    const cards = Array.from(document.querySelectorAll('.showcase-card'));
+    if (!cards.length) return;
+    const theme = detectCinemaTheme();
+
+    cards.forEach((card, idx) => {
+      const cardTop = card.querySelector('.card-top');
+      if (!cardTop || cardTop.querySelector('.showcase-specs-btn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'showcase-specs-btn';
+      btn.dataset.showcaseSpecIdx = String(idx);
+      btn.setAttribute('aria-label', t('specs'));
+      btn.innerHTML = `<i class="fa-solid fa-gauge-high"></i><span>${escapeHtml(t('specs'))}</span>`;
+      const compareBtn = cardTop.querySelector('.compare-trigger-btn');
+      if (compareBtn) cardTop.insertBefore(btn, compareBtn);
+      else cardTop.appendChild(btn);
+    });
+
+    let overlay = null;
+    function ensureOverlay() {
+      if (overlay) return overlay;
+      overlay = document.createElement('div');
+      overlay.id = 'showcaseSpecOverlay';
+      overlay.className = 'spec-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.innerHTML = '<div class="spec-panel has-cinema-hero" id="showcaseSpecPanel"></div>';
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target.closest('#specClose')) {
+          overlay.classList.remove('open');
+          document.body.classList.remove('spec-open');
+          cancelCinemaStats();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) {
+          overlay.classList.remove('open');
+          document.body.classList.remove('spec-open');
+          cancelCinemaStats();
+        }
+      });
+      return overlay;
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.showcase-specs-btn');
+      if (!trigger) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const idx = parseInt(trigger.dataset.showcaseSpecIdx || '0', 10) || 0;
+      const card = cards[idx];
+      if (!card) return;
+      const h2 = card.querySelector('h2');
+      const title = h2 ? h2.textContent.trim() : `#${idx + 1}`;
+      const rankEl = card.querySelector('.giant-rank');
+      const rank = rankEl ? rankEl.textContent.trim() : `#${idx + 1}`;
+      const heroImg = card.querySelector('.bento-item.hero img, img');
+      const imgSrc = heroImg ? (heroImg.getAttribute('src') || heroImg.src) : '/covers/default-thumb.svg';
+      const specs = Array.from(card.querySelectorAll('.spec-pill')).map(pill => {
+        const lbl = pill.querySelector('.label');
+        const val = pill.querySelector('.val');
+        return { label: lbl ? lbl.textContent.trim() : '', val: val ? val.textContent.trim() : '' };
+      }).filter(s => s.label && s.val);
+      const descEl = card.querySelector('p');
+      const desc = descEl ? descEl.textContent.trim() : '';
+
+      const ov = ensureOverlay();
+      const panel = ov.querySelector('#showcaseSpecPanel');
+      panel.innerHTML = `
+        ${buildCinemaHeroHtml({ theme, img: imgSrc, title, rank, showClose: true })}
+        <div class="spec-spotlight-bar">
+          ${specs.map((s, i) => `
+            <div class="spec-spotlight-card cinema-stat-anim" style="--stat-delay:${120 + i * 70}ms;">
+              <div class="spec-spotlight-head">
+                <i class="fa-solid fa-bolt"></i>
+                <span class="spec-spotlight-label">${escapeHtml(s.label)}</span>
+              </div>
+              <div class="spec-spotlight-val cinema-stat-count" data-raw-val="${escapeHtml(s.val)}">${escapeHtml(s.val)}</div>
+            </div>
+          `).join('')}
+        </div>
+        ${desc ? `<p class="showcase-modal-desc">${escapeHtml(desc)}</p>` : ''}
+        <div class="spec-panel-footer">
+          <div class="spec-footer-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Editorial Verified Specs</span>
+          </div>
+          <button type="button" class="compare-trigger-btn spec-compare-btn" data-compare-idx="${idx}">
+            <i class="fa-solid fa-code-compare"></i>
+            <span>${escapeHtml(t('compare'))}</span>
+          </button>
+        </div>
+      `;
+      ov.classList.add('open');
+      document.body.classList.add('spec-open');
+      animateCinemaStats(panel);
+      if (typeof gtag === 'function') {
+        gtag('event', 'showcase_specs_open', { 'item_name': title, 'theme': theme });
+      }
+    });
+
+    // Also close showcaseSpecOverlay when switching into Compare modal
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.spec-compare-btn') && overlay && overlay.classList.contains('open')) {
+        overlay.classList.remove('open');
+        document.body.classList.remove('spec-open');
+        cancelCinemaStats();
+      }
+    });
+  }
+
   // Initialize once DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initReadingProgress();
       initArticleEnhancements();
       initCompareFeature();
+      initShowcaseSpecsModal();
       initRankingSortToggle();
       initAffiliateCTAs();
       initMonetizationLinks();
@@ -2883,11 +3484,13 @@ setTimeout(() => {
       initNewsletter();
       initInstantPrefetch();
       initServiceWorker();
+      initVisualEnhancements();
     });
   } else {
     initReadingProgress();
     initArticleEnhancements();
     initCompareFeature();
+    initShowcaseSpecsModal();
     initRankingSortToggle();
     initAffiliateCTAs();
     initMonetizationLinks();
@@ -2897,6 +3500,7 @@ setTimeout(() => {
     initNewsletter();
     initInstantPrefetch();
     initServiceWorker();
+    initVisualEnhancements();
   }
 })();
 
