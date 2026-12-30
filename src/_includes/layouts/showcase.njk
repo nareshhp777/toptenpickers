@@ -273,6 +273,378 @@ layout: layouts/base.njk
       if (typeof window.initVoting === 'function') {
         window.initVoting();
       }
+
+      // ================================================================
+      // Cinema Showroom + Enhanced Details B (Stat Spotlight) Enhancer
+      // Updates Bikes, Yachts, and Aviation across all 10 locales
+      // while preserving SEO markup and all app.js interactive hooks.
+      // ================================================================
+      initShowcaseCinema(isAirplanes ? 'airplanes' : (isYachts ? 'yachts' : 'bikes'), cards, colorMap);
+    }
+
+    function initShowcaseCinema(type, cards, colorMap) {
+      cards = Array.from(cards || []);
+      if (!cards.length) return;
+      var body = document.body;
+      var html = document.documentElement;
+      var lang = (html.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+      var prefix = lang === 'en' ? '' : '/' + lang;
+      var homeHref = prefix ? prefix + '/' : '/';
+
+      body.classList.add('showcase-cinema');
+      body.dataset.showcaseType = type;
+
+      var palettes = {
+        bikes:     { accent: '#f87171', accentLight: '#dc2626', grad: 'linear-gradient(to right, #ef4444, #fb923c)', glow: '#ef4444', label: 'Sports Bikes', eyebrow: 'Sports Bikes · 2026 Edition' },
+        yachts:    { accent: '#38bdf8', accentLight: '#0284c7', grad: 'linear-gradient(to right, #0284c7, #38bdf8)', glow: '#0ea5e9', label: 'Luxury Yachts', eyebrow: 'Luxury Yachts · 2026 Fleet' },
+        airplanes: { accent: '#fbbf24', accentLight: '#d97706', grad: 'linear-gradient(to right, #d97706, #fbbf24)', glow: '#f59e0b', label: 'Aviation', eyebrow: 'Aviation · 2026 Fleet' }
+      };
+      var pal = palettes[type] || palettes.bikes;
+      body.style.setProperty('--sc-accent', pal.accent);
+      body.style.setProperty('--sc-accent-light', pal.accentLight);
+      body.style.setProperty('--sc-grad', pal.grad);
+      body.style.setProperty('--sc-glow', pal.glow);
+
+      var i18n = {
+        en: { cars: 'Hypercars', bikes: 'Sports Bikes', yachts: 'Luxury Yachts', airplanes: 'Aviation', all: 'All 20+', eyebrowSuffix: { bikes: '2026 Edition', yachts: '2026 Fleet', airplanes: '2026 Fleet' }, peakSuffix: 'Peak', verdict: 'Editorial Verdict', zoom: 'Zoom', ranked: '10 Ranked', angles: '3 Angles Each', bench: { bikes: 'Speed Index vs. Fleet Peak', yachts: 'Range Index vs. Fleet Peak', airplanes: 'Speed Index vs. Fleet Peak' }, rankOf: function(r, n) { return 'Rank #' + r + ' of ' + n; }, compare: 'Compare', pick: 'Editorial Pick', viewLabels: { bikes: ['Angle 1', 'Angle 2', 'Angle 3'], yachts: ['At Sea', 'Deck', 'Interior'], airplanes: ['In Flight', 'Cabin', 'Cockpit'] } },
+        es: { cars: 'Hiperdeportivos', bikes: 'Motos', yachts: 'Yates', airplanes: 'Aviación', all: 'Todas 20+', eyebrowSuffix: { bikes: 'Edición 2026', yachts: 'Flota 2026', airplanes: 'Flota 2026' }, peakSuffix: 'Máx.', verdict: 'Veredicto Editorial', zoom: 'Zoom', ranked: '10 Clasificados', angles: '3 Ángulos', bench: { bikes: 'Índice de Velocidad', yachts: 'Índice de Alcance', airplanes: 'Índice de Velocidad' }, rankOf: function(r, n) { return 'Puesto #' + r + ' de ' + n; }, compare: 'Comparar', pick: 'Selección Editorial', viewLabels: { bikes: ['Ángulo 1', 'Ángulo 2', 'Ángulo 3'], yachts: ['Exterior', 'Cubierta', 'Interior'], airplanes: ['En Vuelo', 'Cabina', 'Cabina Piloto'] } },
+        de: { cars: 'Hypercars', bikes: 'Sportbikes', yachts: 'Yachten', airplanes: 'Luftfahrt', all: 'Alle 20+', eyebrowSuffix: { bikes: 'Edition 2026', yachts: 'Flotte 2026', airplanes: 'Flotte 2026' }, peakSuffix: 'Spitze', verdict: 'Redaktionsurteil', zoom: 'Zoom', ranked: '10 Rankings', angles: '3 Perspektiven', bench: { bikes: 'Tempo-Index', yachts: 'Reichweiten-Index', airplanes: 'Tempo-Index' }, rankOf: function(r, n) { return 'Rang #' + r + ' von ' + n; }, compare: 'Vergleichen', pick: 'Redaktions-Tipp', viewLabels: { bikes: ['Ansicht 1', 'Ansicht 2', 'Ansicht 3'], yachts: ['See', 'Deck', 'Interieur'], airplanes: ['Flug', 'Kabine', 'Cockpit'] } },
+        fr: { cars: 'Hypercars', bikes: 'Motos', yachts: 'Yachts', airplanes: 'Aviation', all: 'Toutes 20+', eyebrowSuffix: { bikes: 'Édition 2026', yachts: 'Flotte 2026', airplanes: 'Flotte 2026' }, peakSuffix: 'Max', verdict: 'Verdict Éditorial', zoom: 'Zoom', ranked: '10 Classés', angles: '3 Angles', bench: { bikes: 'Indice de Vitesse', yachts: 'Indice d’Autonomie', airplanes: 'Indice de Vitesse' }, rankOf: function(r, n) { return 'Rang #' + r + ' sur ' + n; }, compare: 'Comparer', pick: 'Choix Éditorial', viewLabels: { bikes: ['Vue 1', 'Vue 2', 'Vue 3'], yachts: ['En Mer', 'Pont', 'Intérieur'], airplanes: ['En Vol', 'Cabine', 'Cockpit'] } },
+        ja: { cars: 'ハイパーカー', bikes: 'バイク', yachts: 'ヨット', airplanes: '航空機', all: '全20+ ▾', eyebrowSuffix: { bikes: '2026年版', yachts: '2026年フリート', airplanes: '2026年フリート' }, peakSuffix: '最高', verdict: '編集部の評価', zoom: '拡大', ranked: 'トップ10', angles: '3アングル', bench: { bikes: '最高速度インデックス', yachts: '航続距離インデックス', airplanes: '速度インデックス' }, rankOf: function(r, n) { return '第' + r + '位 / ' + n; }, compare: '比較', pick: '編集部ピック', viewLabels: { bikes: ['アングル1', 'アングル2', 'アングル3'], yachts: ['外観', 'デッキ', '内装'], airplanes: ['飛行中', '客室', 'コクピット'] } },
+        pt: { cars: 'Hipercarros', bikes: 'Motos', yachts: 'Iates', airplanes: 'Aviação', all: 'Todos 20+', eyebrowSuffix: { bikes: 'Edição 2026', yachts: 'Frota 2026', airplanes: 'Frota 2026' }, peakSuffix: 'Máx.', verdict: 'Veredicto Editorial', zoom: 'Zoom', ranked: '10 Ranqueados', angles: '3 Ângulos', bench: { bikes: 'Índice de Velocidade', yachts: 'Índice de Alcance', airplanes: 'Índice de Velocidade' }, rankOf: function(r, n) { return 'Posição #' + r + ' de ' + n; }, compare: 'Comparar', pick: 'Escolha Editorial', viewLabels: { bikes: ['Ângulo 1', 'Ângulo 2', 'Ângulo 3'], yachts: ['No Mar', 'Convés', 'Interior'], airplanes: ['Em Voo', 'Cabine', 'Cockpit'] } },
+        hi: { cars: 'हाइपरकार', bikes: 'स्पोर्ट्स बाइक', yachts: 'लग्ज़री यॉट', airplanes: 'विमान', all: 'सभी 20+', eyebrowSuffix: { bikes: '2026 संस्करण', yachts: '2026 फ़्लीट', airplanes: '2026 फ़्लीट' }, peakSuffix: 'शीर्ष', verdict: 'संपादकीय निर्णय', zoom: 'ज़ूम', ranked: '10 रैंक किए गए', angles: '3 एंगल', bench: { bikes: 'स्पीड इंडेक्स', yachts: 'रेंज इंडेक्स', airplanes: 'स्पीड इंडेक्स' }, rankOf: function(r, n) { return 'रैंक #' + r + ' / ' + n; }, compare: 'तुलना करें', pick: 'संपादकीय पसंद', viewLabels: { bikes: ['एंगल 1', 'एंगल 2', 'एंगल 3'], yachts: ['समुद्र', 'डेक', 'इंटीरियर'], airplanes: ['उड़ान', 'केबिन', 'कॉकपिट'] } },
+        ar: { cars: 'السيارات الخارقة', bikes: 'دراجات رياضية', yachts: 'يخوت فاخرة', airplanes: 'طيران', all: 'كل 20+', eyebrowSuffix: { bikes: 'إصدار 2026', yachts: 'أسطول 2026', airplanes: 'أسطول 2026' }, peakSuffix: 'أقصى', verdict: 'رأي التحرير', zoom: 'تكبير', ranked: '10 مصنفة', angles: '3 زوايا', bench: { bikes: 'مؤشر السرعة', yachts: 'مؤشر المدى', airplanes: 'مؤشر السرعة' }, rankOf: function(r, n) { return 'المركز #' + r + ' من ' + n; }, compare: 'قارن', pick: 'اختيار التحرير', viewLabels: { bikes: ['زاوية 1', 'زاوية 2', 'زاوية 3'], yachts: ['في البحر', 'السطح', 'المقصورة'], airplanes: ['في الجو', 'المقصورة', 'قمرة القيادة'] } },
+        ko: { cars: '하이퍼카', bikes: '스포츠 바이크', yachts: '요트', airplanes: '항공', all: '전체 20+', eyebrowSuffix: { bikes: '2026 에디션', yachts: '2026 플릿', airplanes: '2026 플릿' }, peakSuffix: '최고', verdict: '에디토리얼 평가', zoom: '확대', ranked: '10개 순위', angles: '3가지 각도', bench: { bikes: '최고속도 지수', yachts: '항속거리 지수', airplanes: '속도 지수' }, rankOf: function(r, n) { return '#' + r + ' / ' + n; }, compare: '비교', pick: '에디토리얼 픽', viewLabels: { bikes: ['뷰 1', '뷰 2', '뷰 3'], yachts: ['외관', '갑판', '내부'], airplanes: ['비행', '객실', '조종석'] } },
+        it: { cars: 'Hypercar', bikes: 'Moto', yachts: 'Yacht', airplanes: 'Aviazione', all: 'Tutte 20+', eyebrowSuffix: { bikes: 'Edizione 2026', yachts: 'Flotta 2026', airplanes: 'Flotta 2026' }, peakSuffix: 'Max', verdict: 'Verdetto Editoriale', zoom: 'Zoom', ranked: '10 Classificati', angles: '3 Angoli', bench: { bikes: 'Indice Velocità', yachts: 'Indice Autonomia', airplanes: 'Indice Velocità' }, rankOf: function(r, n) { return 'Pos. #' + r + ' di ' + n; }, compare: 'Confronta', pick: 'Scelta Editoriale', viewLabels: { bikes: ['Vista 1', 'Vista 2', 'Vista 3'], yachts: ['In Mare', 'Ponte', 'Interni'], airplanes: ['In Volo', 'Cabina', 'Cockpit'] } }
+      };
+      var L = i18n[lang] || i18n.en;
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function(m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function splitTwoTone(text) {
+        var words = String(text || '').trim().split(/\s+/);
+        if (words.length < 2) return esc(text);
+        var idx = words.length >= 4 ? words.length - 2 : words.length - 1;
+        return esc(words.slice(0, idx).join(' ')) + ' <span class="sc-title-accent">' + esc(words.slice(idx).join(' ')) + '</span>';
+      }
+
+      // 1. Inject inline centered category tabs into the 56px frosted top bar
+      var nav = document.querySelector('nav.nav');
+      if (nav && !nav.querySelector('.sc-nav-tabs')) {
+        var tabs = document.createElement('div');
+        tabs.className = 'sc-nav-tabs';
+        tabs.setAttribute('aria-label', 'Categories');
+        var navItems = [
+          { key: 'cars', href: homeHref, label: L.cars },
+          { key: 'bikes', href: prefix + '/articles/top-10-sports-bikes-2026.html', label: L.bikes },
+          { key: 'yachts', href: prefix + '/articles/top-10-luxury-yachts.html', label: L.yachts },
+          { key: 'airplanes', href: prefix + '/articles/top-10-airplanes.html', label: L.airplanes },
+          { key: 'all', href: homeHref + '#recentPosts', label: L.all + ' ▾' }
+        ];
+        tabs.innerHTML = navItems.map(function(item) {
+          return '<a href="' + item.href + '" class="sc-nav-tab' + (item.key === type ? ' active' : '') + '">' + esc(item.label) + '</a>';
+        }).join('');
+        var navRight = nav.querySelector('.nav-right');
+        if (navRight) nav.insertBefore(tabs, navRight);
+        else nav.appendChild(tabs);
+      }
+
+      // 2. Parse benchmark numbers from every card so fleet meters are 100% real data
+      function parseMetricNum(txt) {
+        if (!txt) return 0;
+        var clean = String(txt).replace(/,/g, '');
+        var mach = clean.match(/mach\s*([\d.]+)/i);
+        if (mach) return parseFloat(mach[1]) * 767;
+        var m = clean.match(/([\d.]+)/);
+        return m ? parseFloat(m[1]) : 0;
+      }
+
+      function findHeroPillIndex(card) {
+        var pills = Array.from(card.querySelectorAll('.spec-pill'));
+        var targets = type === 'yachts'
+          ? ['RANGE', 'REICHWEITE', 'RAYON', 'ALCANCE', 'AUTONOMIA', '航続', '항속', 'रेंज', 'مدى']
+          : ['SPEED', 'VMAX', 'VITESSE', 'VELOCIDAD', 'VELOCITÀ', 'スピード', '속도', 'गति', 'سرعة'];
+        for (var i = 0; i < pills.length; i++) {
+          var lbl = pills[i].querySelector('.label');
+          var t = lbl ? lbl.textContent.toUpperCase() : '';
+          for (var j = 0; j < targets.length; j++) {
+            if (t.indexOf(targets[j]) !== -1) return i;
+          }
+        }
+        return pills.length > 2 ? 2 : (pills.length > 1 ? 1 : 0);
+      }
+
+      var metrics = cards.map(function(card) {
+        var pills = card.querySelectorAll('.spec-pill');
+        var hi = findHeroPillIndex(card);
+        var valEl = pills[hi] ? pills[hi].querySelector('.val') : null;
+        return { hi: hi, raw: valEl ? valEl.textContent.trim() : '', num: parseMetricNum(valEl ? valEl.textContent : '') };
+      });
+      var maxMetric = Math.max.apply(null, metrics.map(function(m) { return m.num; }).concat([1]));
+      var peakDisplay = '';
+      metrics.forEach(function(m) { if (m.num === maxMetric && !peakDisplay) peakDisplay = m.raw; });
+
+      // 3. Upgrade .article-hero opening banner — EXACT 4-line match to demo!
+      //    (Relocate intro paragraph, author trust bar & sort toggle cleanly BELOW .showcase-feed
+      //    so 100% of SEO/AdSense copy, E-E-A-T links & community sort stay live without cluttering the hero!)
+      var hero = document.querySelector('.article-hero');
+      var feedEl = document.querySelector('.showcase-feed');
+      var contentEl = document.querySelector('.content');
+      var aboutBox = document.getElementById('scAboutList');
+      if (!aboutBox && feedEl && feedEl.parentNode) {
+        aboutBox = document.createElement('section');
+        aboutBox.id = 'scAboutList';
+        aboutBox.className = 'sc-about-list';
+        feedEl.parentNode.insertBefore(aboutBox, feedEl.nextSibling);
+      }
+
+      if (hero && !hero.classList.contains('sc-hero-enhanced')) {
+        hero.classList.add('sc-hero-enhanced');
+        var lblEl = hero.querySelector('.label');
+        if (lblEl) {
+          var suf = (L.eyebrowSuffix && L.eyebrowSuffix[type]) || '2026';
+          var rawLbl = lblEl.textContent.trim();
+          if (rawLbl.indexOf('·') === -1) {
+            lblEl.textContent = rawLbl + ' · ' + suf;
+          }
+        }
+        var h1 = hero.querySelector('h1');
+        if (h1) h1.innerHTML = splitTwoTone(h1.textContent.trim());
+        var statsStrip = document.createElement('div');
+        statsStrip.className = 'sc-fleet-stats';
+        var parts = [L.ranked];
+        if (peakDisplay) parts.push(peakDisplay + ' ' + (L.peakSuffix || 'Peak'));
+        parts.push(L.angles);
+        statsStrip.innerHTML = parts.map(function(p, i) {
+          return (i > 0 ? '<span class="sc-dot-sep">•</span>' : '') + '<span>' + esc(p) + '</span>';
+        }).join('');
+        hero.appendChild(statsStrip);
+      }
+
+      // Move ONLY the intro <p> (before .showcase-feed), .author-trust-bar & .rank-sort-bar cleanly into #scAboutList below the feed
+      function tidyArticleHeader() {
+        if (!aboutBox) return;
+        if (contentEl && feedEl) {
+          Array.from(contentEl.children).forEach(function(ch) {
+            if (ch.tagName === 'P' && !ch.classList.contains('sc-moved-intro') &&
+                (ch.compareDocumentPosition(feedEl) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+              ch.classList.add('sc-moved-intro');
+              aboutBox.appendChild(ch);
+            }
+          });
+        }
+        if (hero) {
+          var trust = hero.querySelector('.author-trust-bar');
+          if (trust) aboutBox.appendChild(trust);
+        }
+        var sortBar = document.querySelector('.rank-sort-bar');
+        if (sortBar && sortBar.parentElement !== aboutBox) {
+          aboutBox.insertBefore(sortBar, aboutBox.firstChild);
+        }
+      }
+      tidyArticleHeader();
+      if (contentEl && 'MutationObserver' in window) {
+        var headerMo = new MutationObserver(tidyArticleHeader);
+        headerMo.observe(contentEl, { childList: true, subtree: true });
+        setTimeout(function() { tidyArticleHeader(); headerMo.disconnect(); }, 2500);
+      }
+
+      // 4. Helper to relocate interactive buttons from .card-top into bottom command bar
+      function syncCardButtons(card, target) {
+        if (!target) return;
+        var cardTop = card.querySelector('.card-top');
+        if (!cardTop) return;
+        var btns = cardTop.querySelectorAll('.vote-btn, .showcase-specs-btn, .compare-trigger-btn, .share-btn');
+        btns.forEach(function(btn) {
+          if (btn.classList.contains('compare-trigger-btn') && !btn.querySelector('.sc-btn-lbl')) {
+            var span = document.createElement('span');
+            span.className = 'sc-btn-lbl';
+            span.textContent = L.compare;
+            btn.appendChild(span);
+          }
+          if (btn.parentElement !== target) {
+            target.appendChild(btn);
+          }
+        });
+      }
+
+      var viewLabels = L.viewLabels[type] || ['1', '2', '3'];
+      var totalCards = cards.length;
+
+      // 5. Enhance each .showcase-card into Cinema Showroom + Details B (Stat Spotlight)
+      cards.forEach(function(card, idx) {
+        if (card.classList.contains('sc-enhanced')) return;
+        card.classList.add('sc-enhanced');
+
+        var rankNum = idx + 1;
+        var padRank = rankNum < 10 ? '0' + rankNum : String(rankNum);
+        var theme = colorMap[rankNum] || { accent: pal.accent, accent2: pal.accent, glow: pal.glow, maker: pal.label.toUpperCase() };
+        var h2 = card.querySelector('h2');
+        var fullName = h2 ? h2.textContent.trim() : ('#' + rankNum);
+
+        var gallery = card.querySelector('.bento-gallery');
+        if (gallery) {
+          var heroItem = gallery.querySelector('.bento-item.hero');
+          var heroImg = heroItem ? heroItem.querySelector('img') : null;
+          var allImgs = Array.from(gallery.querySelectorAll('.bento-item img'));
+          var savedAngles = allImgs.slice(0, 3).map(function(img, ai) {
+            return {
+              src: img.getAttribute('src') || img.src,
+              alt: img.getAttribute('alt') || (fullName + ' - ' + (viewLabels[ai] || (ai + 1))),
+              label: viewLabels[ai] || ('View ' + (ai + 1))
+            };
+          });
+
+          // Top floating bar (rank + brand + counter | zoom)
+          var topHud = document.createElement('div');
+          topHud.className = 'sc-stage-top';
+          topHud.innerHTML =
+            '<div class="sc-stage-badges">' +
+              '<span class="sc-rank-pill">#' + rankNum + '</span>' +
+              '<span class="sc-brand-pill">' + esc(theme.maker) + '</span>' +
+              '<span class="sc-counter-pill">' + padRank + ' / ' + totalCards + '</span>' +
+            '</div>' +
+            '<button type="button" class="sc-zoom-pill" aria-label="' + esc(L.zoom) + '"><i class="fa-solid fa-expand"></i> <span>' + esc(L.zoom) + '</span></button>';
+          gallery.appendChild(topHud);
+
+          var zoomBtn = topHud.querySelector('.sc-zoom-pill');
+          if (zoomBtn && heroImg) {
+            zoomBtn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              heroImg.click();
+            });
+          }
+
+          // Bottom floating title + 3-up angle switcher
+          var bottomHud = document.createElement('div');
+          bottomHud.className = 'sc-stage-bottom';
+
+          var titleWrap = document.createElement('div');
+          titleWrap.className = 'sc-stage-title-wrap';
+          titleWrap.innerHTML =
+            '<div class="sc-stage-eyebrow">' + esc(L.pick) + ' #' + rankNum + '</div>' +
+            '<div class="sc-stage-title">' + splitTwoTone(fullName) + '</div>';
+          bottomHud.appendChild(titleWrap);
+
+          if (savedAngles.length > 1 && heroImg) {
+            var dockEl = document.createElement('div');
+            dockEl.className = 'sc-angle-dock';
+            savedAngles.forEach(function(ang, ai) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'sc-angle-thumb' + (ai === 0 ? ' active' : '');
+              b.setAttribute('aria-label', fullName + ' - ' + ang.label);
+              b.innerHTML = '<img src="' + esc(ang.src) + '" alt="" loading="lazy" decoding="async"><span>' + esc(ang.label) + '</span>';
+              b.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (b.classList.contains('active')) return;
+                dockEl.querySelectorAll('.sc-angle-thumb').forEach(function(t) { t.classList.remove('active'); });
+                b.classList.add('active');
+                heroImg.classList.add('sc-img-swap');
+                setTimeout(function() {
+                  heroImg.src = ang.src;
+                  heroImg.alt = ang.alt;
+                  heroImg.classList.remove('sc-img-swap');
+                }, 140);
+              });
+              dockEl.appendChild(b);
+            });
+            bottomHud.appendChild(dockEl);
+          }
+
+          gallery.appendChild(bottomHud);
+        }
+
+        // Enhanced Details B: Stat Spotlight Ribbon + Real Benchmark Meter
+        var specGrid = card.querySelector('.spec-grid');
+        if (specGrid) {
+          var mInfo = metrics[idx];
+          var pills = Array.from(specGrid.querySelectorAll('.spec-pill'));
+          var heroPill = pills[mInfo.hi] || pills[0];
+          var supportPills = pills.filter(function(p) { return p !== heroPill; });
+          var pct = Math.max(36, Math.min(100, Math.round((mInfo.num / maxMetric) * 100)));
+
+          var ribbon = document.createElement('div');
+          ribbon.className = 'sc-spotlight-ribbon';
+
+          var mainRow = document.createElement('div');
+          mainRow.className = 'sc-spotlight-main';
+
+          if (heroPill) {
+            var hLbl = heroPill.querySelector('.label');
+            var hVal = heroPill.querySelector('.val');
+            var heroBlock = document.createElement('div');
+            heroBlock.className = 'sc-hero-metric';
+            heroBlock.innerHTML =
+              '<span class="sc-hero-metric-lbl"><span class="sc-pulse-dot"></span>' + esc(hLbl ? hLbl.textContent.trim() : '') + '</span>' +
+              '<span class="sc-hero-metric-val">' + esc(hVal ? hVal.textContent.trim() : '') + '</span>';
+            mainRow.appendChild(heroBlock);
+          }
+
+          var supportWrap = document.createElement('div');
+          supportWrap.className = 'sc-support-metrics';
+          supportPills.forEach(function(p) {
+            var sLbl = p.querySelector('.label');
+            var sVal = p.querySelector('.val');
+            var cell = document.createElement('div');
+            cell.className = 'sc-support-cell';
+            cell.innerHTML =
+              '<span class="sc-support-lbl">' + esc(sLbl ? sLbl.textContent.trim() : '') + '</span>' +
+              '<span class="sc-support-val">' + esc(sVal ? sVal.textContent.trim() : '') + '</span>';
+            supportWrap.appendChild(cell);
+          });
+          mainRow.appendChild(supportWrap);
+          ribbon.appendChild(mainRow);
+
+          var meter = document.createElement('div');
+          meter.className = 'sc-bench-meter';
+          var benchLabel = (L.bench && L.bench[type]) || 'Performance Index';
+          meter.innerHTML =
+            '<div class="sc-bench-meta"><span>' + esc(benchLabel) + (peakDisplay ? ' (' + esc(peakDisplay) + ')' : '') + '</span><span class="sc-bench-pct">' + pct + '%</span></div>' +
+            '<div class="sc-bench-track"><div class="sc-bench-fill" style="width:' + pct + '%"></div></div>';
+          ribbon.appendChild(meter);
+
+          specGrid.parentNode.insertBefore(ribbon, specGrid);
+        }
+
+        // Editorial Verdict eyebrow right above card description paragraph
+        var copyP = card.querySelector(':scope > p');
+        if (copyP) {
+          var vWrap = document.createElement('div');
+          vWrap.className = 'sc-verdict-block';
+          vWrap.innerHTML = '<div class="sc-verdict-eyebrow"><span class="sc-verdict-rule"></span>' + esc(L.verdict) + '</div>';
+          copyP.parentNode.insertBefore(vWrap, copyP);
+          vWrap.appendChild(copyP);
+        }
+
+        // Bottom cohesive command bar (brand/rank pill left | Like · Specs · Compare right)
+        var cmdBar = document.createElement('div');
+        cmdBar.className = 'sc-command-bar';
+        cmdBar.innerHTML =
+          '<div class="sc-command-meta">' +
+            '<span class="sc-pulse-dot"></span>' +
+            '<span class="sc-command-brand">' + esc(theme.maker) + '</span>' +
+            '<span class="sc-dot-sep">•</span>' +
+            '<span class="sc-command-rank">' + esc(L.rankOf(rankNum, totalCards)) + '</span>' +
+          '</div>' +
+          '<div class="sc-command-actions"></div>';
+        card.appendChild(cmdBar);
+
+        var actionTarget = cmdBar.querySelector('.sc-command-actions');
+        syncCardButtons(card, actionTarget);
+
+        // Observe .card-top briefly so buttons injected later by app.js (Specs, Compare) move cleanly too
+        var cardTopEl = card.querySelector('.card-top');
+        if (cardTopEl && 'MutationObserver' in window) {
+          var mo = new MutationObserver(function() { syncCardButtons(card, actionTarget); });
+          mo.observe(cardTopEl, { childList: true, subtree: true });
+          setTimeout(function() { syncCardButtons(card, actionTarget); mo.disconnect(); }, 2500);
+        }
+      });
     }
 
     if (document.readyState === 'loading') {
