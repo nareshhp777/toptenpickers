@@ -3379,6 +3379,356 @@ setTimeout(() => {
     });
   }
 
+  // Recent Posts Showroom v2: Spotlight Carousel + Indexed Editorial Directory
+  function initRecentPostsDirectory() {
+    const section = document.getElementById('recentPosts');
+    const cardGrid = section ? section.querySelector('.card-grid') : null;
+    const filterBar = document.getElementById('categoryFilterBar');
+    if (!section || !cardGrid || !filterBar || section.dataset.rpV2) return;
+    section.dataset.rpV2 = 'true';
+    section.classList.add('rp-v2');
+
+    const lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+    const uiMap = {
+      en: { lists: 'Curated Lists', icons: 'Ranked Icons', langs: 'Languages', updated: 'Updated 2026', featured: 'Featured', open: 'Open Full Ranking', more: 'More Rankings · Click any row to read', heat: 'Community Heat', searchPh: 'Filter rankings...', showing: (n, tot) => `Showing ${n} of ${tot} lists`, empty: (q) => `No rankings matched "${q}".`, specs: 'Full Specs', readMin: 'min' },
+      es: { lists: 'Listas Curadas', icons: 'Íconos Rankeados', langs: 'Idiomas', updated: 'Actualizado 2026', featured: 'Destacado', open: 'Ver Ranking Completo', more: 'Más Rankings · Haz clic para leer', heat: 'Popularidad', searchPh: 'Filtrar rankings...', showing: (n, tot) => `Mostrando ${n} de ${tot} listas`, empty: (q) => `Sin resultados para "${q}".`, specs: 'Ficha Completa', readMin: 'min' },
+      de: { lists: 'Kuratierte Listen', icons: 'Gelistete Ikonen', langs: 'Sprachen', updated: 'Stand 2026', featured: 'Highlight', open: 'Vollständiges Ranking', more: 'Weitere Rankings · Zum Lesen klicken', heat: 'Beliebtheit', searchPh: 'Rankings filtern...', showing: (n, tot) => `${n} von ${tot} Listen`, empty: (q) => `Keine Treffer für „${q}“.`, specs: 'Volle Daten', readMin: 'Min.' },
+      fr: { lists: 'Listes Sélectionnées', icons: 'Icônes Classées', langs: 'Langues', updated: 'Édition 2026', featured: 'À la une', open: 'Voir le Classement', more: 'Autres Classements · Cliquer pour lire', heat: 'Popularité', searchPh: 'Filtrer...', showing: (n, tot) => `${n} sur ${tot} listes`, empty: (q) => `Aucun résultat pour « ${q} ».`, specs: 'Fiche Complète', readMin: 'min' },
+      ja: { lists: '厳選リスト', icons: '掲載アイコン', langs: '言語対応', updated: '2026年更新', featured: '注目', open: 'ランキングを見る', more: 'その他のランキング', heat: '人気度', searchPh: 'ランキングを検索...', showing: (n, tot) => `${tot}件中 ${n}件表示`, empty: (q) => `「${q}」に一致する結果はありません。`, specs: '詳細スペック', readMin: '分' },
+      pt: { lists: 'Listas Curadas', icons: 'Ícones Ranqueados', langs: 'Idiomas', updated: 'Atualizado 2026', featured: 'Destaque', open: 'Ver Ranking Completo', more: 'Mais Rankings · Clique para ler', heat: 'Popularidade', searchPh: 'Filtrar rankings...', showing: (n, tot) => `Mostrando ${n} de ${tot} listas`, empty: (q) => `Nenhum resultado para "${q}".`, specs: 'Ficha Completa', readMin: 'min' },
+      hi: { lists: 'चुनिंदा सूचियाँ', icons: 'रैंक किए गए', langs: 'भाषाएँ', updated: '2026 अपडेट', featured: 'फ़ीचर्ड', open: 'पूरी रैंकिंग देखें', more: 'और रैंकिंग · पढ़ने के लिए क्लिक करें', heat: 'लोकप्रियता', searchPh: 'रैंकिंग खोजें...', showing: (n, tot) => `${tot} में से ${n} सूचियाँ`, empty: (q) => `"${q}" से कोई परिणाम नहीं मिला।`, specs: 'पूरे स्पेक्स', readMin: 'मिनट' },
+      ar: { lists: 'قوائم مختارة', icons: 'أيقونات مصنفة', langs: 'لغات', updated: 'تحديث 2026', featured: 'مميز', open: 'عرض التصنيف الكامل', more: 'المزيد من التصنيفات · انقر للقراءة', heat: 'الشعبية', searchPh: 'تصفية القوائم...', showing: (n, tot) => `عرض ${n} من ${tot} قائمة`, empty: (q) => `لا توجد نتائج لـ "${q}".`, specs: 'مواصفات كاملة', readMin: 'د' },
+      ko: { lists: '큐레이션 목록', icons: '순위 아이콘', langs: '언어 지원', updated: '2026 업데이트', featured: '추천', open: '전체 순위 보기', more: '더 많은 순위 · 클릭하여 보기', heat: '인기도', searchPh: '순위 필터...', showing: (n, tot) => `${tot}개 중 ${n}개 표시`, empty: (q) => `"${q}" 결과가 없습니다.`, specs: '전체 스펙', readMin: '분' },
+      it: { lists: 'Liste Selezionate', icons: 'Icone Classificate', langs: 'Lingue', updated: 'Aggiornato 2026', featured: 'In Evidenza', open: 'Apri Classifica', more: 'Altre Classifiche · Clicca per leggere', heat: 'Popolarità', searchPh: 'Filtra classifiche...', showing: (n, tot) => `${n} di ${tot} liste`, empty: (q) => `Nessun risultato per "${q}".`, specs: 'Scheda Completa', readMin: 'min' }
+    };
+    const L = uiMap[lang] || uiMap.en;
+
+    const metaBySlug = {
+      'top-10-sports-bikes-2026':    { accent: '#f87171', accentL: '#dc2626', winner: 'Ducati Panigale V4 R', peak: '249+ mph Peak', read: '4', img: 'https://ik.imagekit.io/toptenpicker/bikes/ducati-panigale-v4-r/angle1.webp' },
+      'top-10-luxury-yachts':        { accent: '#38bdf8', accentL: '#0284c7', winner: 'REV Ocean (183m)', peak: '21,000 NM Peak', read: '5', img: 'https://ik.imagekit.io/toptenpicker/yachts/rev-ocean/angle1.webp' },
+      'top-10-airplanes':            { accent: '#fbbf24', accentL: '#d97706', winner: 'Bombardier Global 8000', peak: 'Mach 0.94 Peak', read: '5', img: 'https://ik.imagekit.io/toptenpicker/airplanes/bombardier-global-8000/angle1.webp' },
+      'top-10-f1-cars-all-time':     { accent: '#fb7185', accentL: '#e11d48', winner: 'McLaren MP4/4', read: '6' },
+      'top-10-must-have-tech-gadgets': { accent: '#a78bfa', accentL: '#7c3aed', winner: 'Vision Pro 2', read: '4' },
+      'top-10-electric-sports-bikes': { accent: '#34d399', accentL: '#059669', winner: 'Lightning LS-218', read: '4' },
+      'top-10-high-speed-trains':    { accent: '#60a5fa', accentL: '#2563eb', winner: 'L0 Series Maglev', read: '5' },
+      'top-10-professional-cameras': { accent: '#c084fc', accentL: '#9333ea', winner: 'Sony α1 II', read: '5' },
+      'top-10-powerboats':           { accent: '#22d3ee', accentL: '#0891b2', winner: 'Mystic C5000', read: '4' },
+      'top-10-gaming-consoles':      { accent: '#818cf8', accentL: '#4f46e5', winner: 'PlayStation 2', read: '5' },
+      'top-10-electric-sports-cars': { accent: '#34d399', accentL: '#059669', winner: 'Rimac Nevera R', read: '5' },
+      'top-10-smartphones':          { accent: '#60a5fa', accentL: '#2563eb', winner: 'Flagship Pro', read: '5' },
+      'top-10-gaming-laptops':       { accent: '#a78bfa', accentL: '#7c3aed', winner: 'ROG Strix Scar', read: '5' },
+      'top-10-pc-games':             { accent: '#f472b6', accentL: '#db2777', winner: 'The Witcher 3', read: '6' },
+      'top-10-mobile-games':         { accent: '#38bdf8', accentL: '#0284c7', winner: 'Genshin Impact', read: '4' },
+      'top-10-gaming-companies':     { accent: '#fb923c', accentL: '#ea580c', winner: 'Sony Interactive', read: '5' },
+      'top-10-most-interesting-websites': { accent: '#2dd4bf', accentL: '#0d9488', winner: 'Wikipedia', read: '4' },
+      'top-10-greatest-movies':      { accent: '#fb923c', accentL: '#ea580c', winner: 'The Godfather', read: '6' },
+      'top-10-bingeworthy-series':   { accent: '#22d3ee', accentL: '#0891b2', winner: 'Breaking Bad', read: '5' },
+      'top-10-greatest-albums':      { accent: '#f59e0b', accentL: '#d97706', winner: 'Dark Side of the Moon', read: '5' }
+    };
+
+    const cards = Array.from(cardGrid.querySelectorAll('.card'));
+    if (!cards.length) return;
+    const totalCount = cards.length;
+
+    // 1. Two-tone header upgrade + quiet 3-stat editorial pulse bar
+    const header = section.querySelector('.recent-header');
+    if (header) {
+      const h2 = header.querySelector('h2');
+      if (h2 && !h2.querySelector('.rp-title-accent')) {
+        const words = h2.textContent.trim().split(/\s+/);
+        if (words.length >= 2) {
+          h2.innerHTML = escapeHtml(words.slice(0, -1).join(' ')) + ' <span class="rp-title-accent">' + escapeHtml(words[words.length - 1]) + '</span>';
+        }
+      }
+      const pulse = document.createElement('div');
+      pulse.className = 'rp-pulse-bar';
+      pulse.innerHTML =
+        `<span class="rp-pulse-item"><span class="rp-pulse-dot"></span>${totalCount} ${escapeHtml(L.lists)}</span>` +
+        `<span class="rp-pulse-sep">•</span>` +
+        `<span class="rp-pulse-item">${totalCount * 10} ${escapeHtml(L.icons)}</span>` +
+        `<span class="rp-pulse-sep">•</span>` +
+        `<span class="rp-pulse-item">10 ${escapeHtml(L.langs)}</span>` +
+        `<span class="rp-pulse-updated">${escapeHtml(L.updated)}</span>`;
+      header.appendChild(pulse);
+    }
+
+    // 2. Quick Search pill inside filter bar
+    const searchWrap = document.createElement('div');
+    searchWrap.className = 'rp-search-wrap';
+    searchWrap.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i><input type="search" id="rpQuickSearch" placeholder="${escapeHtml(L.searchPh)}" aria-label="${escapeHtml(L.searchPh)}" autocomplete="off">`;
+    const sortToggle = filterBar.querySelector('.sort-toggle');
+    if (sortToggle) filterBar.insertBefore(searchWrap, sortToggle);
+    else filterBar.appendChild(searchWrap);
+
+    // 3. Build Top-3 Live Spotlight Carousel above directory
+    const featuredSlugs = ['top-10-sports-bikes-2026', 'top-10-luxury-yachts', 'top-10-airplanes'];
+    const featuredCards = featuredSlugs.map(slug =>
+      cards.find(c => (c.querySelector('.card-vote-btn')?.dataset.item || '') === slug)
+    ).filter(Boolean);
+
+    const spotlight = document.createElement('div');
+    spotlight.id = 'rpSpotlight';
+    spotlight.className = 'rp-spotlight';
+    cardGrid.parentNode.insertBefore(spotlight, cardGrid);
+
+    let spotIdx = 0;
+    function renderSpotlight() {
+      if (!featuredCards.length) { spotlight.style.display = 'none'; return; }
+      const safe = spotIdx % featuredCards.length;
+      const card = featuredCards[safe];
+      const slug = card.querySelector('.card-vote-btn')?.dataset.item || '';
+      const meta = metaBySlug[slug] || { accent: '#fb923c', accentL: '#ea580c', winner: '', peak: '10 Ranked', read: '5' };
+      const href = card.getAttribute('href') || '#';
+      const badgeEl = card.querySelector('.card-badge');
+      const badgeText = badgeEl ? badgeEl.textContent.trim() : '';
+      const titleText = card.querySelector('h3')?.textContent.trim() || '';
+      const descText = card.querySelector('p')?.textContent.trim() || '';
+      const fallbackImg = card.querySelector('.card-thumb')?.getAttribute('src') || '/covers/default-thumb.svg';
+      const imgUrl = meta.img || fallbackImg;
+      const voteBtn = card.querySelector('.card-vote-btn');
+      const isVoted = voteBtn ? voteBtn.classList.contains('voted') : false;
+      const voteCount = voteBtn ? (voteBtn.querySelector('.vote-count')?.textContent || '0') : '0';
+
+      spotlight.style.setProperty('--rp-spot-accent', meta.accent);
+      spotlight.style.setProperty('--rp-spot-accent-l', meta.accentL);
+
+      const dotsHtml = featuredCards.length > 1
+        ? `<div class="rp-spot-dots">${featuredCards.map((fc, si) => `<button type="button" class="rp-spot-dot${si === safe ? ' active' : ''}" data-spot-idx="${si}" aria-label="Featured ${si + 1}"></button>`).join('')}</div>`
+        : '';
+
+      spotlight.innerHTML = `
+        <a href="${escapeHtml(href)}" class="rp-spot-media">
+          <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';">
+          <div class="rp-spot-fade"></div>
+          <div class="rp-spot-badges">
+            <span class="rp-spot-feat">${escapeHtml(L.featured)} 0${safe + 1}/0${featuredCards.length}</span>
+            ${meta.peak ? `<span class="rp-spot-peak">${escapeHtml(meta.peak)}</span>` : ''}
+          </div>
+          ${meta.winner ? `<div class="rp-spot-winner"><span class="rp-spot-rank">#1</span><span>${escapeHtml(meta.winner)}</span></div>` : ''}
+        </a>
+        <div class="rp-spot-body">
+          <div class="rp-spot-meta-row">
+            <div class="rp-spot-cat">
+              <span class="rp-cat-dot"></span>
+              <span>${escapeHtml(badgeText)}</span>
+              <span class="rp-pulse-sep">•</span>
+              <span class="rp-read-time">${escapeHtml(meta.read)} ${escapeHtml(L.readMin)}</span>
+            </div>
+            ${dotsHtml}
+          </div>
+          <h3 class="rp-spot-title">${escapeHtml(titleText)}</h3>
+          <p class="rp-spot-desc">${escapeHtml(descText)}</p>
+          <div class="rp-spot-chips">
+            <span>10 Ranked</span>
+            ${meta.peak ? `<span>${escapeHtml(meta.peak)}</span>` : ''}
+            <span>${escapeHtml(L.specs)}</span>
+          </div>
+          <div class="rp-spot-actions">
+            <a href="${escapeHtml(href)}" class="rp-spot-cta"><span>${escapeHtml(L.open)}</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <button type="button" class="rp-spot-like${isVoted ? ' voted' : ''}" data-spot-slug="${escapeHtml(slug)}" aria-label="${escapeHtml(t('like'))}">
+              <i class="fa-${isVoted ? 'solid' : 'regular'} fa-heart"></i> <span>${escapeHtml(voteCount)}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    spotlight.addEventListener('click', (e) => {
+      const dot = e.target.closest('.rp-spot-dot');
+      if (dot) {
+        e.preventDefault();
+        spotIdx = parseInt(dot.dataset.spotIdx, 10) || 0;
+        renderSpotlight();
+        return;
+      }
+      const likeProxy = e.target.closest('.rp-spot-like');
+      if (likeProxy) {
+        e.preventDefault();
+        const slug = likeProxy.dataset.spotSlug;
+        const targetBtn = cards.map(c => c.querySelector('.card-vote-btn')).find(b => b && b.dataset.item === slug);
+        if (targetBtn) {
+          targetBtn.click();
+          setTimeout(() => { renderSpotlight(); refreshDirectoryMeta(); }, 80);
+        }
+      }
+    });
+
+    // 4. Enrich each .card row inside indexed directory container
+    const dirHeader = document.createElement('div');
+    dirHeader.className = 'rp-dir-header';
+    dirHeader.innerHTML = `<span>${escapeHtml(L.more)}</span><span>${escapeHtml(L.heat)}</span>`;
+    cardGrid.insertBefore(dirHeader, cardGrid.firstChild);
+
+    const dirFooter = document.createElement('div');
+    dirFooter.className = 'rp-dir-footer';
+    dirFooter.innerHTML = `<span id="rpShowingCount">${escapeHtml(L.showing(totalCount, totalCount))}</span>`;
+    cardGrid.appendChild(dirFooter);
+
+    const emptyEl = document.createElement('div');
+    emptyEl.className = 'rp-dir-empty';
+    emptyEl.style.display = 'none';
+    cardGrid.appendChild(emptyEl);
+
+    cards.forEach((card, idx) => {
+      const voteBtn = card.querySelector('.card-vote-btn');
+      const slug = voteBtn ? (voteBtn.dataset.item || '') : '';
+      const meta = metaBySlug[slug] || { accent: '#fb923c', accentL: '#ea580c', winner: '', read: '5' };
+      card.style.setProperty('--rp-accent', meta.accent);
+      card.style.setProperty('--rp-accent-l', meta.accentL);
+
+      // Upgrade thumbnail for top 3 flagship rows with real ImageKit photo (with local SVG fallback)
+      const thumbImg = card.querySelector('.card-thumb');
+      if (thumbImg && meta.img) {
+        const localFallback = thumbImg.getAttribute('src');
+        thumbImg.setAttribute('onerror', `this.onerror=null;this.src='${localFallback}';`);
+        thumbImg.src = meta.img;
+      }
+
+      // Left category hover rail + tabular index number
+      if (!card.querySelector('.rp-row-rail')) {
+        const rail = document.createElement('span');
+        rail.className = 'rp-row-rail';
+        rail.setAttribute('aria-hidden', 'true');
+        card.insertBefore(rail, card.firstChild);
+      }
+      if (!card.querySelector('.rp-row-idx')) {
+        const idxEl = document.createElement('span');
+        idxEl.className = 'rp-row-idx';
+        idxEl.textContent = String(idx + 1).padStart(2, '0');
+        card.insertBefore(idxEl, card.children[1] || null);
+      }
+
+      const body = card.querySelector('.card-body');
+      const badge = card.querySelector('.card-badge');
+      if (body && !body.querySelector('.rp-row-meta')) {
+        const metaRow = document.createElement('div');
+        metaRow.className = 'rp-row-meta';
+        const badgeTxt = badge ? badge.textContent.trim() : '';
+        metaRow.innerHTML =
+          `<span class="rp-cat-dot"></span>` +
+          `<span class="rp-row-cat">${escapeHtml(badgeTxt)}</span>` +
+          `<span class="rp-pulse-sep">•</span>` +
+          `<span class="rp-read-time">${escapeHtml(meta.read)} ${escapeHtml(L.readMin)}</span>`;
+        body.insertBefore(metaRow, body.firstChild);
+      }
+
+      const pEl = body ? body.querySelector('p') : null;
+      if (pEl && meta.winner && !body.querySelector('.rp-row-winner')) {
+        const wSpan = document.createElement('span');
+        wSpan.className = 'rp-row-winner';
+        wSpan.textContent = '#1 ' + meta.winner;
+        const subRow = document.createElement('div');
+        subRow.className = 'rp-row-sub';
+        subRow.appendChild(wSpan);
+        const dash = document.createElement('span');
+        dash.className = 'rp-row-dash';
+        dash.textContent = '—';
+        subRow.appendChild(dash);
+        pEl.parentNode.insertBefore(subRow, pEl);
+        subRow.appendChild(pEl);
+      }
+
+      // Add relative community heat mini-bar + circular arrow inside action bar
+      const actionBar = card.querySelector('.card-action-bar');
+      if (actionBar && !actionBar.querySelector('.rp-heat-track')) {
+        const heatWrap = document.createElement('div');
+        heatWrap.className = 'rp-vote-stack';
+        if (voteBtn) heatWrap.appendChild(voteBtn);
+        const track = document.createElement('div');
+        track.className = 'rp-heat-track';
+        track.innerHTML = '<div class="rp-heat-fill" style="width:20%"></div>';
+        heatWrap.appendChild(track);
+        actionBar.appendChild(heatWrap);
+
+        const arrow = document.createElement('span');
+        arrow.className = 'rp-row-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+        actionBar.appendChild(arrow);
+      }
+    });
+
+    function refreshDirectoryMeta() {
+      const currentCards = Array.from(cardGrid.querySelectorAll('.card'));
+      const visible = currentCards.filter(c => c.style.display !== 'none' && !c.classList.contains('filtering-out'));
+      const maxVotes = Math.max(...currentCards.map(c => parseInt(c.querySelector('.vote-count')?.textContent || '0', 10) || 0), 1);
+
+      visible.forEach((c, vi) => {
+        const idxEl = c.querySelector('.rp-row-idx');
+        if (idxEl) idxEl.textContent = String(vi + 1).padStart(2, '0');
+      });
+
+      currentCards.forEach(c => {
+        const v = parseInt(c.querySelector('.vote-count')?.textContent || '0', 10) || 0;
+        const pct = v > 0 ? Math.max(18, Math.round((v / maxVotes) * 100)) : 12;
+        const fill = c.querySelector('.rp-heat-fill');
+        if (fill) fill.style.width = pct + '%';
+      });
+
+      // Keep dirHeader at top and dirFooter/emptyEl at bottom after sorting appends
+      cardGrid.insertBefore(dirHeader, cardGrid.firstChild);
+      cardGrid.appendChild(emptyEl);
+      cardGrid.appendChild(dirFooter);
+
+      const countEl = document.getElementById('rpShowingCount');
+      if (countEl) countEl.textContent = L.showing(visible.length, totalCount);
+
+      const qInput = document.getElementById('rpQuickSearch');
+      const q = qInput ? qInput.value.trim() : '';
+      if (visible.length === 0) {
+        emptyEl.textContent = L.empty(q);
+        emptyEl.style.display = 'block';
+      } else {
+        emptyEl.style.display = 'none';
+      }
+    }
+
+    // Live Quick Search (works harmoniously alongside category filter buttons)
+    const searchInput = document.getElementById('rpQuickSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const activeFilterBtn = filterBar.querySelector('.filter-btn.active');
+        const activeCat = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+        cards.forEach(c => {
+          const catMatch = activeCat === 'all' || c.dataset.category === activeCat;
+          const textMatch = !q || (c.textContent || '').toLowerCase().includes(q);
+          c.style.display = (catMatch && textMatch) ? '' : 'none';
+          c.classList.remove('filtering-out');
+        });
+        refreshDirectoryMeta();
+      });
+    }
+
+    // Re-index + update bars whenever filters, sorts, or async Worker votes arrive
+    filterBar.addEventListener('click', (e) => {
+      if (e.target.closest('.filter-btn')) {
+        if (searchInput) searchInput.value = '';
+        setTimeout(refreshDirectoryMeta, 320);
+      } else if (e.target.closest('.sort-pill')) {
+        setTimeout(() => { refreshDirectoryMeta(); renderSpotlight(); }, 50);
+      }
+    });
+
+    if ('MutationObserver' in window) {
+      let timer = null;
+      const voteMo = new MutationObserver(() => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          renderSpotlight();
+          refreshDirectoryMeta();
+        }, 120);
+      });
+      cards.forEach(c => {
+        const vc = c.querySelector('.vote-count');
+        if (vc) voteMo.observe(vc, { childList: true, characterData: true, subtree: true });
+      });
+    }
+
+    renderSpotlight();
+    refreshDirectoryMeta();
+  }
+
   // Shared Option B Helpers: Real Photo Cinema FX + Stat Count-Up + Showcase Specs Pop-Up
   let __cinemaRafIds = [];
   function cancelCinemaStats() {
@@ -3653,6 +4003,7 @@ setTimeout(() => {
       initInstantPrefetch();
       initServiceWorker();
       initVisualEnhancements();
+      initRecentPostsDirectory();
     });
   } else {
     initReadingProgress();
@@ -3669,6 +4020,7 @@ setTimeout(() => {
     initInstantPrefetch();
     initServiceWorker();
     initVisualEnhancements();
+    initRecentPostsDirectory();
   }
 })();
 
