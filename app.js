@@ -391,8 +391,15 @@
           </button>`;
         });
 
+        const storySegmentsHtml = Array.from({ length: loadOrder.length }, (_, si) => {
+          const segClass = si < i ? ' is-done' : (si === i ? ' is-active' : '');
+          return `<button type="button" class="story-seg${segClass}" data-target-rank="${loadOrder[si]}" aria-label="Go to #${si + 1}"></button>`;
+        }).join('');
+
         s.innerHTML = `
           <div class="bg" ${i === 0 ? `style="background-image: url('${IMAGEKIT_CDN}/cars/${c.folder}/front.webp${HERO_TRANSFORM}');"` : `data-bg="${IMAGEKIT_CDN}/cars/${c.folder}/front.webp${HERO_TRANSFORM}"`}></div>
+          <div class="mobile-hero-fade" aria-hidden="true"></div>
+          <div class="mobile-story-bar" aria-label="Ranking progress">${storySegmentsHtml}</div>
           <div class="noise"></div>
           <div class="vignette"></div>
           <div class="grid-lines"></div>
@@ -436,9 +443,9 @@
               <h2>${escapeHtml(c.name)}</h2>
             </div>
             <div class="specs">
-              <span><i class="fa-solid fa-gear"></i> ${escapeHtml(c.engine)}</span>
-              <span><i class="fas fa-horse-head"></i> ${convertUnit(c.hp)}</span>
-              <span><i class="fas fa-tachometer-alt"></i> ${convertUnit(c.speed)}</span>
+              <span><i class="fa-solid fa-gear"></i><span class="spec-chip-lbl">Engine</span><em class="spec-chip-val">${escapeHtml(c.engine)}</em></span>
+              <span><i class="fas fa-horse-head"></i><span class="spec-chip-lbl">Power</span><em class="spec-chip-val">${convertUnit(c.hp)}</em></span>
+              <span><i class="fas fa-tachometer-alt"></i><span class="spec-chip-lbl">Top Speed</span><em class="spec-chip-val">${convertUnit(c.speed)}</em></span>
             </div>
             <div class="expandable-content">
               <p class="desc">${escapeHtml(c.desc)}</p>
@@ -464,6 +471,13 @@
         container.appendChild(s);
 
 
+      });
+
+      container.addEventListener('click', (e) => {
+        const seg = e.target.closest('.story-seg');
+        if (!seg) return;
+        const targetEl = document.getElementById('car-' + seg.dataset.targetRank);
+        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
       });
 
       const sections = document.querySelectorAll('.car-section');
@@ -1365,12 +1379,22 @@
     }
 
 // Theme Toggle Logic
+function syncColorSchemeMeta(isLight) {
+  let meta = document.querySelector('meta[name="color-scheme"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'color-scheme';
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', isLight ? 'light' : 'dark');
+}
 document.addEventListener('click', e => {
   const toggleBtn = e.target.closest('.theme-toggle');
   if (toggleBtn) {
     const isLight = document.documentElement.classList.toggle('light-theme');
     const newTheme = isLight ? 'light' : 'dark';
     localStorage.setItem('theme', newTheme);
+    syncColorSchemeMeta(isLight);
     document.querySelectorAll('.theme-toggle i').forEach(icon => {
       icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
     });
@@ -1389,6 +1413,7 @@ document.addEventListener('click', e => {
 });
 setTimeout(() => {
   const isLight = document.documentElement.classList.contains('light-theme');
+  syncColorSchemeMeta(isLight);
   document.querySelectorAll('.theme-toggle i').forEach(icon => {
     icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
   });
@@ -2524,8 +2549,38 @@ setTimeout(() => {
     }
 
     let modal = null;
+    let compareFilterMode = 'all'; // 'all' | 'winners'
+    function buildCompareRibbonSvg(theme) {
+      if (theme === 'bikes') {
+        return `<svg viewBox="0 0 320 90" aria-hidden="true">
+          <circle cx="118" cy="60" r="14" fill="#0f172a" stroke="#ef4444" stroke-width="3.5"/>
+          <circle cx="222" cy="60" r="14" fill="#0f172a" stroke="#ef4444" stroke-width="3.5"/>
+          <path d="M118 60 L150 38 L194 34 L222 60 M150 38 L138 28 L120 34 M194 34 L210 26 L224 44" fill="none" stroke="#fda4af" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (theme === 'yachts') {
+        return `<svg viewBox="0 0 300 68" aria-hidden="true">
+          <path d="M22 46 L252 46 L278 31 L202 31 L188 18 L112 18 L94 31 L36 31 Z" fill="rgba(255,255,255,0.12)" stroke="#7dd3fc" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="116" y="10" width="52" height="8" rx="3" fill="rgba(255,255,255,0.18)" stroke="#bae6fd" stroke-width="2"/>
+        </svg>`;
+      }
+      if (theme === 'airplanes') {
+        return `<svg viewBox="0 0 120 50" aria-hidden="true">
+          <path d="M8 28 L96 22 Q112 21 114 24 Q112 27 96 28 L8 32 Z" fill="#e0e7ff"/>
+          <path d="M52 24 L28 6 L40 6 L72 23 Z" fill="#c7d2fe"/>
+          <path d="M52 29 L34 44 L44 44 L68 29 Z" fill="#a5b4fc"/>
+          <path d="M10 26 L4 14 L14 14 L22 26 Z" fill="#818cf8"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 360 90" aria-hidden="true">
+        <path d="M25 60 L58 46 L112 24 L208 22 L278 40 L330 48 L335 60 L292 60 A18 18 0 0 0 256 60 L114 60 A18 18 0 0 0 78 60 Z" fill="none" stroke="#fb923c" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="96" cy="60" r="13" fill="#0f172a" stroke="#fbbf24" stroke-width="3.5"/>
+        <circle cx="274" cy="60" r="13" fill="#0f172a" stroke="#fbbf24" stroke-width="3.5"/>
+      </svg>`;
+    }
     function ensureCompareModal(items) {
       if (modal) return modal;
+      const theme = detectCinemaTheme();
       modal = document.createElement('div');
       modal.id = 'compareModal';
       modal.className = 'compare-modal';
@@ -2534,7 +2589,7 @@ setTimeout(() => {
       modal.setAttribute('aria-label', t('compareTitle'));
 
       const optsHtml = items.map((it, idx) => `<option value="${idx}">#${it.rank} ${escapeHtml(it.name)}</option>`).join('');
-      function buildCustomDropdownHtml(id, ariaLabel) {
+      function buildMergedCardDropdownHtml(id, ariaLabel) {
         const listHtml = items.map((it, idx) => `
           <button type="button" class="compare-dd-option" role="option" data-idx="${idx}" aria-selected="false">
             <img src="${it.img}" alt="" class="compare-dd-thumb" loading="lazy" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
@@ -2543,31 +2598,48 @@ setTimeout(() => {
             <i class="fa-solid fa-check compare-dd-check" aria-hidden="true"></i>
           </button>`).join('');
         return `
-          <div class="compare-dd" data-select-id="${id}">
+          <div class="compare-dd compare-merged-card" data-select-id="${id}">
             <select id="${id}" class="compare-native-select" aria-hidden="true" tabindex="-1">${optsHtml}</select>
-            <button type="button" class="compare-dd-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="${ariaLabel}">
-              <img src="${items[0].img}" alt="" class="compare-dd-thumb" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
-              <span class="compare-dd-rank">#${items[0].rank}</span>
-              <span class="compare-dd-label">${escapeHtml(items[0].name)}</span>
-              <i class="fa-solid fa-chevron-down compare-dd-chevron" aria-hidden="true"></i>
+            <button type="button" class="compare-dd-trigger compare-merged-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="${ariaLabel}">
+              <div class="compare-merged-media">
+                <img src="${items[0].img}" alt="" class="compare-merged-img" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
+                <span class="compare-merged-rank">#${items[0].rank}</span>
+              </div>
+              <div class="compare-merged-foot">
+                <span class="compare-dd-label">${escapeHtml(items[0].name)}</span>
+                <i class="fa-solid fa-chevron-down compare-dd-chevron" aria-hidden="true"></i>
+              </div>
             </button>
             <div class="compare-dd-menu" role="listbox">${listHtml}</div>
           </div>`;
       }
       modal.innerHTML = `
-        <div class="compare-dialog">
-          <div class="compare-header">
-            <h3><i class="fa-solid fa-code-compare"></i> ${escapeHtml(t('compareTitle'))}</h3>
+        <div class="compare-dialog compare-v2">
+          <div class="compare-ribbon theme-${theme}">
+            <div class="compare-ribbon-handle" aria-hidden="true"></div>
+            <div class="compare-ribbon-left">
+              <h3><i class="fa-solid fa-code-compare"></i> <span>${escapeHtml(t('compare'))}</span></h3>
+              <span class="compare-score-pill" id="compareScorePill">0 – 0</span>
+            </div>
+            <div class="compare-ribbon-art" id="compareRibbonArt">${buildCompareRibbonSvg(theme)}</div>
             <button type="button" class="compare-close" id="compareClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="compare-ribbon-bar" aria-hidden="true"></div>
           </div>
-          <div id="compareCinemaBanner"></div>
-          <div class="compare-pickers">
-            ${buildCustomDropdownHtml('compareSelectA', 'First item')}
-            <span class="compare-vs">VS</span>
-            ${buildCustomDropdownHtml('compareSelectB', 'Second item')}
+          <div class="compare-body">
+            <div class="compare-cards-row">
+              ${buildMergedCardDropdownHtml('compareSelectA', 'First item')}
+              <span class="compare-vs-badge" aria-hidden="true">VS</span>
+              ${buildMergedCardDropdownHtml('compareSelectB', 'Second item')}
+            </div>
+            <div class="compare-meta-bar">
+              <span class="compare-lead-text" id="compareLeadText"></span>
+              <div class="compare-filter-pills" role="tablist" aria-label="Spec filter">
+                <button type="button" class="compare-filter-btn active" data-cfilter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="compare-filter-btn" data-cfilter="winners" role="tab" aria-selected="false">Winners</button>
+              </div>
+            </div>
+            <div class="compare-table compare-table-v2" id="compareTable"></div>
           </div>
-          <div class="compare-preview-row" id="comparePreviewRow"></div>
-          <div class="compare-table" id="compareTable"></div>
         </div>
       `;
       document.body.appendChild(modal);
@@ -2588,10 +2660,10 @@ setTimeout(() => {
         const it = items[idx];
         const trigger = dd.querySelector('.compare-dd-trigger');
         if (trigger && it) {
-          const img = trigger.querySelector('.compare-dd-thumb');
-          const rank = trigger.querySelector('.compare-dd-rank');
+          const img = trigger.querySelector('.compare-merged-img');
+          const rank = trigger.querySelector('.compare-merged-rank');
           const lbl = trigger.querySelector('.compare-dd-label');
-          if (img) img.src = it.img;
+          if (img) { img.src = it.img; img.alt = it.name; }
           if (rank) rank.textContent = '#' + it.rank;
           if (lbl) lbl.textContent = it.name;
         }
@@ -2673,6 +2745,18 @@ setTimeout(() => {
         });
       });
 
+      modal.querySelectorAll('.compare-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          compareFilterMode = btn.dataset.cfilter || 'all';
+          modal.querySelectorAll('.compare-filter-btn').forEach(b => {
+            const act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          renderCompare(items, parseInt(selA.value, 10), parseInt(selB.value, 10));
+        });
+      });
+
       selA.addEventListener('change', () => {
         const [aIdx, bIdx] = ensureDistinctPair(selA);
         renderCompare(items, aIdx, bIdx);
@@ -2707,27 +2791,14 @@ setTimeout(() => {
       const a = items[idxA];
       const b = items[idxB];
       if (!a || !b) return;
-      const bannerEl = modal.querySelector('#compareCinemaBanner');
-      if (bannerEl) {
-        bannerEl.innerHTML = buildCinemaHeroHtml({
-          theme: detectCinemaTheme(),
-          img: a.img,
-          title: `${a.name} vs ${b.name}`,
-          rank: `#${a.rank} vs #${b.rank}`,
-          compact: true
-        });
+
+      // Restart subtle ribbon art animation
+      const ribbonArt = modal.querySelector('#compareRibbonArt');
+      if (ribbonArt) {
+        ribbonArt.classList.remove('is-animating');
+        void ribbonArt.offsetWidth;
+        ribbonArt.classList.add('is-animating');
       }
-      const previewRow = modal.querySelector('#comparePreviewRow');
-      previewRow.innerHTML = `
-        <div class="compare-hero-card">
-          <img src="${a.img}" alt="${escapeHtml(a.name)}" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
-          <div class="compare-hero-name">#${a.rank} ${escapeHtml(a.name)}</div>
-        </div>
-        <div class="compare-hero-card">
-          <img src="${b.img}" alt="${escapeHtml(b.name)}" onerror="this.onerror=null;this.src='/covers/default-thumb.svg';">
-          <div class="compare-hero-name">#${b.rank} ${escapeHtml(b.name)}</div>
-        </div>
-      `;
 
       const labels = [];
       const seen = new Set();
@@ -2738,30 +2809,77 @@ setTimeout(() => {
         }
       });
 
-      const table = modal.querySelector('#compareTable');
-      table.innerHTML = labels.map(lbl => {
+      let winsA = 0, winsB = 0;
+      const rows = labels.map(lbl => {
         const sa = a.specs.find(s => s.label === lbl);
         const sb = b.specs.find(s => s.label === lbl);
         const va = sa ? sa.display : '—';
         const vb = sb ? sb.display : '—';
         let winA = false, winB = false;
+        let pctA = 0, pctB = 0;
         const dir = metricDirection(lbl);
         if (dir && sa && sb) {
           const na = parseMetricNumber(sa.raw);
           const nb = parseMetricNumber(sb.raw);
-          if (na !== null && nb !== null && na !== nb) {
-            if (dir === 'higher') { winA = na > nb; winB = nb > na; }
-            else { winA = na < nb; winB = nb < na; }
+          if (na !== null && nb !== null && na > 0 && nb > 0) {
+            if (dir === 'higher') {
+              const mx = Math.max(na, nb);
+              pctA = Math.round((na / mx) * 100);
+              pctB = Math.round((nb / mx) * 100);
+              if (na !== nb) { winA = na > nb; winB = nb > na; }
+            } else {
+              // Lower is better (0-100, price, weight): better value gets full 100% bar
+              const mn = Math.min(na, nb);
+              pctA = Math.round((mn / na) * 100);
+              pctB = Math.round((mn / nb) * 100);
+              if (na !== nb) { winA = na < nb; winB = nb < na; }
+            }
           }
         }
-        return `
-          <div class="compare-row">
-            <div class="compare-cell a${winA ? ' win' : ''}">${escapeHtml(va)}${winA ? ` <span class="win-badge">${escapeHtml(t('winner'))}</span>` : ''}</div>
-            <div class="compare-label">${escapeHtml(lbl)}</div>
-            <div class="compare-cell b${winB ? ' win' : ''}">${escapeHtml(vb)}${winB ? ` <span class="win-badge">${escapeHtml(t('winner'))}</span>` : ''}</div>
+        if (winA) winsA++;
+        if (winB) winsB++;
+        return { lbl, va, vb, winA, winB, pctA, pctB };
+      });
+
+      const scorePill = modal.querySelector('#compareScorePill');
+      if (scorePill) scorePill.textContent = `${winsA} – ${winsB}`;
+
+      const leadEl = modal.querySelector('#compareLeadText');
+      if (leadEl) {
+        if (winsA > winsB) {
+          const shortA = a.name.split(' ')[0];
+          leadEl.innerHTML = `${escapeHtml(shortA)} leads <strong>${winsA}–${winsB}</strong>`;
+        } else if (winsB > winsA) {
+          const shortB = b.name.split(' ')[0];
+          leadEl.innerHTML = `${escapeHtml(shortB)} leads <strong>${winsB}–${winsA}</strong>`;
+        } else {
+          leadEl.innerHTML = `Evenly matched <strong>${winsA}–${winsB}</strong>`;
+        }
+      }
+
+      const filteredRows = compareFilterMode === 'winners'
+        ? rows.filter(r => r.winA || r.winB)
+        : rows;
+
+      const table = modal.querySelector('#compareTable');
+      table.innerHTML = filteredRows.map(r => `
+        <div class="compare-row-v2">
+          <div class="compare-row-label">${escapeHtml(r.lbl)}</div>
+          <div class="compare-row-vals">
+            <div class="compare-val a${r.winA ? ' win' : ''}">
+              ${r.winA ? '<span class="compare-win-dot" aria-hidden="true"></span>' : ''}${escapeHtml(r.va)}
+            </div>
+            <div class="compare-val b${r.winB ? ' win' : ''}">
+              ${escapeHtml(r.vb)}${r.winB ? '<span class="compare-win-dot" aria-hidden="true"></span>' : ''}
+            </div>
           </div>
-        `;
-      }).join('');
+          ${(r.pctA || r.pctB) ? `
+          <div class="compare-row-bars" aria-hidden="true">
+            <div class="compare-bar-track a"><div class="compare-bar-fill a${r.winA ? ' win' : ''}" style="width:${r.pctA}%"></div></div>
+            <div class="compare-bar-track b"><div class="compare-bar-fill b${r.winB ? ' win' : ''}" style="width:${r.pctB}%"></div></div>
+          </div>` : ''}
+        </div>
+      `).join('');
     }
 
     document.addEventListener('click', (e) => {
@@ -3032,6 +3150,21 @@ setTimeout(() => {
         });
         navRight.insertBefore(sup, navRight.firstChild);
       }
+      // Also mirror Support link inside mobile menu drawer so mobile header stays decluttered
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (isSafeUrl(cfg.supportUrl) && mobileMenu && !document.getElementById('mobileSupportLink')) {
+        const mSup = document.createElement('a');
+        mSup.id = 'mobileSupportLink';
+        mSup.className = 'mobile-menu-link mobile-support-link';
+        mSup.href = cfg.supportUrl;
+        mSup.target = '_blank';
+        mSup.rel = 'noopener noreferrer';
+        mSup.innerHTML = '<i class="fa-solid fa-mug-hot"></i> ' + escapeHtml(t('support'));
+        mSup.addEventListener('click', () => {
+          if (typeof gtag === 'function') gtag('event', 'support_btn_click', { 'destination': cfg.supportUrl, 'placement': 'mobile_menu' });
+        });
+        mobileMenu.appendChild(mSup);
+      }
     }
 
     try {
@@ -3184,7 +3317,34 @@ setTimeout(() => {
       }
     }
 
-    // D) Staggered scroll-reveal on article/showcase item cards
+    // D) Mobile menu language switcher (mirrors #langDropdown so mobile users can switch all 10 locales)
+    const mobileMenuEl = document.getElementById('mobileMenu');
+    const langDropdownEl = document.getElementById('langDropdown');
+    if (mobileMenuEl && langDropdownEl && !document.getElementById('mobileLangSection')) {
+      const links = Array.from(langDropdownEl.querySelectorAll('a[href]'));
+      if (links.length) {
+        const sec = document.createElement('div');
+        sec.id = 'mobileLangSection';
+        sec.className = 'mobile-lang-section';
+        const label = document.createElement('div');
+        label.className = 'mobile-lang-title';
+        label.innerHTML = '<i class="fa-solid fa-globe"></i> Language';
+        const grid = document.createElement('div');
+        grid.className = 'mobile-lang-grid';
+        links.forEach(a => {
+          const item = document.createElement('a');
+          item.href = a.getAttribute('href');
+          item.className = 'mobile-lang-pill' + (a.classList.contains('active') ? ' active' : '');
+          item.textContent = a.textContent.trim();
+          grid.appendChild(item);
+        });
+        sec.appendChild(label);
+        sec.appendChild(grid);
+        mobileMenuEl.appendChild(sec);
+      }
+    }
+
+    // E) Staggered scroll-reveal on article/showcase item cards
     const revealTargets = document.querySelectorAll('.item-card, .vehicle-card, .article-item, .showcase-card');
     if (!revealTargets.length) return;
     const revObs = new IntersectionObserver((entries, obs) => {

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
   <!-- Resource hints for external CDN & Edge API -->
   <link rel="preconnect" href="https://ik.imagekit.io" crossorigin>
   <link rel="dns-prefetch" href="https://ik.imagekit.io">
@@ -72,9 +73,12 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4137441872906901" crossorigin="anonymous"></script>
 
   <script>
-    if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-      document.documentElement.classList.add('light-theme');
-    }
+    (function() {
+      var isLight = localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches);
+      if (isLight) document.documentElement.classList.add('light-theme');
+      var csMeta = document.querySelector('meta[name="color-scheme"]');
+      if (csMeta) csMeta.setAttribute('content', isLight ? 'light' : 'dark');
+    })();
   </script>
 </head>
 <body{% if bodyClass %} class="{{ bodyClass | escape }}"{% endif %}>
