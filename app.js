@@ -423,47 +423,55 @@
             </div>
           </div>` : ''}
           <div class="overlay">
-            <div class="top-row">
-              <div class="top-row-left">
-                <span class="rank-badge">#${c.rank}</span>
-                <span class="maker-tag">${escapeHtml(c.maker)}</span>
+            <div class="hero-dock-card">
+              <div class="top-row">
+                <div class="top-row-left">
+                  <span class="rank-badge">#${c.rank}</span>
+                  <span class="maker-tag">${escapeHtml(c.maker)}</span>
+                  <span class="hero-dock-counter">${String(c.rank).padStart(2, '0')} / 10</span>
+                </div>
+                <div class="top-row-actions">
+                  <button class="vote-btn car-top-vote-btn" data-category="cars" data-item="${c.folder}" aria-label="Like ${escapeHtml(c.name)}">
+                    <i class="fa-regular fa-heart vote-heart"></i>
+                    <span class="vote-text">${escapeHtml(t('like'))}</span>
+                    <span class="vote-count" data-zero="true">0</span>
+                  </button>
+                  <button class="inline-specs-btn" data-rank="${c.rank}" aria-label="View Full Specs">
+                    <i class="fas fa-list"></i> <span>Specs</span>
+                  </button>
+                </div>
               </div>
-              <div class="top-row-actions">
-                <button class="vote-btn car-top-vote-btn" data-category="cars" data-item="${c.folder}" aria-label="Like ${escapeHtml(c.name)}">
-                  <i class="fa-regular fa-heart vote-heart"></i>
-                  <span class="vote-text">${escapeHtml(t('like'))}</span>
-                  <span class="vote-count" data-zero="true">0</span>
+              <div class="name-row">
+                <h2>${(() => {
+                  const words = String(c.name || '').trim().split(/\s+/);
+                  if (words.length < 2) return escapeHtml(c.name);
+                  const splitIdx = words.length >= 4 ? words.length - 2 : words.length - 1;
+                  return escapeHtml(words.slice(0, splitIdx).join(' ')) + ' <span class="hero-title-accent">' + escapeHtml(words.slice(splitIdx).join(' ')) + '</span>';
+                })()}</h2>
+              </div>
+              <div class="specs">
+                <span><i class="fa-solid fa-gear"></i><span class="spec-chip-lbl">Engine</span><em class="spec-chip-val">${escapeHtml(c.engine)}</em></span>
+                <span><i class="fas fa-horse-head"></i><span class="spec-chip-lbl">Power</span><em class="spec-chip-val">${convertUnit(c.hp)}</em></span>
+                <span><i class="fas fa-tachometer-alt"></i><span class="spec-chip-lbl">Top Speed</span><em class="spec-chip-val">${convertUnit(c.speed)}</em></span>
+              </div>
+              <div class="expandable-content">
+                <p class="desc">${escapeHtml(c.desc)}</p>
+                <div class="price-row">
+                  <div class="price">${convertUnit(c.price)}</div>
+                  <div class="price-divider"></div>
+                  <div class="price-label">${escapeHtml(t('estPrice'))}</div>
+                </div>
+              </div>
+              <div class="card-action-row">
+                <button class="expand-btn" aria-label="Toggle details">
+                  <span class="expand-text">${escapeHtml(t('readMore'))}</span>
+                  <i class="fas fa-chevron-down"></i>
                 </button>
-                <button class="inline-specs-btn" data-rank="${c.rank}" aria-label="View Full Specs">
-                  <i class="fas fa-list"></i> <span>Specs</span>
+                <button class="compare-trigger-btn" data-compare-idx="${c.rank - 1}" aria-label="${escapeHtml(t('compare'))} ${escapeHtml(c.name)}">
+                  <i class="fa-solid fa-code-compare"></i>
+                  <span>${escapeHtml(t('compare'))}</span>
                 </button>
               </div>
-            </div>
-            <div class="name-row">
-              <h2>${escapeHtml(c.name)}</h2>
-            </div>
-            <div class="specs">
-              <span><i class="fa-solid fa-gear"></i><span class="spec-chip-lbl">Engine</span><em class="spec-chip-val">${escapeHtml(c.engine)}</em></span>
-              <span><i class="fas fa-horse-head"></i><span class="spec-chip-lbl">Power</span><em class="spec-chip-val">${convertUnit(c.hp)}</em></span>
-              <span><i class="fas fa-tachometer-alt"></i><span class="spec-chip-lbl">Top Speed</span><em class="spec-chip-val">${convertUnit(c.speed)}</em></span>
-            </div>
-            <div class="expandable-content">
-              <p class="desc">${escapeHtml(c.desc)}</p>
-              <div class="price-row">
-                <div class="price">${convertUnit(c.price)}</div>
-                <div class="price-divider"></div>
-                <div class="price-label">${escapeHtml(t('estPrice'))}</div>
-              </div>
-            </div>
-            <div class="card-action-row">
-              <button class="expand-btn" aria-label="Toggle details">
-                <span class="expand-text">${escapeHtml(t('readMore'))}</span>
-                <i class="fas fa-chevron-down"></i>
-              </button>
-              <button class="compare-trigger-btn" data-compare-idx="${c.rank - 1}" aria-label="${escapeHtml(t('compare'))} ${escapeHtml(c.name)}">
-                <i class="fa-solid fa-code-compare"></i>
-                <span>${escapeHtml(t('compare'))}</span>
-              </button>
             </div>
             <div class="angle-selector">${angleBtnsHtml}</div>
           </div>`;

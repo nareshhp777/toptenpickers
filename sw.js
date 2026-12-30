@@ -3,7 +3,7 @@
  * Enables offline viewing, instant image switching, and stale-while-revalidate caching.
  */
 
-const SHELL_CACHE = 'top10-shell-v35';
+const SHELL_CACHE = 'top10-shell-v40';
 const MEDIA_CACHE = 'top10-media-v1';
 const MAX_MEDIA_ENTRIES = 80;
 

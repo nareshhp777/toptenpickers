@@ -12,7 +12,7 @@ html.light-theme {
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg);
   color: #e8edf5;
   overflow-x: hidden;
@@ -63,7 +63,7 @@ img { max-width: 100%; height: auto; aspect-ratio: auto; }
   transition: background 0.4s ease;
 }
 .nav .logo {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 700;
   font-size: 1.1rem;
   letter-spacing: 2px;
@@ -169,7 +169,7 @@ body.mobile-menu-open .mobile-menu {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 700;
   font-size: clamp(1.2rem, 3vw, 1.5rem);
   letter-spacing: 2px;
@@ -197,7 +197,7 @@ body.mobile-menu-open .mobile-menu {
 
 /* Headings */
 h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 2.2rem;
   font-weight: 900;
   letter-spacing: -1px;
@@ -208,14 +208,14 @@ h1 {
   background-clip: text;
 }
 h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   color: #fff;
   margin: 28px 0 12px;
 }
 h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1rem;
   font-weight: 600;
   color: #e8edf5;
@@ -304,7 +304,7 @@ strong { color: #e8edf5; }
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 10px;
   color: #e8edf5;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.9rem;
   transition: border-color 0.3s ease;
 }
@@ -318,7 +318,7 @@ strong { color: #e8edf5; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 700;
   font-size: 0.74rem;
   letter-spacing: 1px;
@@ -379,7 +379,7 @@ strong { color: #e8edf5; }
   position: relative;
 }
 .lang-btn {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 700;
   font-size: 0.68rem;
   letter-spacing: 1.2px;
@@ -441,7 +441,7 @@ strong { color: #e8edf5; }
 .lang-dropdown a {
   display: block;
   padding: 10px 16px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.5px;
   color: rgba(255,255,255,0.7);
@@ -480,7 +480,7 @@ html[dir="rtl"] .nav-pages {
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body:has(.cursor) {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background: var(--bg);
         color: #e8edf5;
         overflow-x: hidden;
@@ -631,7 +631,7 @@ html[dir="rtl"] .nav-pages {
         }
       }
       .preloader .counter {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 5rem;
         font-weight: 900;
         background: linear-gradient(135deg, var(--accent), var(--accent2));
@@ -698,7 +698,7 @@ html[dir="rtl"] .nav-pages {
         transition: background 0.4s ease;
       }
       .nav .logo {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 800;
         font-size: 1.15rem;
         letter-spacing: 2px;
@@ -723,7 +723,7 @@ html[dir="rtl"] .nav-pages {
         align-items: flex-start;
       }
       .nav .region-badge {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.55rem;
         font-weight: 600;
         color: rgba(255,255,255,0.7);
@@ -746,7 +746,7 @@ html[dir="rtl"] .nav-pages {
         flex: 0 0 auto;
       }
       .nav .counter-current {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.78rem;
         font-weight: 700;
         color: rgba(255, 255, 255, 0.85);
@@ -880,7 +880,7 @@ html[dir="rtl"] .nav-pages {
         display: flex;
         align-items: center;
         gap: 12px;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 700;
         font-size: clamp(1.2rem, 3vw, 1.5rem);
         letter-spacing: 2px;
@@ -946,7 +946,7 @@ html[dir="rtl"] .nav-pages {
         opacity: 1;
       }
       .side-nav .dot .dot-label {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 700;
         font-size: 0.68rem;
         letter-spacing: 0.5px;
@@ -973,7 +973,7 @@ html[dir="rtl"] .nav-pages {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.68rem;
         font-weight: 700;
         color: rgba(255, 255, 255, 0.65);
@@ -1230,7 +1230,7 @@ html[dir="rtl"] .nav-pages {
           display: flex !important;
           align-items: center !important;
           justify-content: center !important;
-          font-family: 'Space Grotesk', sans-serif !important;
+          font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
           font-size: 0.48rem !important;
           font-weight: 700 !important;
           color: rgba(255, 255, 255, 0.55) !important;
@@ -1388,7 +1388,7 @@ html[dir="rtl"] .nav-pages {
           border-radius: 12px !important;
           background: rgba(255, 255, 255, 0.06) !important;
           border: 1px solid rgba(255, 255, 255, 0.12) !important;
-          font-family: 'Space Grotesk', sans-serif !important;
+          font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
           font-size: 0.76rem !important;
           font-weight: 700 !important;
           color: rgba(255, 255, 255, 0.95) !important;
@@ -1876,7 +1876,7 @@ html[dir="rtl"] .nav-pages {
         line-height: 1.1;
       }
       .brand-watermark-maker {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 2px;
@@ -2015,7 +2015,7 @@ html[dir="rtl"] .nav-pages {
         margin-bottom: 6px;
       }
       .overlay h2 {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: clamp(1.35rem, 2.5vw, 1.7rem);
         font-weight: 900;
         line-height: 1.15;
@@ -2126,7 +2126,7 @@ html[dir="rtl"] .nav-pages {
         align-items: center;
         gap: 6px;
         font-size: 0.72rem;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 1px;
@@ -2169,7 +2169,7 @@ html[dir="rtl"] .nav-pages {
         transition-delay: 0.65s;
       }
       .overlay .price {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 700;
         font-size: 1.3rem;
         color: var(--car-accent, var(--accent));
@@ -2257,7 +2257,7 @@ html[dir="rtl"] .nav-pages {
         bottom: 0;
         left: 0;
         right: 0;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.58rem;
         font-weight: 700;
         letter-spacing: 0.4px;
@@ -2308,7 +2308,7 @@ html[dir="rtl"] .nav-pages {
         border: none;
         outline: none;
         color: #e8edf5;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.7rem;
         font-weight: 500;
         letter-spacing: 1.2px;
@@ -2338,7 +2338,7 @@ html[dir="rtl"] .nav-pages {
 
       /* Inline specs button (inside car sections) */
       .inline-specs-btn {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 700;
         font-size: 0.68rem;
         letter-spacing: 1.1px;
@@ -2396,7 +2396,7 @@ html[dir="rtl"] .nav-pages {
         align-items: center;
       }
       .lang-btn {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 700;
         font-size: 0.68rem;
         letter-spacing: 1.2px;
@@ -2458,7 +2458,7 @@ html[dir="rtl"] .nav-pages {
       .lang-dropdown a {
         display: block;
         padding: 10px 16px;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.75rem;
         letter-spacing: 0.5px;
         color: rgba(255,255,255,0.7);
@@ -2483,7 +2483,7 @@ html[dir="rtl"] .nav-pages {
         bottom: 80px;
         right: 20px;
         z-index: 999;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 700;
         font-size: 0.7rem;
         letter-spacing: 1.5px;
@@ -2628,7 +2628,7 @@ html[dir="rtl"] .nav-pages {
         gap: 8px;
       }
       .spec-rank-badge {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.72rem;
         font-weight: 800;
         letter-spacing: 1px;
@@ -2656,7 +2656,7 @@ html[dir="rtl"] .nav-pages {
         filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
       }
       .spec-brand-pill span {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.68rem;
         font-weight: 700;
         letter-spacing: 1.5px;
@@ -2690,7 +2690,7 @@ html[dir="rtl"] .nav-pages {
         50% { opacity: 0.4; transform: scale(0.85); }
       }
       .spec-car-title {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 1.45rem;
         font-weight: 700;
         color: #ffffff;
@@ -2787,7 +2787,7 @@ html[dir="rtl"] .nav-pages {
         text-overflow: ellipsis;
       }
       .spec-panel .spec-spotlight-val {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 1.05rem;
         font-weight: 800;
         color: #ffffff;
@@ -2887,7 +2887,7 @@ html[dir="rtl"] .nav-pages {
         text-overflow: ellipsis;
       }
       .spec-panel .spec-item .spec-val {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.94rem;
         font-weight: 700;
         color: #f1f5f9;
@@ -2931,7 +2931,7 @@ html[dir="rtl"] .nav-pages {
         font-weight: 600;
       }
       .spec-footer-price-val {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 1.05rem;
         font-weight: 800;
         color: var(--car-accent, #ffffff);
@@ -3038,7 +3038,7 @@ html[dir="rtl"] .nav-pages {
       .category-filter-bar::-webkit-scrollbar { display: none; }
 
       .filter-btn {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 1px;
@@ -3094,7 +3094,7 @@ html[dir="rtl"] .nav-pages {
         margin-bottom: 40px;
       }
       .recent-posts h2 {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 1.8rem;
         font-weight: 900;
         background: linear-gradient(135deg, #fff 30%, var(--accent2) 80%);
@@ -3156,7 +3156,7 @@ html[dir="rtl"] .nav-pages {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.62rem;
         font-weight: 800;
         letter-spacing: 0.45px;
@@ -3183,7 +3183,7 @@ html[dir="rtl"] .nav-pages {
         top: 12px;
         right: 12px;
         white-space: nowrap;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.62rem;
         font-weight: 800;
         letter-spacing: 0.35px;
@@ -3217,7 +3217,7 @@ html[dir="rtl"] .nav-pages {
         font-weight: 800;
       }
       .recent-posts .card h3 {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 1.15rem;
         font-weight: 800;
         color: #f8fafc;
@@ -3241,7 +3241,7 @@ html[dir="rtl"] .nav-pages {
         margin-top: auto;
       }
       .card-read-more {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.78rem;
         font-weight: 800;
         color: var(--accent2, #ff9a3c);
@@ -3323,7 +3323,7 @@ html[dir="rtl"] .nav-pages {
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.08);
         color: #cdd6e5;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.74rem;
         font-weight: 700;
         letter-spacing: 0.4px;
@@ -3379,7 +3379,7 @@ html[dir="rtl"] .nav-pages {
         border: 1px solid rgba(255, 154, 60, 0.45);
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 16px rgba(255, 111, 0, 0.25);
         color: #ffffff;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.8rem;
         font-weight: 700;
         text-decoration: none;
@@ -3463,7 +3463,7 @@ html[dir="rtl"] .nav-pages {
         transition: margin 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
       }
       .trending-preview-tray .tray-title {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.72rem;
         font-weight: 800;
         text-transform: uppercase;
@@ -3635,7 +3635,7 @@ html[dir="rtl"] .nav-pages {
         letter-spacing: 0.5px;
       }
       .tray-card-info h4 {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.76rem;
         font-weight: 700;
         color: #ffffff;
@@ -3693,7 +3693,7 @@ html[dir="rtl"] .nav-pages {
         background: rgba(6, 8, 15, 0.95);
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         padding: 44px 24px 96px;
-        font-family: 'Inter', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         color: rgba(255, 255, 255, 0.5);
         scroll-snap-align: start;
       }
@@ -3706,7 +3706,7 @@ html[dir="rtl"] .nav-pages {
         margin: 0 auto;
       }
       .footer-brand .logo {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-weight: 800;
         font-size: 1.4rem;
         letter-spacing: 2px;
@@ -3740,7 +3740,7 @@ html[dir="rtl"] .nav-pages {
         text-align: right;
       }
       .footer-links a {
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.75rem;
         letter-spacing: 1.5px;
         text-transform: uppercase;
@@ -3796,7 +3796,7 @@ html[dir="rtl"] .nav-pages {
         border-radius: 50px;
         text-decoration: none;
         color: #ffffff;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-size: 0.92rem;
         line-height: 1;
         box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(239, 68, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -4358,7 +4358,7 @@ html[dir="rtl"] .nav-pages {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.35rem;
   font-weight: 900;
   letter-spacing: -0.5px;
@@ -4393,7 +4393,7 @@ html[dir="rtl"] .nav-pages {
 }
 
 .card-top h2 {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.75rem;
   font-weight: 800;
   margin: 0;
@@ -4656,7 +4656,7 @@ html[dir="rtl"] .nav-pages {
 
 /* Spec Values */
 .spec-pill .val {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   color: #f8fafc;
@@ -4828,7 +4828,7 @@ html[dir="rtl"] .nav-pages {
 }
 
 .bike-node-gear {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.64rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.65);
@@ -4906,7 +4906,7 @@ html[dir="rtl"] .nav-pages {
 }
 
 .bike-hud-rank {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.65rem;
   font-weight: 800;
   color: var(--bike-accent, #ef4444);
@@ -4921,7 +4921,7 @@ html[dir="rtl"] .nav-pages {
 }
 
 .bike-hud-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   color: #ffffff;
@@ -5173,7 +5173,7 @@ html[dir="rtl"] .bike-dock-node:hover .bike-hud-flyout {
   }
 
   .bike-node-gear {
-    font-family: 'Space Grotesk', sans-serif !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-size: 0.46rem !important;
     font-weight: 700 !important;
     color: rgba(255, 255, 255, 0.45) !important;
@@ -5845,7 +5845,7 @@ html.light-theme .nav .search-form .search-btn:hover {
   border: 1px solid rgba(255, 77, 106, 0.28);
   color: #ffffff;
   cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 700;
   font-size: 0.65rem;
   letter-spacing: 0.8px;
@@ -6197,7 +6197,7 @@ html.light-theme .content a:hover,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -6210,7 +6210,7 @@ html.light-theme .content a:hover,
   margin-bottom: 16px;
 }
 .newsletter-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: 800;
   color: #fff;
@@ -6255,7 +6255,7 @@ html.light-theme .content a:hover,
   outline: none;
   color: #fff;
   font-size: 0.9rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   min-width: 0;
 }
 .newsletter-input::placeholder {
@@ -6271,7 +6271,7 @@ html.light-theme .content a:hover,
   padding: 12px 24px;
   border-radius: 999px;
   cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.5px;
@@ -6383,7 +6383,7 @@ html[dir="rtl"] .reading-progress-bar {
   color: #fff;
   padding: 10px 20px;
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.82rem;
   font-weight: 600;
   display: inline-flex;
@@ -6418,7 +6418,7 @@ html[dir="rtl"] .reading-progress-bar {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e8edf5;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -6469,7 +6469,7 @@ html[dir="rtl"] .reading-progress-bar {
   min-width: 44px;
   padding: 6px 12px;
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   color: rgba(232, 237, 245, 0.75);
@@ -6510,7 +6510,7 @@ html[dir="rtl"] .reading-progress-bar {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(232, 237, 245, 0.78);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
@@ -6614,7 +6614,7 @@ html[dir="rtl"] .related-badge {
   color: #fff;
 }
 .related-cta {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--accent2, #ff9a3c);
@@ -6711,7 +6711,7 @@ html[dir="rtl"] .search-dropdown {
   border: none;
   outline: none;
   color: #fff;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.98rem;
 }
 .quick-search-header button {
@@ -6774,7 +6774,7 @@ html[dir="rtl"] .search-dropdown {
   min-width: 0;
 }
 .search-result-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
@@ -6832,7 +6832,7 @@ html[dir="rtl"] .search-dropdown {
   color: #fff;
   padding: 6px 14px;
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 1px;
@@ -6932,7 +6932,7 @@ html.light-theme .search-empty {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #e8edf5;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -7061,7 +7061,7 @@ html[dir="rtl"] .showcase-compare-btn {
 }
 .compare-ribbon-left h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1rem;
   font-weight: 800;
   color: #ffffff !important;
@@ -7075,7 +7075,7 @@ html[dir="rtl"] .showcase-compare-btn {
 .compare-score-pill {
   padding: 2px 9px;
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.7rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -7157,7 +7157,7 @@ html[dir="rtl"] .showcase-compare-btn {
   background: #0b101e;
   border: 1.5px solid rgba(255, 154, 60, 0.65);
   color: var(--accent2, #ff9a3c);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.64rem;
   font-weight: 900;
   letter-spacing: 0.6px;
@@ -7209,7 +7209,7 @@ html[dir="rtl"] .showcase-compare-btn {
   background: rgba(8, 12, 24, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--accent2, #ff9a3c);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.66rem;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
@@ -7241,7 +7241,7 @@ html[dir="rtl"] .compare-merged-rank {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .compare-lead-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.78rem;
   color: rgba(232, 237, 245, 0.72);
 }
@@ -7262,7 +7262,7 @@ html[dir="rtl"] .compare-merged-rank {
   color: rgba(232, 237, 245, 0.66);
   padding: 4px 12px;
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   cursor: pointer;
@@ -7298,7 +7298,7 @@ html[dir="rtl"] .compare-merged-rank {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.88rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -7472,7 +7472,7 @@ html.light-theme .compare-body {
 }
 .compare-header h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 1.15rem;
   color: #fff;
   display: flex;
@@ -7520,7 +7520,7 @@ html.light-theme .compare-body {
   background-size: 13px 13px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.2;
@@ -7574,7 +7574,7 @@ html.light-theme .compare-pickers select {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -7676,7 +7676,7 @@ html.light-theme .compare-pickers select {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.82rem;
   font-weight: 600;
   text-align: left;
@@ -7750,7 +7750,7 @@ html.light-theme .compare-dd-option.selected {
   border-radius: 999px;
   background: rgba(255, 154, 60, 0.14);
   border: 1px solid rgba(255, 154, 60, 0.38);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.7rem;
   font-weight: 900;
   letter-spacing: 0.9px;
@@ -7780,7 +7780,7 @@ html.light-theme .compare-dd-option.selected {
 }
 .compare-hero-name {
   padding: 10px 12px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.84rem;
   font-weight: 700;
   color: #fff;
@@ -7815,7 +7815,7 @@ html.light-theme .compare-dd-option.selected {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.86rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -7895,7 +7895,7 @@ html[dir="rtl"] .win-badge {
   border: none;
   background: transparent;
   color: rgba(232, 237, 245, 0.72);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
@@ -7919,7 +7919,7 @@ html[dir="rtl"] .win-badge {
   gap: 6px;
   padding: 4px 11px;
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.4px;
@@ -8090,7 +8090,7 @@ html.light-theme .community-rank-badge {
   border-radius: 999px;
   background: linear-gradient(135deg, var(--accent, #ff4d4d), var(--accent2, #ff9a3c));
   color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
@@ -8180,7 +8180,7 @@ a.btn, a.btn:hover, a.btn:visited, a.btn:focus {
   height: 36px;
   padding: 0 14px;
   border-radius: 999px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -8317,7 +8317,7 @@ html.light-theme a.share-pill-btn.jump-pill-btn:hover {
   position: absolute;
   left: 50%;
   top: -6px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.82rem;
   font-weight: 900;
   color: #ff3366;
@@ -8413,7 +8413,7 @@ body.mobile-menu-open .article-social-rail {
   gap: 5px;
 }
 .social-rail-label {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -8592,7 +8592,7 @@ html.light-theme .article-social-rail .rail-like-btn.voted {
     padding: 0 13px;
     gap: 6px;
     border-radius: 999px;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
   }
@@ -9071,7 +9071,7 @@ html.light-theme .spec-panel.has-cinema-hero .showcase-modal-desc {
   border-radius: 999px;
   background: rgba(8, 12, 24, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.9px;
@@ -9110,7 +9110,7 @@ html.light-theme .cinema-hero .cinema-hero-title,
 html.light-theme h3.cinema-hero-title,
 .light-theme h3.cinema-hero-title {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: clamp(1.15rem, 2.6vw, 1.6rem);
   font-weight: 900;
   color: #ffffff !important;
@@ -9139,7 +9139,7 @@ html.light-theme .cinema-hero-top .spec-close,
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.85rem;
   font-weight: 900;
   flex-shrink: 0;
@@ -9159,7 +9159,7 @@ html.light-theme .cinema-hero-top .spec-close,
   background: rgba(255, 111, 0, 0.14);
   border: 1px solid rgba(255, 154, 60, 0.42);
   color: #ffbd73;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.4px;
@@ -9544,7 +9544,7 @@ html.light-theme .showcase-specs-btn:hover {
     gap: 10px;
   }
   .mobile-lang-title {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 1px;
@@ -9566,7 +9566,7 @@ html.light-theme .showcase-specs-btn:hover {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: #e8edf5;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 0.74rem;
     font-weight: 700;
     text-align: center;
@@ -9996,7 +9996,7 @@ html.light-theme .showcase-specs-btn:hover {
   }
   .overlay .specs .spec-chip-lbl {
     display: block !important;
-    font-family: 'Space Grotesk', sans-serif !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-size: 0.56rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.8px !important;
@@ -10008,7 +10008,7 @@ html.light-theme .showcase-specs-btn:hover {
   }
   .overlay .specs .spec-chip-val {
     display: block !important;
-    font-family: 'Space Grotesk', sans-serif !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-size: 0.72rem !important;
     font-weight: 800 !important;
     line-height: 1.2 !important;
@@ -10058,5 +10058,913 @@ html.light-theme .showcase-specs-btn:hover {
     opacity: 0 !important;
     pointer-events: none !important;
     transform: translateX(-50%) translateY(20px) !important;
+  }
+
+  /* Keep hero dock wrapper transparent on mobile so existing mobile layout is 100% untouched */
+  .hero-dock-card {
+    display: contents !important;
+  }
+  .hero-dock-counter {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   DESKTOP CINEMA SHOWROOM REDESIGN (min-width: 769px, homepage only)
+   Consolidates 8 floating islands into 2 calm frosted-glass anchors:
+   1) Unified frosted-glass top bar with inline underline category tabs
+   2) Bottom-left editorial dock + bottom-right 5-up angle strip
+   Mobile (<= 768px) and article/showcase pages remain 100% untouched.
+   ========================================================================== */
+@media (min-width: 769px) {
+  /* 1. Single Unified Frosted-Glass Top Bar (56px, exact match to demo) */
+  body:has(.car-section) .nav {
+    height: 56px !important;
+    padding: 0 24px !important;
+    background: rgba(8, 12, 22, 0.42) !important;
+    backdrop-filter: blur(22px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: none !important;
+    transition: background 0.35s ease, border-color 0.35s ease !important;
+  }
+  body:has(.car-section) .nav::before {
+    display: none !important;
+  }
+  body:has(.car-section).recent-visible .nav {
+    background: rgba(6, 8, 15, 0.88) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  }
+  html.light-theme body:has(.car-section) .nav {
+    background: rgba(255, 255, 255, 0.56) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: none !important;
+  }
+  html.light-theme body:has(.car-section).recent-visible .nav {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+  }
+  body:has(.car-section) .nav .nav-left {
+    flex: 0 0 auto !important;
+    gap: 0 !important;
+  }
+  body:has(.car-section) .nav .nav-right {
+    flex: 0 0 auto !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  body:has(.car-section) .nav .nav-center,
+  body:has(.car-section) .nav .region-badge,
+  body:has(.car-section) .nav .nav-pages {
+    display: none !important;
+  }
+  body:has(.car-section) .nav,
+  body:has(.car-section) .category-quick-bar,
+  body:has(.car-section) .hero-dock-card,
+  body:has(.car-section) .overlay .angle-selector,
+  body:has(.car-section) .side-nav .dot-label {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body:has(.car-section) .nav .logo {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.025em !important;
+  }
+  body:has(.car-section) .nav .logo span {
+    color: #ef4444 !important;
+  }
+  html.light-theme body:has(.car-section) .nav .logo {
+    color: #0f172a !important;
+  }
+  /* Sleek minimal ghost utility controls (matching demo exactly) */
+  body:has(.car-section) .nav .theme-toggle {
+    margin-right: 0 !important;
+    margin-inline: 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: none !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.78rem !important;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+  }
+  body:has(.car-section) .nav .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+  }
+  html.light-theme body:has(.car-section) .nav .theme-toggle {
+    background: transparent !important;
+    border-color: rgba(15, 23, 42, 0.16) !important;
+    color: rgba(15, 23, 42, 0.82) !important;
+  }
+  html.light-theme body:has(.car-section) .nav .theme-toggle:hover {
+    background: rgba(15, 23, 42, 0.06) !important;
+    color: #0f172a !important;
+  }
+  body:has(.car-section) .nav .hamburger {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: none !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.82rem !important;
+    order: 5 !important;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+  }
+  body:has(.car-section) .nav .hamburger:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+  }
+  html.light-theme body:has(.car-section) .nav .hamburger {
+    background: transparent !important;
+    border-color: rgba(15, 23, 42, 0.16) !important;
+    color: rgba(15, 23, 42, 0.82) !important;
+  }
+  html.light-theme body:has(.car-section) .nav .hamburger:hover {
+    background: rgba(15, 23, 42, 0.06) !important;
+    color: #0f172a !important;
+  }
+  body:has(.car-section) .nav .nav-support-btn {
+    height: 30px !important;
+    padding: 0 12px !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    border-radius: 999px !important;
+    background: rgba(249, 115, 22, 0.15) !important;
+    border: 1px solid rgba(251, 146, 60, 0.4) !important;
+    color: #fb923c !important;
+    box-shadow: none !important;
+    order: 1 !important;
+  }
+  body:has(.car-section) .nav .nav-support-btn:hover {
+    background: rgba(249, 115, 22, 0.24) !important;
+    color: #fdba74 !important;
+  }
+  html.light-theme body:has(.car-section) .nav .nav-support-btn {
+    background: rgba(249, 115, 22, 0.12) !important;
+    border-color: rgba(234, 88, 12, 0.36) !important;
+    color: #ea580c !important;
+  }
+  body:has(.car-section) .nav .lang-selector {
+    order: 2 !important;
+  }
+  body:has(.car-section) .nav .lang-btn {
+    height: 30px !important;
+    padding: 0 8px !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: none !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    gap: 5px !important;
+    box-shadow: none !important;
+  }
+  body:has(.car-section) .nav .lang-btn .fa-globe {
+    display: none !important;
+  }
+  body:has(.car-section) .nav .lang-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+  }
+  html.light-theme body:has(.car-section) .nav .lang-btn {
+    background: transparent !important;
+    border: none !important;
+    color: rgba(15, 23, 42, 0.8) !important;
+  }
+  html.light-theme body:has(.car-section) .nav .lang-btn:hover {
+    background: rgba(15, 23, 42, 0.06) !important;
+    color: #0f172a !important;
+  }
+  body:has(.car-section) .nav .theme-toggle {
+    order: 3 !important;
+  }
+  body:has(.car-section) .nav .search-form {
+    order: 4 !important;
+    height: 32px !important;
+    padding: 0 !important;
+    width: 32px !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: hidden !important;
+    transition: width 0.28s var(--ease), padding 0.28s var(--ease), background 0.2s ease, border-color 0.2s ease !important;
+  }
+  body:has(.car-section) .nav .search-form:hover,
+  body:has(.car-section) .nav .search-form:focus-within {
+    width: 190px !important;
+    padding: 0 8px 0 12px !important;
+    justify-content: space-between !important;
+    background: rgba(8, 12, 22, 0.55) !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+  }
+  body:has(.car-section) .nav .search-form .search-input {
+    width: 0 !important;
+    opacity: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    transition: width 0.25s var(--ease), opacity 0.2s ease !important;
+  }
+  body:has(.car-section) .nav .search-form:hover .search-input,
+  body:has(.car-section) .nav .search-form:focus-within .search-input {
+    width: 100% !important;
+    opacity: 1 !important;
+    padding-inline-end: 6px !important;
+    pointer-events: auto !important;
+  }
+  html.light-theme body:has(.car-section) .nav .search-form {
+    background: transparent !important;
+    border-color: rgba(15, 23, 42, 0.16) !important;
+  }
+  html.light-theme body:has(.car-section) .nav .search-form:hover,
+  html.light-theme body:has(.car-section) .nav .search-form:focus-within {
+    background: rgba(255, 255, 255, 0.85) !important;
+  }
+  html.light-theme body:has(.car-section) .nav .search-form .search-input {
+    color: #0f172a !important;
+  }
+  html.light-theme body:has(.car-section) .nav .search-form .search-btn {
+    color: rgba(15, 23, 42, 0.82) !important;
+  }
+  body:has(.car-section) .nav .search-form .search-btn {
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* Inline underline category tabs DEAD-CENTER inside the 56px top bar */
+  body:has(.car-section) .category-quick-bar,
+  html.light-theme body:has(.car-section) .category-quick-bar {
+    top: 0 !important;
+    height: 56px !important;
+    z-index: 1001 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  html[dir="rtl"] body:has(.car-section) .category-quick-bar {
+    padding: 0 !important;
+  }
+  body:has(.car-section) .category-quick-bar.hidden {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+  }
+  body:has(.car-section) .category-quick-bar .quick-bar-track,
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-bar-track {
+    pointer-events: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    gap: 24px !important;
+    height: 100% !important;
+    align-items: center !important;
+    max-width: 100% !important;
+  }
+  body:has(.car-section) .category-quick-bar .quick-pill,
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 2px 0 3px !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    color: rgba(241, 245, 249, 0.7) !important;
+    transform: none !important;
+    transition: color 0.2s ease, border-color 0.2s ease !important;
+  }
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill {
+    color: rgba(15, 23, 42, 0.68) !important;
+  }
+  body:has(.car-section) .category-quick-bar .quick-pill > i {
+    display: none !important;
+  }
+  body:has(.car-section) .category-quick-bar .quick-pill:hover,
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill:hover {
+    background: transparent !important;
+    color: #ffffff !important;
+    border-bottom-color: rgba(255, 255, 255, 0.35) !important;
+    transform: none !important;
+  }
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill:hover {
+    color: #0f172a !important;
+    border-bottom-color: rgba(15, 23, 42, 0.3) !important;
+  }
+  body:has(.car-section) .category-quick-bar .quick-pill.active,
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill.active {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #fb923c !important;
+    border-bottom: 2px solid #fb923c !important;
+  }
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill.active {
+    color: #ea580c !important;
+    border-bottom-color: #ea580c !important;
+  }
+  body:has(.car-section) .category-quick-bar .quick-pill.jump-all,
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill.jump-all {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    box-shadow: none !important;
+    color: rgba(241, 245, 249, 0.78) !important;
+  }
+  html.light-theme body:has(.car-section) .category-quick-bar .quick-pill.jump-all {
+    color: rgba(15, 23, 42, 0.72) !important;
+  }
+  body:has(.car-section) .category-quick-bar .quick-pill.jump-all:hover {
+    color: #ffb86c !important;
+    border-bottom-color: #ffb86c !important;
+  }
+
+  /* Compact spacing on medium desktop widths (769px - 1180px) so tabs never collide */
+  @media (max-width: 1180px) {
+    body:has(.car-section) .category-quick-bar {
+      padding: 0 250px 0 115px !important;
+    }
+    html[dir="rtl"] body:has(.car-section) .category-quick-bar {
+      padding: 0 115px 0 250px !important;
+    }
+    body:has(.car-section) .category-quick-bar .quick-bar-track {
+      gap: 12px !important;
+    }
+    body:has(.car-section) .category-quick-bar .quick-pill {
+      font-size: 0.7rem !important;
+    }
+    body:has(.car-section) .nav .nav-support-btn span {
+      display: none !important;
+    }
+    body:has(.car-section) .nav .nav-support-btn {
+      width: 34px !important;
+      padding: 0 !important;
+      justify-content: center !important;
+    }
+  }
+
+  /* 2. Full-Bleed Unobstructed Hero Photo (remove left mask fade) */
+  .car-section .bg {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    filter: brightness(0.76) saturate(1.06) !important;
+  }
+  .car-section.revealed .bg {
+    filter: brightness(0.86) saturate(1.08) !important;
+  }
+  html.light-theme .car-section .bg,
+  html.light-theme .car-section.revealed .bg {
+    filter: brightness(0.95) saturate(1.05) !important;
+  }
+  .car-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      linear-gradient(to top, rgba(6, 10, 18, 0.74) 0%, rgba(6, 10, 18, 0.22) 32%, transparent 56%),
+      linear-gradient(to bottom, rgba(6, 10, 18, 0.38) 0%, transparent 18%);
+  }
+  html.light-theme .car-section::after {
+    background:
+      linear-gradient(to top, rgba(248, 250, 252, 0.72) 0%, rgba(248, 250, 252, 0.16) 28%, transparent 52%),
+      linear-gradient(to bottom, rgba(248, 250, 252, 0.35) 0%, transparent 18%);
+  }
+
+  /* 3. Bottom-Left Frosted-Glass Editorial Dock + Bottom-Right 5-Up Angle Strip */
+  .car-section .overlay {
+    top: auto !important;
+    bottom: 28px !important;
+    left: 32px !important;
+    right: 32px !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+  }
+  .car-section .overlay::before {
+    display: none !important;
+  }
+
+  .car-section .hero-dock-card {
+    pointer-events: auto !important;
+    flex: 0 1 510px !important;
+    min-width: 0 !important;
+    padding: 18px 22px 16px !important;
+    border-radius: 20px !important;
+    background: rgba(10, 14, 26, 0.56) !important;
+    backdrop-filter: blur(26px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px 8px !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  .car-section .hero-dock-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 0% 0%, var(--car-glow, rgba(255, 77, 77, 0.16)), transparent 65%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  html.light-theme .car-section .hero-dock-card {
+    background: rgba(255, 255, 255, 0.68) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+
+  /* Flatten .top-row so eyebrow sits at top and [Like][Specs] merge onto action row */
+  .car-section .hero-dock-card .top-row {
+    display: contents !important;
+  }
+  .car-section .hero-dock-card .top-row-left {
+    order: 1 !important;
+    flex: 0 0 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+  .car-section .hero-dock-card .rank-badge {
+    padding: 2px 8px !important;
+    border-radius: 6px !important;
+    background: linear-gradient(to right, #ef4444, #fb923c) !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #ffffff !important;
+  }
+  .car-section .hero-dock-card .maker-tag {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+  html.light-theme .car-section .hero-dock-card .maker-tag {
+    color: rgba(15, 23, 42, 0.8) !important;
+  }
+  .car-section .hero-dock-card .hero-dock-counter {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+  }
+  .car-section .hero-dock-card .hero-dock-counter::before {
+    content: '•';
+    opacity: 0.5;
+  }
+  html[dir="rtl"] .car-section .hero-dock-card .hero-dock-counter::before {
+    content: none !important;
+  }
+  html[dir="rtl"] .car-section .hero-dock-card .hero-dock-counter::after {
+    content: '•';
+    opacity: 0.5;
+  }
+  html.light-theme .car-section .hero-dock-card .hero-dock-counter {
+    color: #64748b !important;
+  }
+
+  .car-section .hero-dock-card .name-row {
+    order: 2 !important;
+    flex: 0 0 100% !important;
+    margin: 0 !important;
+  }
+  .car-section .hero-dock-card h2 {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: clamp(1.55rem, 2.15vw, 1.9rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.05 !important;
+    letter-spacing: -0.025em !important;
+    margin: 0 !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+  .car-section .hero-dock-card h2 .hero-title-accent {
+    color: #fb923c !important;
+    -webkit-text-fill-color: #fb923c !important;
+  }
+  html.light-theme .car-section .hero-dock-card h2 {
+    background: none !important;
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+  }
+  html.light-theme .car-section .hero-dock-card h2 .hero-title-accent {
+    color: #ea580c !important;
+    -webkit-text-fill-color: #ea580c !important;
+  }
+
+  /* Inline hairline telemetry strip (no bulky pills) */
+  .car-section .hero-dock-card .specs {
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 2px 0 0 !important;
+    padding: 8px 0 2px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  html.light-theme .car-section .hero-dock-card .specs {
+    border-top-color: rgba(15, 23, 42, 0.1) !important;
+  }
+  .car-section .hero-dock-card .specs span {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    padding: 0 !important;
+    padding-inline-end: 16px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+  }
+  .car-section .hero-dock-card .specs span + span {
+    padding-inline-start: 16px !important;
+    border-inline-start: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  html.light-theme .car-section .hero-dock-card .specs span + span {
+    border-inline-start-color: rgba(15, 23, 42, 0.14) !important;
+  }
+  .car-section .hero-dock-card .specs span > i {
+    display: none !important;
+  }
+  .car-section .hero-dock-card .specs .spec-chip-lbl {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.625rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    line-height: 1.2 !important;
+  }
+  html.light-theme .car-section .hero-dock-card .specs .spec-chip-lbl {
+    color: rgba(15, 23, 42, 0.5) !important;
+  }
+  .car-section .hero-dock-card .specs .spec-chip-val {
+    font-style: normal !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+  }
+  html.light-theme .car-section .hero-dock-card .specs .spec-chip-val {
+    color: #0f172a !important;
+  }
+  .car-section .hero-dock-card .specs span:last-child .spec-chip-val {
+    color: #fb923c !important;
+  }
+  html.light-theme .car-section .hero-dock-card .specs span:last-child .spec-chip-val {
+    color: #ea580c !important;
+  }
+
+  .car-section .hero-dock-card .expandable-content {
+    order: 4 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+  }
+  .car-section .hero-dock-card .desc {
+    color: rgba(241, 245, 249, 0.82) !important;
+    font-size: 0.82rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 10px !important;
+  }
+  html.light-theme .car-section .hero-dock-card .desc {
+    color: #334155 !important;
+  }
+  html.light-theme .car-section .hero-dock-card .price {
+    color: #0f172a !important;
+  }
+  html.light-theme .car-section .hero-dock-card .price-label {
+    color: #64748b !important;
+  }
+
+  /* Single Cohesive Action Row: [Liked 3] [Specs] [Compare] [Read more ▾] */
+  .car-section .hero-dock-card .top-row-actions {
+    order: 5 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+  .car-section .hero-dock-card .card-action-row {
+    order: 5 !important;
+    display: inline-flex !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    margin: 0 !important;
+    gap: 8px !important;
+  }
+  .car-section .hero-dock-card .car-top-vote-btn,
+  .car-section .hero-dock-card .inline-specs-btn,
+  .car-section .hero-dock-card .compare-trigger-btn {
+    height: 36px !important;
+    padding: 0 14px !important;
+    border-radius: 999px !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+  .car-section .hero-dock-card .car-top-vote-btn.voted {
+    background: linear-gradient(to right, #f43f5e, #e11d48) !important;
+    border-color: transparent !important;
+    box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.3) !important;
+  }
+  .car-section .hero-dock-card .car-top-vote-btn .vote-text,
+  .car-section .hero-dock-card .inline-specs-btn span,
+  .car-section .hero-dock-card .compare-trigger-btn span,
+  .car-section .hero-dock-card .expand-btn .expand-text {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+  .car-section .hero-dock-card .inline-specs-btn,
+  .car-section .hero-dock-card .compare-trigger-btn {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #f8fafc !important;
+  }
+  .car-section:first-child .hero-dock-card .inline-specs-btn,
+  .car-section:first-child .hero-dock-card .card-action-row {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0s !important;
+  }
+  .car-section .hero-dock-card .inline-specs-btn i,
+  .car-section .hero-dock-card .compare-trigger-btn i {
+    color: #f8fafc !important;
+  }
+  .car-section .hero-dock-card .inline-specs-btn:hover,
+  .car-section .hero-dock-card .compare-trigger-btn:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+  html.light-theme .car-section .hero-dock-card .inline-specs-btn,
+  html.light-theme .car-section .hero-dock-card .compare-trigger-btn {
+    background: rgba(15, 23, 42, 0.05) !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    color: #0f172a !important;
+  }
+  html.light-theme .car-section .hero-dock-card .inline-specs-btn i,
+  html.light-theme .car-section .hero-dock-card .compare-trigger-btn i {
+    color: #0f172a !important;
+  }
+  html.light-theme .car-section .hero-dock-card .inline-specs-btn:hover,
+  html.light-theme .car-section .hero-dock-card .compare-trigger-btn:hover {
+    background: rgba(15, 23, 42, 0.1) !important;
+  }
+  .car-section .hero-dock-card .expand-btn {
+    height: 36px !important;
+    padding: 0 10px !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    white-space: nowrap !important;
+  }
+  .car-section .hero-dock-card .expand-btn:hover {
+    color: #ffffff !important;
+  }
+  html.light-theme .car-section .hero-dock-card .expand-btn {
+    color: #334155 !important;
+  }
+  html.light-theme .car-section .hero-dock-card .expand-btn:hover {
+    color: #0f172a !important;
+  }
+
+  /* Bottom-Right Compact Frosted-Glass 5-Up Angle Dock */
+  .car-section .overlay .angle-selector {
+    pointer-events: auto !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    gap: 7px !important;
+    border-radius: 18px !important;
+    background: rgba(10, 14, 26, 0.56) !important;
+    backdrop-filter: blur(26px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+  html.light-theme .car-section .overlay .angle-selector {
+    background: rgba(255, 255, 255, 0.68) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+  .car-section .overlay .angle-selector .angle-btn {
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    height: 50px !important;
+    border-radius: 10px !important;
+  }
+  .car-section .overlay .angle-selector .angle-btn .angle-label {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+  }
+  .car-section .overlay .angle-selector .angle-btn.active .angle-label {
+    color: #fb923c !important;
+  }
+  @media (max-width: 1120px) {
+    .car-section .overlay .angle-selector .angle-btn {
+      flex: 0 0 58px !important;
+      width: 58px !important;
+      height: 40px !important;
+    }
+    .car-section .hero-dock-card {
+      flex: 0 1 440px !important;
+      padding: 15px 18px 14px !important;
+    }
+  }
+
+  /* 4. Minimal Right-Edge Vertical Tick Rail (replaces bulky pill box) */
+  body:has(.car-section) .side-nav {
+    right: 22px !important;
+    padding: 0 !important;
+    gap: 10px !important;
+    align-items: flex-end !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  html[dir="rtl"] body:has(.car-section) .side-nav {
+    right: auto !important;
+    left: 22px !important;
+    align-items: flex-start !important;
+  }
+  body:has(.car-section) .side-nav .dot {
+    padding: 4px 0 !important;
+  }
+  body:has(.car-section) .side-nav .dot .dot-num {
+    width: 14px !important;
+    height: 4px !important;
+    min-width: 0 !important;
+    border-radius: 999px !important;
+    font-size: 0 !important;
+    color: transparent !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.36) !important;
+    box-shadow: none !important;
+    transition: width 0.28s var(--ease), height 0.28s var(--ease), background 0.25s ease, box-shadow 0.25s ease !important;
+  }
+  html.light-theme body:has(.car-section) .side-nav .dot .dot-num {
+    background: rgba(15, 23, 42, 0.42) !important;
+  }
+  body:has(.car-section) .side-nav:hover .dot.active:not(:hover) .dot-left {
+    max-width: 0 !important;
+    opacity: 0 !important;
+  }
+  body:has(.car-section) .side-nav .dot:hover .dot-num {
+    width: 22px !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    transform: none !important;
+  }
+  html.light-theme body:has(.car-section) .side-nav .dot:hover .dot-num {
+    background: rgba(15, 23, 42, 0.72) !important;
+  }
+  body:has(.car-section) .side-nav .dot.active .dot-num {
+    width: 30px !important;
+    height: 5px !important;
+    background: linear-gradient(90deg, var(--car-accent, #ff4d4d), var(--car-accent2, #ff9a3c)) !important;
+    box-shadow: 0 0 12px var(--car-glow, rgba(255, 111, 0, 0.55)) !important;
+  }
+  html[dir="rtl"] body:has(.car-section) .side-nav .dot .dot-left {
+    right: auto !important;
+    left: calc(100% + 12px) !important;
+  }
+
+  /* Subtle frosted arrows positioned cleanly */
+  body:has(.car-section) .car-arrow {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    background: rgba(10, 14, 26, 0.42) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+  }
+  html.light-theme body:has(.car-section) .car-arrow {
+    background: rgba(255, 255, 255, 0.62) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+  }
+
+  /* 5. Hide Duplicate Clutter Islands on Desktop Hero Slides */
+  body:has(.car-section) .trending-preview-tray,
+  body:has(.car-section) .explore-dock-btn,
+  body:has(.car-section) .brand-watermark {
+    display: none !important;
+  }
+  body:has(.car-section):not(.recent-visible) .scroll-hint,
+  body:has(.car-section):not(.recent-visible) .floating-promo-banner {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Keep side-nav hidden when scrolled to Recent Posts / Footer */
+  body:has(.car-section).recent-visible .side-nav,
+  body:has(.car-section).spec-open .side-nav {
+    display: none !important;
+  }
+
+  /* Keep specs/compare modals above the unified header and category bar */
+  body:has(.car-section) .nav,
+  body:has(.car-section) .category-quick-bar {
+    z-index: 1000;
+  }
+  body:has(.car-section) .category-quick-bar {
+    z-index: 1001 !important;
   }
 }
