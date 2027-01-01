@@ -12299,6 +12299,8 @@ html[dir="rtl"].light-theme .rp-spot-fade {
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 700;
+  direction: ltr;
+  unicode-bidi: isolate;
   z-index: 2;
 }
 .rp-spot-rank {
@@ -12410,6 +12412,8 @@ html.light-theme .rp-spot-desc {
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.11);
   color: rgba(248, 250, 252, 0.84);
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 html.light-theme .rp-spot-chips span {
   background: rgba(15, 23, 42, 0.04);
@@ -12461,15 +12465,23 @@ html.light-theme .rp-spot-actions {
   cursor: pointer;
   font-variant-numeric: tabular-nums;
 }
-html.light-theme .rp-spot-like {
+html.light-theme .rp-spot-like:not(.voted) {
   background: rgba(15, 23, 42, 0.05);
   border-color: rgba(15, 23, 42, 0.14);
   color: #0f172a;
 }
-.rp-spot-like.voted {
-  background: linear-gradient(to right, #f43f5e, #e11d48);
-  border-color: transparent;
-  color: #ffffff;
+.rp-spot-like.voted,
+html.light-theme .rp-spot-like.voted {
+  background: linear-gradient(to right, #f43f5e, #e11d48) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px -4px rgba(244, 63, 94, 0.45) !important;
+}
+.rp-spot-like.voted i,
+.rp-spot-like.voted span,
+html.light-theme .rp-spot-like.voted i,
+html.light-theme .rp-spot-like.voted span {
+  color: #ffffff !important;
 }
 
 /* Indexed Editorial Directory (.card-grid converted to sleek single list container!) */
@@ -12505,9 +12517,11 @@ html.light-theme .recent-posts.rp-v2 .card-grid {
   background: rgba(255, 255, 255, 0.025);
 }
 .rp-dir-header {
+  order: -2;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .rp-dir-footer {
+  order: 99;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   text-transform: none;
   letter-spacing: 0;
@@ -12521,6 +12535,7 @@ html.light-theme .rp-dir-footer {
   border-color: rgba(15, 23, 42, 0.08);
 }
 .rp-dir-empty {
+  order: 98;
   padding: 36px 20px;
   text-align: center;
   font-size: 0.88rem;
@@ -12694,6 +12709,8 @@ html.light-theme .rp-row-sub {
   color: rgba(248, 250, 252, 0.88);
   white-space: nowrap;
   flex-shrink: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 html.light-theme .rp-row-winner {
   color: #0f172a;
@@ -12751,12 +12768,24 @@ html.light-theme .recent-posts.rp-v2 .card-body > p {
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: #f8fafc !important;
 }
-.recent-posts.rp-v2 .card-vote-btn.voted {
+.recent-posts.rp-v2 .card-vote-btn.voted,
+html.light-theme .recent-posts.rp-v2 .card-vote-btn.voted,
+.light-theme .recent-posts.rp-v2 .card-vote-btn.voted {
   background: linear-gradient(to right, #f43f5e, #e11d48) !important;
   border-color: transparent !important;
   color: #ffffff !important;
+  box-shadow: 0 6px 16px -4px rgba(244, 63, 94, 0.45) !important;
 }
-html.light-theme .recent-posts.rp-v2 .card-vote-btn {
+.recent-posts.rp-v2 .card-vote-btn.voted .vote-heart,
+.recent-posts.rp-v2 .card-vote-btn.voted .vote-text,
+.recent-posts.rp-v2 .card-vote-btn.voted .vote-count,
+html.light-theme .recent-posts.rp-v2 .card-vote-btn.voted .vote-heart,
+html.light-theme .recent-posts.rp-v2 .card-vote-btn.voted .vote-text,
+html.light-theme .recent-posts.rp-v2 .card-vote-btn.voted .vote-count {
+  color: #ffffff !important;
+}
+html.light-theme .recent-posts.rp-v2 .card-vote-btn:not(.voted),
+.light-theme .recent-posts.rp-v2 .card-vote-btn:not(.voted) {
   background: rgba(15, 23, 42, 0.05) !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
   color: #0f172a !important;
@@ -12810,8 +12839,31 @@ html[dir="rtl"] .recent-posts.rp-v2 .card:hover .rp-row-arrow {
   transform: translateX(-3px);
 }
 
+/* Hide floating promo banner over #recentPosts so it never covers directory rows */
+body.recent-visible .floating-promo-banner {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(20px) !important;
+}
+
 /* Mobile Responsive Polish (<= 768px) */
 @media (max-width: 768px) {
+  /* Prevent scrolled #recentPosts content from bleeding behind mobile header */
+  body.recent-visible .nav {
+    background: rgba(8, 12, 22, 0.94) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  html.light-theme body.recent-visible .nav {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.1) !important;
+  }
+  body.recent-visible .category-quick-bar {
+    background: rgba(8, 12, 22, 0.92) !important;
+  }
+  html.light-theme body.recent-visible .category-quick-bar {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+
   .recent-posts.rp-v2 {
     padding: 68px 14px 54px !important;
   }
@@ -12850,19 +12902,40 @@ html[dir="rtl"] .recent-posts.rp-v2 .card:hover .rp-row-arrow {
     padding: 18px 18px 20px;
   }
   .recent-posts.rp-v2 .card {
-    padding: 12px 14px !important;
-    gap: 12px !important;
+    padding: 12px 12px !important;
+    gap: 10px !important;
   }
   .rp-row-idx {
     display: none;
   }
   .recent-posts.rp-v2 .card-thumb-wrap {
-    width: 68px !important;
-    height: 50px !important;
+    width: 62px !important;
+    height: 48px !important;
     border-radius: 10px !important;
+  }
+  .recent-posts.rp-v2 .card-body {
+    column-gap: 10px !important;
+  }
+  .recent-posts.rp-v2 .card-body > .rp-row-meta {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 0.6rem !important;
+    gap: 5px !important;
   }
   .recent-posts.rp-v2 .card-body > h3 {
     font-size: 0.86rem !important;
+  }
+  .recent-posts.rp-v2 .card-vote-btn {
+    padding: 0 9px !important;
+    gap: 5px !important;
+    height: 28px !important;
+    min-width: 44px !important;
+    justify-content: center !important;
+  }
+  .recent-posts.rp-v2 .card-vote-btn .vote-text {
+    display: none !important;
   }
   .rp-row-dash,
   .recent-posts.rp-v2 .rp-row-sub p,
