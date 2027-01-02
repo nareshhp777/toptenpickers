@@ -807,6 +807,7 @@
       if (brand && brand.color) {
         specPanel.style.setProperty('--brand-color', brand.color);
       }
+      specPanel.scrollTop = 0;
       specOverlay.classList.add('open');
       document.body.classList.add('spec-open');
       if (typeof window.animateCinemaStats === 'function') window.animateCinemaStats(specPanel);
@@ -826,20 +827,20 @@
       }
     });
 
+    function closeSpecOverlay() {
+      specOverlay.classList.remove('open');
+      document.body.classList.remove('spec-open');
+      if (typeof window.cancelCinemaStats === 'function') window.cancelCinemaStats();
+    }
     specOverlay.addEventListener('click', function(e) {
-      if (e.target === specOverlay || e.target.closest('#specClose')) {
-        specOverlay.classList.remove('open');
-        document.body.classList.remove('spec-open');
-        if (typeof window.cancelCinemaStats === 'function') window.cancelCinemaStats();
-      }
+      if (e.target === specOverlay || e.target.closest('#specClose, .sheet-handle')) closeSpecOverlay();
     });
+    enableSheetDrag(specOverlay, '.spec-panel', closeSpecOverlay, 768);
 
     // Keyboard navigation: Escape closes specs overlay; Arrow keys browse cars & angles
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && specOverlay && specOverlay.classList.contains('open')) {
-        specOverlay.classList.remove('open');
-        document.body.classList.remove('spec-open');
-        if (typeof window.cancelCinemaStats === 'function') window.cancelCinemaStats();
+        closeSpecOverlay();
         return;
       }
       if (document.body.classList.contains('mobile-menu-open') || (specOverlay && specOverlay.classList.contains('open'))) {
@@ -1397,6 +1398,133 @@
     }
 
 // Theme Toggle Logic
+/* Mobile bottom sheets close by sliding down, like in native apps.
+ * Drag the grab handle or header at any time, or pull down from anywhere once the
+ * content is scrolled to its top. maxWidth is the width up to which it is a sheet. */
+function enableSheetDrag(overlay, panelSelector, closeSheet, maxWidth) {
+  const panel = overlay && overlay.querySelector(panelSelector);
+  if (!panel) return;
+  const isSheet = window.matchMedia('(max-width: ' + maxWidth + 'px)');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Inline !important, because the sheets' own mobile rules use !important too
+  const set = (el, prop, value) => el.style.setProperty(prop, value, 'important');
+  const BARS = '.sheet-grip, .sheet-handle, .compare-ribbon';
+  let drag = null;
+  let cleanupTimer = 0;
+  let ignoreClick = false;
+
+  function cleanup() {
+    clearTimeout(cleanupTimer);
+    cleanupTimer = 0;
+    overlay.classList.remove('sheet-dragging');
+    ['transform', 'transition'].forEach(prop => panel.style.removeProperty(prop));
+    ['background-color', 'transition'].forEach(prop => overlay.style.removeProperty(prop));
+  }
+
+  function start(target, x, y, time) {
+    drag = null;
+    if (!isSheet.matches || !overlay.classList.contains('open')) return;
+    if (!panel.contains(target) || target.closest('.compare-dd-menu')) return;
+    drag = { target, x, y, lastY: y, lastTime: time, speed: 0, offset: 0, active: false, onBar: !!target.closest(BARS) };
+  }
+
+  // False while something between the finger and the sheet is scrolled down: then the finger scrolls
+  function contentAtTop() {
+    for (let el = drag.target; el; el = el.parentElement) {
+      if (el.scrollTop > 0) return false;
+      if (el === panel) break;
+    }
+    return true;
+  }
+
+  function move(e, x, y, time) {
+    if (!drag) return;
+    const dx = Math.abs(x - drag.x);
+    const dy = y - drag.y;
+    if (!drag.active) {
+      if (!drag.onBar && (dy < 0 || !contentAtTop())) { drag = null; return; }
+      if (e.cancelable === false) { drag = null; return; }
+      e.preventDefault();
+      if (Math.max(dx, Math.abs(dy)) < 4) return;
+      if (dx > Math.abs(dy)) { drag = null; return; }
+      if (dy < 0) return;
+      cleanup();
+      drag.active = true;
+      drag.since = time;
+      const rgba = (getComputedStyle(overlay).backgroundColor.match(/[\d.]+/g) || [0, 0, 0, 0.6]).map(Number);
+      drag.dim = rgba.slice(0, 3).join(', ');
+      drag.alpha = rgba.length > 3 ? rgba[3] : 1;
+      drag.height = panel.offsetHeight || 1;
+      overlay.classList.add('sheet-dragging');
+      set(panel, 'transition', 'none');
+    }
+    if (e.cancelable !== false) e.preventDefault();
+    const elapsed = time - drag.lastTime;
+    if (elapsed > 0) drag.speed = 0.7 * ((y - drag.lastY) / elapsed) + 0.3 * drag.speed;
+    drag.lastY = y;
+    drag.lastTime = time;
+    drag.offset = Math.max(0, dy);
+    set(panel, 'transform', 'translateY(' + drag.offset + 'px)');
+    set(overlay, 'background-color', 'rgba(' + drag.dim + ', ' + (drag.alpha * (1 - 0.75 * Math.min(1, drag.offset / drag.height))).toFixed(3) + ')');
+  }
+
+  function end(time, cancelled) {
+    const d = drag;
+    drag = null;
+    if (!d || !d.active) return;
+    // px per ms: the faster of the last movement and the whole gesture, 0 if the finger rested before lifting
+    const rested = time - d.lastTime > 120;
+    const speed = rested ? 0 : d.speed < 0 ? d.speed : Math.max(d.speed, d.offset / Math.max(1, time - d.since));
+    const far = d.offset > Math.min(160, d.height * 0.28);
+    const flick = speed > 0.4 && d.offset > 24;
+    const shouldClose = !cancelled && speed > -0.3 && (far || flick);
+    const ms = calm.matches ? 0 : 280;
+    ignoreClick = true; // a mouse drag ends with a click, which must not hit the handle or backdrop
+    setTimeout(() => { ignoreClick = false; }, 60);
+    void panel.offsetHeight;
+    set(panel, 'transition', ms ? 'transform ' + ms + 'ms cubic-bezier(0.32, 0.72, 0, 1)' : 'none');
+    set(overlay, 'transition', ms ? 'opacity ' + ms + 'ms ease, background-color ' + ms + 'ms ease' : 'none');
+    set(panel, 'transform', shouldClose ? 'translateY(100%)' : 'translateY(0)');
+    if (shouldClose) closeSheet();
+    else set(overlay, 'background-color', 'rgba(' + d.dim + ', ' + d.alpha + ')');
+    cleanupTimer = setTimeout(cleanup, ms + 40);
+  }
+
+  overlay.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) { end(e.timeStamp, true); return; }
+    start(e.target, e.touches[0].clientX, e.touches[0].clientY, e.timeStamp);
+  }, { passive: true });
+  overlay.addEventListener('touchmove', e => move(e, e.touches[0].clientX, e.touches[0].clientY, e.timeStamp), { passive: false });
+  overlay.addEventListener('touchend', e => end(e.timeStamp, false));
+  overlay.addEventListener('touchcancel', e => end(e.timeStamp, true));
+
+  // Mouse: drag by the handle or header only, so text in the sheet stays selectable
+  const onMouseMove = e => move(e, e.clientX, e.clientY, e.timeStamp);
+  const onMouseUp = e => {
+    window.removeEventListener('mousemove', onMouseMove);
+    window.removeEventListener('mouseup', onMouseUp);
+    end(e.timeStamp, false);
+  };
+  overlay.addEventListener('mousedown', e => {
+    if (e.button !== 0 || !e.target.closest(BARS + ', .cinema-hero')) return;
+    start(e.target, e.clientX, e.clientY, e.timeStamp);
+    if (!drag) return;
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+  });
+  overlay.addEventListener('click', e => {
+    if (!ignoreClick) return;
+    ignoreClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  // The handle stays in view while the content scrolls; give it a backdrop once it leaves the header image
+  panel.addEventListener('scroll', () => {
+    panel.classList.toggle('sheet-scrolled', panel.scrollTop > 180);
+  }, { passive: true });
+}
+
 function syncColorSchemeMeta(isLight) {
   let meta = document.querySelector('meta[name="color-scheme"]');
   if (!meta) {
@@ -2596,7 +2724,7 @@ setTimeout(() => {
       modal.innerHTML = `
         <div class="compare-dialog compare-v2">
           <div class="compare-ribbon theme-${theme}">
-            <div class="compare-ribbon-handle" aria-hidden="true"></div>
+            <button type="button" class="sheet-handle compare-ribbon-handle" aria-label="Close"></button>
             <div class="compare-ribbon-left">
               <h3><i class="fa-solid fa-code-compare"></i> <span>${escapeHtml(t('compare'))}</span></h3>
               <span class="compare-score-pill" id="compareScorePill">0 – 0</span>
@@ -2626,6 +2754,12 @@ setTimeout(() => {
 
       const selA = modal.querySelector('#compareSelectA');
       const selB = modal.querySelector('#compareSelectB');
+      function closeCompare() {
+        closeAllDropdowns();
+        modal.classList.remove('open');
+        document.body.classList.remove('compare-open');
+      }
+
       function closeAllDropdowns() {
         modal.querySelectorAll('.compare-dd.open').forEach(dd => {
           dd.classList.remove('open');
@@ -2747,11 +2881,7 @@ setTimeout(() => {
       });
       modal.addEventListener('click', (e) => {
         if (!e.target.closest('.compare-dd')) closeAllDropdowns();
-        if (e.target === modal || e.target.closest('#compareClose')) {
-          closeAllDropdowns();
-          modal.classList.remove('open');
-          document.body.classList.remove('compare-open');
-        }
+        if (e.target === modal || e.target.closest('#compareClose, .sheet-handle')) closeCompare();
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
@@ -2759,10 +2889,10 @@ setTimeout(() => {
             closeAllDropdowns();
             return;
           }
-          modal.classList.remove('open');
-          document.body.classList.remove('compare-open');
+          closeCompare();
         }
       });
+      enableSheetDrag(modal, '.compare-dialog', closeCompare, 640);
       return modal;
     }
 
@@ -2881,6 +3011,7 @@ setTimeout(() => {
       modal.querySelector('#compareSelectB').value = String(idxB);
       if (typeof modal.__syncCompareDropdowns === 'function') modal.__syncCompareDropdowns();
       renderCompare(items, idxA, idxB);
+      modal.querySelector('.compare-body').scrollTop = 0;
       modal.classList.add('open');
       document.body.classList.add('compare-open');
       if (typeof gtag === 'function') {
@@ -3805,6 +3936,7 @@ setTimeout(() => {
         </div>`;
     }
     return `
+      ${showClose ? '<div class="sheet-grip"><button class="sheet-handle" type="button" aria-label="Close specifications"></button></div>' : ''}
       <div class="cinema-hero svg-scene-hero theme-${theme}${compact ? ' cinema-hero-compact' : ''}">
         <div class="cinema-fx-layer">${sceneHtml}</div>
         <div class="cinema-hero-top">
@@ -3886,20 +4018,18 @@ setTimeout(() => {
       overlay.setAttribute('aria-modal', 'true');
       overlay.innerHTML = '<div class="spec-panel has-cinema-hero" id="showcaseSpecPanel"></div>';
       document.body.appendChild(overlay);
+      const closeOverlay = () => {
+        overlay.classList.remove('open');
+        document.body.classList.remove('spec-open');
+        cancelCinemaStats();
+      };
       overlay.addEventListener('click', (e) => {
-        if (e.target === overlay || e.target.closest('#specClose')) {
-          overlay.classList.remove('open');
-          document.body.classList.remove('spec-open');
-          cancelCinemaStats();
-        }
+        if (e.target === overlay || e.target.closest('#specClose, .sheet-handle')) closeOverlay();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) {
-          overlay.classList.remove('open');
-          document.body.classList.remove('spec-open');
-          cancelCinemaStats();
-        }
+        if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) closeOverlay();
       });
+      enableSheetDrag(overlay, '.spec-panel', closeOverlay, 768);
       return overlay;
     }
 
@@ -3952,6 +4082,7 @@ setTimeout(() => {
           </button>
         </div>
       `;
+      panel.scrollTop = 0;
       ov.classList.add('open');
       document.body.classList.add('spec-open');
       animateCinemaStats(panel);

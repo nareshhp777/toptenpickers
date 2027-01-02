@@ -7048,10 +7048,6 @@ html[dir="rtl"] .showcase-compare-btn {
   top: 6px;
   left: 50%;
   transform: translateX(-50%);
-  width: 36px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.34);
 }
 .compare-ribbon-left {
   display: flex;
@@ -7415,7 +7411,6 @@ html.light-theme .compare-body {
     height: 62px;
     padding: 8px 14px 0;
   }
-  .compare-ribbon-handle { display: block; }
   .compare-ribbon-art {
     left: auto;
     right: 54px;
@@ -13053,5 +13048,115 @@ html.light-theme .recent-posts.rp-v2 .card.rp-is-new {
   .rp-spotlight.is-new .rp-spot-media::after,
   .recent-posts.rp-v2 .card.rp-is-new .rp-row-rail {
     animation: none;
+  }
+}
+
+/* ============================================================================
+ * Mobile bottom sheets: a grab handle and slide-down instead of an X
+ * (behaviour: enableSheetDrag in app.js). Larger screens keep the X.
+ * ============================================================================ */
+.sheet-grip,
+.sheet-handle {
+  display: none;
+}
+@media (max-width: 768px) {
+  .sheet-handle {
+    align-items: flex-start;
+    justify-content: center;
+    width: 120px;
+    height: 30px;
+    padding: 8px 0 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sheet-handle::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+  .sheet-handle:focus-visible {
+    outline: 2px solid var(--accent2, #ff9a3c);
+    outline-offset: -4px;
+    border-radius: 12px;
+  }
+  .sheet-dragging .sheet-handle::before {
+    width: 52px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .sheet-dragging,
+  .sheet-dragging .sheet-handle {
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Specs sheet: the handle replaces the old decorative bar and stays visible while scrolling */
+  .spec-panel.has-cinema-hero::before,
+  .spec-panel.has-cinema-hero .cinema-hero-top .spec-close {
+    display: none !important;
+  }
+  .spec-panel.has-cinema-hero > .sheet-grip {
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 30px;
+    margin: 0 0 -30px !important;
+    pointer-events: none;
+    transition: background-color 0.2s ease;
+  }
+  .sheet-grip .sheet-handle {
+    display: flex;
+    pointer-events: auto;
+  }
+  .spec-panel.sheet-scrolled > .sheet-grip {
+    background: #0a0e1a;
+  }
+  html.light-theme .spec-panel.sheet-scrolled > .sheet-grip {
+    background: #ffffff;
+  }
+  html.light-theme .spec-panel.sheet-scrolled .sheet-handle::before {
+    background: rgba(15, 23, 42, 0.3);
+  }
+  .spec-panel .cinema-hero {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+@media (max-width: 640px) {
+  .compare-ribbon .compare-close {
+    display: none;
+  }
+  .compare-ribbon {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .compare-ribbon .compare-ribbon-handle {
+    display: flex;
+    top: 0;
+    z-index: 3;
+  }
+  .compare-ribbon-art {
+    right: 14px;
+  }
+  html[dir="rtl"] .compare-ribbon-art {
+    left: 14px;
+  }
+  /* Slide in and out from the bottom edge, like the specs sheet */
+  .compare-dialog.compare-v2 {
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .compare-modal.open .compare-dialog.compare-v2 {
+    transform: translateY(0);
   }
 }
