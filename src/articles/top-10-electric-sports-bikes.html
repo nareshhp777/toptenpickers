@@ -2,11 +2,11 @@
 changefreq: monthly
 priority: 0.8
 published: "2026-06-02"
-updated: "2026-12-21"
+updated: "2027-01-02"
 layout: layouts/article.njk
 family: article
-title: Top 10 Electric Motorcycles & Sports Bikes (2027) | Top10
-description: Compare real, shipping electric motorcycles and speed benchmarks — from Zero SR/S, SR/F, and LiveWire S2 Del Mar to Verge TS Pro and Kawasaki Ninja e-1.
+title: "Top 10 Electric Sports Bikes of 2027: Range and Prices | Top10"
+description: "The 10 best electric sports bikes ranked by speed, tested range and support, with current prices. Includes what the LiveWire bankruptcy means for buyers."
 robots: index, follow
 canonical: https://toptenpicker.com/articles/top-10-electric-sports-bikes.html
 hreflangs:
@@ -52,6 +52,48 @@ headTailHtml: |-
       .rank-list .spec-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 10px 0; font-size: 0.8rem; color: #7a849c; }
       .rank-list .spec-row strong { color: #e8edf5; }
       @media (max-width: 640px) { .article-hero h1 { font-size: 1.4rem; } .rank-list li { padding: 16px; } }
+      .article-hero .byline { color: #8b95ab; }
+      .bike-table-wrap { overflow-x: auto; margin: 24px 0 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+      .bike-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.85rem; }
+      .bike-table th, .bike-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .bike-table tr:last-child td { border-bottom: 0; }
+      .bike-table td:nth-child(2) { white-space: nowrap; }
+      .bike-sources { font-size: 0.85rem; line-height: 1.7; padding-left: 20px; }
+      .bike-photo { margin: 12px 0 14px; }
+      .bike-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; background: rgba(127,127,127,0.15); }
+      .bike-photo figcaption { margin-top: 6px; font-size: 0.75rem; line-height: 1.5; color: #8b95ab; }
+      .bike-photo figcaption a { color: inherit; text-decoration: underline; }
+      .bike-alert { margin: 12px 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(251,191,36,0.35); background: rgba(251,191,36,0.08); }
+      .bike-chart { --bike-test: #10b981; --bike-claim: #8b95ab; margin: 20px 0 32px; padding: 18px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
+      .bike-chart figcaption { margin-bottom: 14px; font-size: 0.78rem; line-height: 1.5; color: #8b95ab; }
+      .bike-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 16px; font-size: 0.78rem; color: #c3cbd9; }
+      .bike-key i { display: inline-block; width: 22px; height: 10px; margin-right: 7px; border-radius: 0 3px 3px 0; vertical-align: 0; }
+      .bike-group { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; gap: 4px 12px; font-size: 0.82rem; }
+      .bike-group + .bike-group { margin-top: 16px; }
+      .bike-group > span { color: #c3cbd9; line-height: 1.35; }
+      .bike-group > div { display: grid; gap: 4px; min-width: 0; }
+      .bike-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .bike-bar { flex: 0 0 auto; width: calc((100% - 116px) * var(--v)); min-width: 3px; height: 14px; border-radius: 0 4px 4px 0; transform-origin: left center; }
+      .bike-claim { box-sizing: border-box; border: 1.5px solid var(--bike-claim); }
+      .bike-test { background: var(--bike-test); }
+      .bike-track b { flex: 0 0 auto; font-weight: 700; color: #f8fafc; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .bike-track b small { font-size: 0.72rem; font-weight: 500; color: #8b95ab; }
+      html.light-theme .bike-table-wrap, html.light-theme .bike-table th, html.light-theme .bike-table td { border-color: rgba(0,0,0,0.12); }
+      html.light-theme .bike-photo figcaption { color: #64748b; }
+      html.light-theme .bike-alert { border-color: rgba(180,83,9,0.35); background: #fffbeb; }
+      html.light-theme .bike-chart { --bike-test: #059669; --bike-claim: #64748b; background: #f8fafc; border-color: rgba(15,23,42,0.1); }
+      html.light-theme .bike-chart figcaption, html.light-theme .bike-track b small { color: #64748b; }
+      html.light-theme .bike-key, html.light-theme .bike-group > span { color: #334155; }
+      html.light-theme .bike-track b { color: #0f172a; }
+      @keyframes bikeGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          /* One timeline for the whole chart, so its bars always keep their true proportions */
+          .bike-chart { view-timeline-name: --bike-chart; }
+          .bike-bar { animation: bikeGrow linear both; animation-timeline: --bike-chart; animation-range: entry 5% entry 70%; }
+        }
+      }
+      @media (max-width: 640px) { .bike-group { grid-template-columns: 1fr; } .bike-chart { padding: 16px; } }
     </style>
   <script type="application/ld+json">
     {
@@ -60,18 +102,34 @@ headTailHtml: |-
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which electric motorcycle brand has the largest global dealer network?",
+          "name": "Is it safe to buy a LiveWire now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zero Motorcycles and Kawasaki lead dealer/service accessibility across major markets, with LiveWire backed by expanding retail partnerships in North America and Europe."
+            "text": "Only with care. LiveWire filed for Chapter 11 bankruptcy on 9 December 2026 and its assets are being sold. Harley-Davidson has offered limited warranty cover for bikes already sold, but only if its bid wins. Until that is settled, parts and warranty support are uncertain, so a low price should reflect that risk."
           }
         },
         {
           "@type": "Question",
-          "name": "Are electric motorcycles suitable for long highway touring?",
+          "name": "What range will I really get?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most full-size electric bikes handle daily commuting and 100+ mile backroad rides well, while multi-day highway touring still requires careful DC/Level 2 charging stop planning."
+            "text": "Less than the headline figure, especially on fast roads. City range is the largest number a maker can print, because electric bikes recover energy in slow traffic and lose it to wind at speed. In the four reviews we compared, riders got anywhere from about half to 85% of the claim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the fastest electric motorcycle in the world?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Voxan Wattman. Max Biaggi averaged 455.737 km/h (283.182 mph) on it in November 2021, a world record under FIM rules. It is a one-off record machine, not a bike you can buy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about Energica and Damon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Energica went into insolvency in October 2024 and has a new owner. It plans to restart deliveries with the Experia tourer in early 2027, and the Ego sports bike should follow later. Damon has promoted the HyperSport for years, but we found no evidence that customers have received one. We will add either brand when people can buy and ride the bikes."
           }
         }
       ]
@@ -116,82 +174,195 @@ mobileMenuHtml: |-
 ---
 <div class="article-hero">
         <span class="label">Electric Motorcycles</span>
-        <h1>Top 10 Electric Motorcycles &amp; Sports Bikes</h1>
-        <p class="byline">Updated December 2026 &middot; Focusing on real production bikes &amp; verified benchmarks</p>
+        <h1>Top 10 Electric Sports Bikes of 2027</h1>
+        <p class="byline">Ranked by speed, real range and whether the maker will still be there to help</p>
       </div>
-      <p>Electric motorcycles have matured past vaporware headlines into distinct real-world categories: full-size highway nakeds, boutique torque monsters, urban city commuters, and land-speed record setters. Unlike outdated lists filled with bankrupt startups, this guide focuses on actively shipping production platforms alongside key engineering benchmarks — with clear status notes where a bike is boutique or record-focused.</p>
-
+      <p>Electric sports bikes are quick, quiet and getting cheaper. They also come from a market that changed a lot in December, when LiveWire, the brand spun out of Harley-Davidson, filed for bankruptcy. So this ranking looks at two things at once: how good the bike is, and how safe it is to spend your money on it.</p>
       <div class="key-takeaways">
-        <h3>Quick Highlights</h3>
+        <h3>Quick Answers</h3>
         <ul>
-          <li><strong>Best All-Rounder &amp; Dealer Support:</strong> Zero Motorcycles (SR/S, SR/F, and DSR/X) remains the benchmark for real-world reliability and service coverage.</li>
-          <li><strong>Best Mid-Tier Urban Performance:</strong> LiveWire S2 Del Mar combines Harley-Davidson spin-off build quality with punchy city acceleration.</li>
-          <li><strong>Most Futuristic Design:</strong> Verge TS Pro puts its electric motor directly inside a hubless rear wheel rim.</li>
+          <li><strong>Best overall:</strong> Zero SR/S, a 111 hp sports bike with a full fairing, from $20,995.</li>
+          <li><strong>Best value in the US:</strong> Can-Am Pulse, from $10,999.</li>
+          <li><strong>Lightest with real power:</strong> Stark VARG SM, 274 lb and up to 80 hp.</li>
+          <li><strong>Buy with care:</strong> LiveWire S2 Alpinista, a great bike whose maker is bankrupt.</li>
         </ul>
       </div>
+
+      <h2>How we ranked them</h2>
+      <p>To qualify, a bike had to be electric, road legal, built for paved roads on sporty wheels and tires, and offered new in 2026 or 2027. That rules out scooters, adventure bikes and dirt bikes. We then ordered the ten by three things: whether you can buy one and get it serviced, performance, and range and charging. Results from independent tests counted for more than brochure figures. We worked from published tests and manufacturer figures, listed at the end, and have not ridden these bikes ourselves. Prices are starting prices before taxes and fees.</p>
+
+      <h2>The ten at a glance</h2>
+      <div class="bike-table-wrap">
+        <table class="bike-table">
+          <thead><tr><th>#</th><th>Bike</th><th>Peak power</th><th>Top speed</th><th>Claimed range</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="#rank-1">Zero SR/S</a></td><td>111 hp</td><td>124 mph, claimed</td><td>171 mi, city</td><td>$20,995</td></tr>
+            <tr><td>2</td><td><a href="#rank-2">Zero SR/F</a></td><td>111 hp</td><td>124 mph, claimed</td><td>176 mi, city</td><td>$19,995</td></tr>
+            <tr><td>3</td><td><a href="#rank-3">Stark VARG SM</a></td><td>60 or 80 hp</td><td>96 mph, dealer figure</td><td>73 mi, mixed urban</td><td>From $12,900</td></tr>
+            <tr><td>4</td><td><a href="#rank-4">Ultraviolette F77 Mach 2</a></td><td>40 hp</td><td>96 mph, limited</td><td>201 mi, Indian test cycle</td><td>&pound;8,499 (UK), &#8377;3.99 lakh (India)</td></tr>
+            <tr><td>5</td><td><a href="#rank-5">Honda WN7</a></td><td>67 hp</td><td>80 mph</td><td>87 mi, WMTC</td><td>&pound;12,999 (UK)</td></tr>
+            <tr><td>6</td><td><a href="#rank-6">Can-Am Pulse</a></td><td>47 hp</td><td>80 mph</td><td>100 mi, city</td><td>From $10,999</td></tr>
+            <tr><td>7</td><td><a href="#rank-7">LiveWire S2 Alpinista</a></td><td>84 hp</td><td>99 mph, tested</td><td>120 mi, city</td><td>$12,999 before the bankruptcy</td></tr>
+            <tr><td>8</td><td><a href="#rank-8">Verge TS Pro</a></td><td>137 hp</td><td>124 mph, limited</td><td>217 or 370 mi</td><td>From $29,900</td></tr>
+            <tr><td>9</td><td><a href="#rank-9">Kawasaki Ninja e-1</a></td><td>12 hp, for 15 seconds</td><td>52 mph, about 65 boosted</td><td>41 mi</td><td>$7,899</td></tr>
+            <tr><td>10</td><td><a href="#rank-10">Lightning LS-218</a></td><td>Not listed by the maker</td><td>218 mph, race version</td><td>Depends on battery</td><td>From $38,988</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Claimed range against real riding</h2>
+      <p>Range is where brochures and real life part ways. For these four bikes we found both the maker&rsquo;s claim and a figure that an independent reviewer measured or estimated after riding.</p>
+      <figure class="bike-chart">
+        <figcaption>Miles on one charge. Each tester rode a different route at a different pace, so compare the two bars for one bike, not one bike with another. Where a reviewer gave a spread, the bar shows the middle.</figcaption>
+        <div class="bike-key"><span><i class="bike-claim"></i>Maker&rsquo;s claim</span><span><i class="bike-test"></i>Independent review</span></div>
+        <div class="bike-group"><span>Zero SR/F (2020 model)</span><div>
+          <div class="bike-track"><i class="bike-bar bike-claim" style="--v:0.8010"></i><b>161 mi <small>claimed</small></b></div>
+          <div class="bike-track"><i class="bike-bar bike-test" style="--v:0.6766"></i><b>136 mi <small>tested</small></b></div>
+        </div></div>
+        <div class="bike-group"><span>Ultraviolette F77 Recon</span><div>
+          <div class="bike-track"><i class="bike-bar bike-claim" style="--v:1.0000"></i><b>201 mi <small>claimed</small></b></div>
+          <div class="bike-track"><i class="bike-bar bike-test" style="--v:0.5871"></i><b>112&ndash;124 mi <small>review</small></b></div>
+        </div></div>
+        <div class="bike-group"><span>LiveWire S2 Alpinista</span><div>
+          <div class="bike-track"><i class="bike-bar bike-claim" style="--v:0.5970"></i><b>120 mi <small>claimed</small></b></div>
+          <div class="bike-track"><i class="bike-bar bike-test" style="--v:0.2736"></i><b>50&ndash;60 mi <small>ridden hard</small></b></div>
+        </div></div>
+        <div class="bike-group"><span>Honda WN7</span><div>
+          <div class="bike-track"><i class="bike-bar bike-claim" style="--v:0.4328"></i><b>87 mi <small>claimed</small></b></div>
+          <div class="bike-track"><i class="bike-bar bike-test" style="--v:0.2985"></i><b>60 mi <small>review</small></b></div>
+        </div></div>
+      </figure>
 
       <ol class="rank-list">
         <li>
           <h2>Zero SR/S</h2>
-          <div class="spec-row"><span>Category: <strong>Full-faired sport-tourer</strong></span> <span>OS: <strong>Cypher III+</strong></span> <span>Status: <strong>In production</strong></span></div>
-          <p>Zero's faired SR/S pairs effortless electric torque with practical highway aerodynamics, Bosch cornering ABS, customizable ride modes, and over-the-air software updates. Most importantly, Zero's established dealer and parts network makes it far easier to own than boutique EV startups.</p>
-          <p><strong>Best for:</strong> Commuters and canyon riders who want proven reliability. <a href="https://zeromotorcycles.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
+          <div class="spec-row"><span>Peak power: <strong>111 hp</strong></span> <span>Top speed: <strong>124 mph, claimed</strong></span> <span>Claimed range: <strong>171 mi, city</strong></span> <span>Price: <strong>$20,995</strong></span> <span>Known for: <strong>Full fairing and dealer support</strong></span></div>
+          <p>The SR/S comes first because it is a complete sports bike you can buy, ride and have serviced today. It has a full fairing, 17-inch wheels, cornering ABS and 140 lb-ft of torque. Zero says the fairing adds 13% to highway range compared with the SR/F below.</p>
+          <p>Charging is the weak spot. The standard charger runs at 6.6 kW, and there is no DC fast charging yet. Zero has confirmed a CCS fast-charging option that takes the battery from 20% to 80% in 30 minutes and can be fitted to its bikes back to 2022. EV Rider expects it late in 2027, so ask your dealer about timing if you plan long trips.</p>
         </li>
         <li>
           <h2>Zero SR/F</h2>
-          <div class="spec-row"><span>Category: <strong>Streetfighter naked</strong></span> <span>Focus: <strong>Agile chassis &amp; instant torque</strong></span> <span>Status: <strong>In production</strong></span></div>
-          <p>Sharing the SR/S powertrain in a lighter, upright naked chassis, the SR/F feels sharp and approachable on twisty backroads. Its upright ergonomics and smooth low-speed throttle calibration make it one of the most entertaining urban-to-backroad EVs on sale.</p>
-          <p><strong>Best for:</strong> Riders who prefer upright streetfighter ergonomics over full fairings. <a href="https://zeromotorcycles.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
+          <figure class="bike-photo">
+            <img src="/photos/electric-sports-bikes/zero-sr-f-1024.webp" srcset="/photos/electric-sports-bikes/zero-sr-f-640.webp 640w, /photos/electric-sports-bikes/zero-sr-f-1024.webp 1024w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1024" height="683" alt="Red Zero SR/F electric motorcycle parked outdoors with a white helmet on the side" loading="lazy" decoding="async">
+            <figcaption>First version of the SR/F shown. Photo: <a href="https://www.flickr.com/photos/steevithak/48771475327/" target="_blank" rel="noopener">steevithak</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="license noopener">CC BY-SA 2.0</a>, cropped and resized</figcaption>
+          </figure>
+          <div class="spec-row"><span>Peak power: <strong>111 hp</strong></span> <span>Top speed: <strong>124 mph, claimed</strong></span> <span>Claimed range: <strong>176 mi, city</strong></span> <span>Price: <strong>$19,995</strong></span> <span>Known for: <strong>The best independent test results here</strong></span></div>
+          <p>Same motor and battery as the SR/S, no fairing, and $1,000 less. It also has the strongest independent numbers we found. Cycle World timed the 2020 model at 3.7 seconds to 60 mph and 11.83 seconds for the quarter mile, then rode 136 miles of mountain roads on one charge. That bike had a 14.4 kWh battery. The current one has 17.3 kWh.</p>
+          <p>Zero is also building a black and gold 20th Anniversary version for 2027, limited to 20 bikes for the US and 20 for Europe.</p>
         </li>
         <li>
-          <h2>LiveWire S2 Del Mar</h2>
-          <div class="spec-row"><span>Platform: <strong>S2 Arrow architecture</strong></span> <span>Style: <strong>Flat-track inspired</strong></span> <span>Status: <strong>In production</strong></span></div>
-          <p>Spun out from Harley-Davidson, LiveWire's S2 Del Mar brings strong build quality, crisp urban acceleration, and a more accessible price point than the original LiveWire flagship. Its lighter frame feels nimble in stop-and-go city traffic.</p>
-          <p><strong>Best for:</strong> Style-conscious urban riders stepping into full-size electric motorcycles. <a href="https://www.livewire.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
+          <h2>Stark VARG SM</h2>
+          <div class="spec-row"><span>Peak power: <strong>60 or 80 hp</strong></span> <span>Top speed: <strong>96 mph, dealer figure</strong></span> <span>Claimed range: <strong>73 mi, mixed urban</strong></span> <span>Price: <strong>From $12,900</strong></span> <span>Known for: <strong>The lightest bike here with real power</strong></span></div>
+          <p>A supermoto is a dirt bike on sticky road tires, and this one is electric and road legal. It weighs a claimed 274 lb, about 160 lb less than the LiveWire further down this list, and the $13,900 version makes up to 80 hp. Nothing else here should feel as quick to change direction.</p>
+          <p>You pay for that with range and comfort. The 7.2 kWh battery is the smallest of the full-power bikes here, and under the standard WMTC test the claimed range drops to 81 km (50 miles). The seat is also 36.8 inches high, so sit on one before you order.</p>
+        </li>
+        <li>
+          <h2>Ultraviolette F77 Mach 2</h2>
+          <div class="spec-row"><span>Peak power: <strong>40 hp</strong></span> <span>Top speed: <strong>96 mph, limited</strong></span> <span>Claimed range: <strong>201 mi, Indian test cycle</strong></span> <span>Price: <strong>&pound;8,499 (UK), &#8377;3.99 lakh (India)</strong></span> <span>Known for: <strong>The most range for the money</strong></span></div>
+          <p>India&rsquo;s F77 looks the part, and it backs that up with range. In the 10.3 kWh Recon version, Autocar India expected about 180 to 200 km (112 to 124 miles) of brisk mixed riding, or closer to 150 km ridden flat out. It supports fast charging, and the battery and drivetrain came with a five-year warranty when that review was published.</p>
+          <p>It is not the quickest. The claimed 0 to 100 km/h time is 7.7 seconds, which is small gas bike territory, and it weighs 207 kg. The prices shown are launch prices for the Recon. It is sold in India, the UK and several other European countries, but we found no US sales. Outside India the brand is new, so check who will service it near you.</p>
+        </li>
+        <li>
+          <h2>Honda WN7</h2>
+          <figure class="bike-photo">
+            <img src="/photos/electric-sports-bikes/honda-wn7-1120.webp" srcset="/photos/electric-sports-bikes/honda-wn7-640.webp 640w, /photos/electric-sports-bikes/honda-wn7-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="747" alt="Black Honda WN7 electric motorcycle with a pale seat on a motor show stand" loading="lazy" decoding="async">
+            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:2025_Honda_WN7.jpg" target="_blank" rel="noopener">Chanokchon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>, cropped and resized</figcaption>
+          </figure>
+          <div class="spec-row"><span>Peak power: <strong>67 hp</strong></span> <span>Top speed: <strong>80 mph</strong></span> <span>Claimed range: <strong>87 mi, WMTC</strong></span> <span>Price: <strong>&pound;12,999 (UK)</strong></span> <span>Known for: <strong>Honda build quality and car-style fast charging</strong></span></div>
+          <p>Honda&rsquo;s first full-size electric motorcycle does the sensible things well. It plugs into the same CCS2 chargers as most European electric cars and goes from 20% to 80% in about 30 minutes. Honda claims 62 mph in 4.6 seconds.</p>
+          <p>Two numbers keep it out of the top three. The top speed is 80 mph, and Visordown&rsquo;s reviewer says to expect around 60 miles in real riding, not the official 87. It is sold in Europe, and Honda has not confirmed a US launch.</p>
+        </li>
+        <li>
+          <h2>Can-Am Pulse</h2>
+          <figure class="bike-photo">
+            <img src="/photos/electric-sports-bikes/can-am-pulse-1120.webp" srcset="/photos/electric-sports-bikes/can-am-pulse-640.webp 640w, /photos/electric-sports-bikes/can-am-pulse-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="747" alt="Green and yellow Can-Am Pulse electric motorcycle, side view" loading="lazy" decoding="async">
+            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Can-Am_Pulse_2026.jpg" target="_blank" rel="noopener">XDVRACE</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>, cropped and resized</figcaption>
+          </figure>
+          <div class="spec-row"><span>Peak power: <strong>47 hp</strong></span> <span>Top speed: <strong>80 mph</strong></span> <span>Claimed range: <strong>100 mi, city</strong></span> <span>Price: <strong>From $10,999</strong></span> <span>Known for: <strong>The best value in the US</strong></span></div>
+          <p>Of the bikes here sold in the US, only the little Kawasaki costs less. The Pulse is a light, upright street bike with 17-inch wheels and a weight of 177 kg (390 lb). Maxim&rsquo;s tester rode one through a summer in New York and saw 60 mph in under four seconds again and again in its sportiest mode.</p>
+          <p>Treat it as a city and back-road bike. Can-Am&rsquo;s own figure drops from 100 miles in town to 55 miles at a steady 50 mph, and there is no DC fast charging. Parent company BRP, which also makes Ski-Doo and Sea-Doo, is a large and established manufacturer, and that counts for more this year than it used to.</p>
+        </li>
+        <li>
+          <h2>LiveWire S2 Alpinista</h2>
+          <div class="spec-row"><span>Peak power: <strong>84 hp</strong></span> <span>Top speed: <strong>99 mph, tested</strong></span> <span>Claimed range: <strong>120 mi, city</strong></span> <span>Price: <strong>$12,999 before the bankruptcy</strong></span> <span>Known for: <strong>A great bike from a bankrupt company</strong></span></div>
+          <p class="bike-alert"><strong>Read this before you buy one.</strong> LiveWire filed for Chapter 11 bankruptcy on 9 December 2026. Under its deal with majority owner Harley-Davidson, it cannot sell electric motorcycles until the sale of its assets closes.</p>
+          <p>On the road this is a top-three bike. It makes 84 hp, LiveWire claims 3.0 seconds to 60 mph, and Ultimate Motorcycling confirmed the 99 mph top speed. Range is the limit: Freshly Charged says 50 to 60 miles when ridden hard, and 70 to 80 if you take it easy.</p>
+          <p>The company is the problem. Harley has offered to cover warranty and recall work on bikes already sold, but only if its bid wins, and only up to $10 million across all owners. LiveWire also plans to cut 56 of its 122 jobs in February. An auction is set for 28 January if rival bids arrive. Some dealers may still have bikes in stock, and the discounts could be tempting. Get the warranty answer in writing first.</p>
         </li>
         <li>
           <h2>Verge TS Pro</h2>
-          <div class="spec-row"><span>Drive: <strong>Hubless in-rim motor</strong></span> <span>Segment: <strong>Luxury boutique EV</strong></span> <span>Status: <strong>Shipping (select markets)</strong></span></div>
-          <p>Finland's Verge integrates the entire electric motor into the outer rim of a hubless rear wheel — eliminating chains, belts, and sprockets while freeing frame space for battery capacity. It delivers massive instant torque and unmistakable futuristic styling at luxury pricing.</p>
-          <p><strong>Best for:</strong> Collectors and early adopters looking for an engineering showpiece. <a href="https://www.vergemotorcycles.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
-        </li>
-        <li>
-          <h2>LiveWire One</h2>
-          <div class="spec-row"><span>Category: <strong>Flagship electric roadster</strong></span> <span>Charging: <strong>DC Fast Charge capable</strong></span> <span>Status: <strong>In production</strong></span></div>
-          <p>The original flagship roadster remains notable for supporting DC fast charging alongside refined suspension and braking hardware, offering a planted, confident ride on faster arterial roads and weekend loops.</p>
-          <p><strong>Best for:</strong> Riders wanting DC fast-charge flexibility in a heavy-duty roadster. <a href="https://www.livewire.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
-        </li>
-        <li>
-          <h2>Zero DSR/X</h2>
-          <div class="spec-row"><span>Category: <strong>Electric adventure</strong></span> <span>Capability: <strong>Pavement + light off-road</strong></span> <span>Status: <strong>In production</strong></span></div>
-          <p>While not a track fairing sportbike, the DSR/X proves electric torque shines off-road too — offering quiet trail riding, strong ground clearance, luggage compatibility, and sophisticated hill-hold and off-road traction tuning.</p>
-          <p><strong>Best for:</strong> Riders mixing daily commutes with gravel roads and weekend exploring. <a href="https://zeromotorcycles.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
+          <figure class="bike-photo">
+            <img src="/photos/electric-sports-bikes/verge-ts-pro-1120.webp" srcset="/photos/electric-sports-bikes/verge-ts-pro-640.webp 640w, /photos/electric-sports-bikes/verge-ts-pro-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="747" alt="Red Verge TS Pro electric motorcycle with its hubless rear wheel" loading="lazy" decoding="async">
+            <figcaption>Photographed in May 2025, before the solid-state battery. Photo: <a href="https://commons.wikimedia.org/wiki/File:Verge_TS_Pro,_2025-05-03.jpg" target="_blank" rel="noopener">An-d</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>, cropped and resized</figcaption>
+          </figure>
+          <div class="spec-row"><span>Peak power: <strong>137 hp</strong></span> <span>Top speed: <strong>124 mph, limited</strong></span> <span>Claimed range: <strong>217 or 370 mi</strong></span> <span>Price: <strong>From $29,900</strong></span> <span>Known for: <strong>The hubless rear wheel</strong></span></div>
+          <p>Nothing else looks like it. The motor sits inside the rim of a rear wheel that has no hub, so there is no chain or belt, and Verge claims 737 lb-ft of torque. For 2026 Verge moved to a solid-state battery and now claims up to 370 miles of range with the larger pack, which adds $5,000, and 186 miles of charge in under 10 minutes.</p>
+          <p>Those claims would beat every other bike here by a wide margin, and that is why we are careful with them. We did not find an independent range or charging test of the solid-state version. Delivery is also slow: Verge quoted the end of 2026 for new US and EU orders, and the end of 2027 for the UK. If testers confirm the numbers, it will climb this list quickly.</p>
         </li>
         <li>
           <h2>Kawasaki Ninja e-1</h2>
-          <div class="spec-row"><span>Class: <strong>125cc-equivalent urban</strong></span> <span>Batteries: <strong>Dual removable</strong></span> <span>Status: <strong>Mass production</strong></span></div>
-          <p>Kawasaki brought major-OEM reliability to entry-level electric sport styling with removable batteries you can charge indoors and an e-boost button for brief passing surges. Top speed is tuned for city streets rather than interstate cruising.</p>
-          <p><strong>Best for:</strong> City commuters and newer riders backed by Kawasaki's global dealership network. <a href="https://www.kawasaki.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
+          <div class="spec-row"><span>Peak power: <strong>12 hp, for 15 seconds</strong></span> <span>Top speed: <strong>52 mph, about 65 boosted</strong></span> <span>Claimed range: <strong>41 mi</strong></span> <span>Price: <strong>$7,899</strong></span> <span>Known for: <strong>Removable batteries</strong></span></div>
+          <p>This one is a sports bike in looks only. It is built for Europe&rsquo;s 125 cc license class, so it makes 7 hp most of the time and 12 hp when you press the e-boost button. In return you get a friendly, fully faired city bike from a brand with about 1,100 US dealers.</p>
+          <p>The two batteries lift out, so you can charge them in an apartment in about 3.7 hours each. The 2027 model was sold in the US by reservation, and that window closed on 23 October 2026. Ask a dealer whether any are left.</p>
         </li>
         <li>
-          <h2>Kawasaki Z e-1</h2>
-          <div class="spec-row"><span>Class: <strong>125cc-equivalent naked</strong></span> <span>Batteries: <strong>Dual removable</strong></span> <span>Status: <strong>Mass production</strong></span></div>
-          <p>The stripped-back Z e-1 shares the Ninja e-1's removable-battery commuter powertrain with a lighter, upright stance ideal for dense urban traffic and short daily hops without visiting a fuel station.</p>
-          <p><strong>Best for:</strong> Practical city riding with apartment-friendly removable charging. <a href="https://www.kawasaki.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
-        </li>
-        <li>
-          <h2>BMW CE 04</h2>
-          <div class="spec-row"><span>Category: <strong>Urban maxi-scooter</strong></span> <span>Design: <strong>Long-wheelbase futuristic</strong></span> <span>Status: <strong>Mass production</strong></span></div>
-          <p>BMW's CE 04 blurs the line between motorcycle and design object, pairing BMW Motorrad build quality, integrated helmet storage, a crisp TFT display, and quiet urban punch with full global dealership backing.</p>
-          <p><strong>Best for:</strong> Daily urban commuters valuing storage, refinement, and BMW service. <a href="https://www.bmwmotorcycles.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
-        </li>
-        <li>
-          <h2>Lightning LS-218 (Speed Benchmark)</h2>
-          <div class="spec-row"><span>Verified Speed: <strong>218 mph (Bonneville)</strong></span> <span>Role: <strong>Historic speed benchmark</strong></span></div>
-          <p>Lightning's LS-218 earned its legend with a verified 218 mph run at the Bonneville Salt Flats, demonstrating how high electric top-end power can scale. Because output is ultra-limited and custom-built, verify current build slots directly with the manufacturer before considering an order.</p>
-          <p><strong>Best for:</strong> Understanding the upper ceiling of electric superbike engineering. <a href="https://lightningmotorcycle.com/" target="_blank" rel="noopener noreferrer">Official site &rarr;</a></p>
+          <h2>Lightning LS-218</h2>
+          <figure class="bike-photo">
+            <img src="/photos/electric-sports-bikes/lightning-ls-218-1120.webp" srcset="/photos/electric-sports-bikes/lightning-ls-218-640.webp 640w, /photos/electric-sports-bikes/lightning-ls-218-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="747" alt="Dark gray Lightning LS-218 electric superbike on grass, side view" loading="lazy" decoding="async">
+            <figcaption>Photographed in 2015. Photo: <a href="https://commons.wikimedia.org/wiki/File:Lightning_LS-218_(19191482473).jpg" target="_blank" rel="noopener">Daniel Hartwig</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="license noopener">CC BY 2.0</a>, resized</figcaption>
+          </figure>
+          <div class="spec-row"><span>Peak power: <strong>Not listed by the maker</strong></span> <span>Top speed: <strong>218 mph, race version</strong></span> <span>Claimed range: <strong>Depends on battery</strong></span> <span>Price: <strong>From $38,988</strong></span> <span>Known for: <strong>The Bonneville and Pikes Peak wins</strong></span></div>
+          <p>The name comes from a 218 mph peak at the Bonneville Salt Flats in 2011, where a Lightning averaged 215.9 mph over its record run. Two years later a Lightning beat every gas motorcycle at the Pikes Peak hill climb by about 20 seconds. Nothing else on this page has a record like that.</p>
+          <p>It is last because buying one is a leap of faith. Lightning&rsquo;s chief executive told Buck City Biker that total production so far is only in the low triple digits, with bikes built to order. We found no recent independent test and no dealer network. Talk to the company, and to an owner, before you send any money.</p>
         </li>
       </ol>
 
-      <h2>What About Older EV Bike Names?</h2>
-      <p>Earlier electric motorcycle lists frequently highlighted startups like Sondors (Metacycle) or Energica (the inaugural MotoE World Championship supplier from 2019–2022 before Ducati took over in 2023). Because several smaller EV brands faced bankruptcy, halting deliveries, or restructuring, we strongly recommend prioritizing manufacturers with active parts and dealer support before putting down a deposit.</p>
+      <h2>Common questions</h2>
+      <h3>Is it safe to buy a LiveWire now?</h3>
+      <p>Only with care. LiveWire filed for Chapter 11 bankruptcy on 9 December 2026 and its assets are being sold. Harley-Davidson has offered limited warranty cover for bikes already sold, but only if its bid wins. Until that is settled, parts and warranty support are uncertain, so a low price should reflect that risk.</p>
+      <h3>What range will I really get?</h3>
+      <p>Less than the headline figure, especially on fast roads. City range is the largest number a maker can print, because electric bikes recover energy in slow traffic and lose it to wind at speed. In the four reviews we compared, riders got anywhere from about half to 85% of the claim.</p>
+      <h3>What is the fastest electric motorcycle in the world?</h3>
+      <p>The Voxan Wattman. Max Biaggi averaged 455.737 km/h (283.182 mph) on it in November 2021, a world record under FIM rules. It is a one-off record machine, not a bike you can buy.</p>
+      <h3>What about Energica and Damon?</h3>
+      <p>Energica went into insolvency in October 2024 and has a new owner. It plans to restart deliveries with the Experia tourer in early 2027, and the Ego sports bike should follow later. Damon has promoted the HyperSport for years, but we found no evidence that customers have received one. We will add either brand when people can buy and ride the bikes.</p>
+
+      <h2>Final Thoughts</h2>
+      <p>For most riders who want a true electric sports bike, the Zero SR/S is the safe choice, and the SR/F is the same bike for $1,000 less if you can live without the fairing. On a smaller budget, look at the Can-Am Pulse in the US, the Honda WN7 in Europe and the Ultraviolette F77 in India. The Stark is the one to pick for pure fun. We will update this page after the LiveWire auction at the end of January, and again when Zero&rsquo;s fast charger arrives. Prefer a gas engine? See our <a href="/articles/top-10-sports-bikes-2026.html">Top 10 Sports Bikes of 2027</a>.</p>
+
+      <h2>Sources</h2>
+      <ul class="bike-sources">
+        <li><a href="https://zeromotorcycles.com/model/zero-srs" target="_blank" rel="noopener">Zero Motorcycles: SR/S</a></li>
+        <li><a href="https://zeromotorcycles.com/model/zero-srf" target="_blank" rel="noopener">Zero Motorcycles: SR/F</a></li>
+        <li><a href="https://evrider.tv/2027-zeros-dc-fast-charging-20th-anniversary-sr-f-all-the-details-and-video/" target="_blank" rel="noopener">EV Rider: 2027 Zeros, fast charging and the anniversary SR/F</a></li>
+        <li><a href="https://cycleworld.com/story/motorcycle-reviews/2020-zero-motorcycles-srf-review" target="_blank" rel="noopener">Cycle World: Zero SR/F road test</a></li>
+        <li><a href="https://www.bikebound.com/2026/12/19/best-electric-motorcycles-2027/" target="_blank" rel="noopener">BikeBound: electric motorcycles for 2027, with US prices</a></li>
+        <li><a href="https://www.starkfuture.com/en-us/products/stark-varg-sm" target="_blank" rel="noopener">Stark Future: VARG SM</a></li>
+        <li><a href="https://www.cyclenews.com/2026/09/article/stark-varg-sm-skoll-specs-and-price/" target="_blank" rel="noopener">Cycle News: VARG SM specifications</a></li>
+        <li><a href="https://www.redlinemotosports.com/brands/stark" target="_blank" rel="noopener">Redline Motosports: VARG SM top speed</a></li>
+        <li><a href="https://www.autocarindia.com/bike-reviews/ultraviolette-f77-mach-2-recon-review-more-for-less-432131" target="_blank" rel="noopener">Autocar India: F77 Mach 2 Recon review</a></li>
+        <li><a href="https://www.autocarindia.com/bike-news/ultraviolette-f77-mach-2-and-f77-superstreet-launched-in-the-uk-438469" target="_blank" rel="noopener">Autocar India: F77 launched in the UK</a></li>
+        <li><a href="https://www.honda.co.uk/motorcycles/range/electric/wn7/overview.html" target="_blank" rel="noopener">Honda UK: WN7</a></li>
+        <li><a href="https://www.bennetts.co.uk/bikesocial/reviews/bikes/honda/wn7-2026-review" target="_blank" rel="noopener">Bennetts BikeSocial: Honda WN7 review</a></li>
+        <li><a href="https://www.visordown.com/reviews/2026-honda-wn7-first-ride-ride-review" target="_blank" rel="noopener">Visordown: Honda WN7 first ride</a></li>
+        <li><a href="https://can-am.brp.com/on-road/us/en/" target="_blank" rel="noopener">Can-Am: US prices</a></li>
+        <li><a href="https://www.buckcitybiker.co.uk/news/can-am-pulse-full-spec-sheet" target="_blank" rel="noopener">Buck City Biker: Can-Am Pulse specifications</a></li>
+        <li><a href="https://www.maxim.com/rides/the-can-am-pulse-is-an-all-electric-street-bike-that-delivers/" target="_blank" rel="noopener">Maxim: Can-Am Pulse test</a></li>
+        <li><a href="https://www.livewire.com/s2-alpinista-electric-motorcycle" target="_blank" rel="noopener">LiveWire: S2 Alpinista</a></li>
+        <li><a href="https://ultimatemotorcycling.com/2025/02/23/2025-livewire-s2-alpinista-review-going-electric-in-los-angeles/" target="_blank" rel="noopener">Ultimate Motorcycling: S2 Alpinista review</a></li>
+        <li><a href="https://freshlycharged.com/reviews/428/2025-livewire-s2-alpinista-review" target="_blank" rel="noopener">Freshly Charged: S2 Alpinista review</a></li>
+        <li><a href="https://www.motorcyclenews.com/news/2026/december/livewire-bankruptcy/" target="_blank" rel="noopener">MCN: LiveWire files for bankruptcy</a></li>
+        <li><a href="https://evxl.co/2026/12/22/livewire-layoffs-56-workers-harley-bankruptcy/" target="_blank" rel="noopener">EVXL: LiveWire job cuts</a></li>
+        <li><a href="https://www.vergemotorcycles.com/ts-pro/" target="_blank" rel="noopener">Verge Motorcycles: TS Pro</a></li>
+        <li><a href="https://www.visordown.com/news/2026-verge-ts-pro-refined-lighter-and-more-tech-savvy" target="_blank" rel="noopener">Visordown: Verge TS Pro power and torque</a></li>
+        <li><a href="https://www.motorradonline.de/elektro/10-minuten-und-600-kilometer-neue-verge-ts-pro-solid-state-battery/" target="_blank" rel="noopener">Motorrad: Verge TS Pro top speed (in German)</a></li>
+        <li><a href="https://insideevs.com/news/783463/first-solid-state-ev-sold-in-the-us/" target="_blank" rel="noopener">InsideEVs: Verge&rsquo;s solid-state battery claims</a></li>
+        <li><a href="https://www.roadracingworld.com/news/kawasaki-returns-with-the-2027-ninja-e-1-abs-motorcycle/" target="_blank" rel="noopener">Roadracing World: 2027 Ninja e-1 announcement</a></li>
+        <li><a href="https://www.carscoops.com/2026/08/kawasaki-ninja-e1-pricing/" target="_blank" rel="noopener">Carscoops: 2027 Ninja e-1 price and power</a></li>
+        <li><a href="https://lightningmotorcycle.com/product/ls218/" target="_blank" rel="noopener">Lightning Motorcycles: LS-218</a></li>
+        <li><a href="https://spectrum.ieee.org/lightning-motorcycle" target="_blank" rel="noopener">IEEE Spectrum: Lightning&rsquo;s records</a></li>
+        <li><a href="https://newatlas.com/lightning-electric-superbike-2013-pikes-peak/28296" target="_blank" rel="noopener">New Atlas: Lightning wins at Pikes Peak</a></li>
+        <li><a href="https://www.buckcitybiker.co.uk/news/lightning-motorcycles-richard-hatfield-interview" target="_blank" rel="noopener">Buck City Biker: interview with Lightning&rsquo;s chief executive</a></li>
+        <li><a href="https://saft.com/en/media-resources/press-releases/456-kmh-powered-saft-batteries-voxan-wattman-fastest-electric" target="_blank" rel="noopener">Saft: Voxan Wattman world record</a></li>
+        <li><a href="https://www.electrive.com/2026/11/27/energica-plans-to-restart-production-in-india/" target="_blank" rel="noopener">electrive: Energica plans its restart</a></li>
+      </ul>

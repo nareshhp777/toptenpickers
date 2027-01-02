@@ -3519,7 +3519,7 @@ setTimeout(() => {
       'top-10-hypercars':            { accent: '#fbbf24', accentL: '#d97706', winner: 'Yangwang U9 Xtreme', read: '8' },
       'top-10-f1-cars-all-time':     { accent: '#fb7185', accentL: '#e11d48', winner: 'McLaren MP4/4', read: '6' },
       'top-10-must-have-tech-gadgets': { accent: '#a78bfa', accentL: '#7c3aed', winner: 'Vision Pro 2', read: '4' },
-      'top-10-electric-sports-bikes': { accent: '#34d399', accentL: '#059669', winner: 'Lightning LS-218', read: '4' },
+      'top-10-electric-sports-bikes': { accent: '#34d399', accentL: '#059669', winner: 'Zero SR/S', read: '9', chip: 'Sources Listed' },
       'top-10-high-speed-trains':    { accent: '#60a5fa', accentL: '#2563eb', winner: 'L0 Series Maglev', read: '5' },
       'top-10-professional-cameras': { accent: '#c084fc', accentL: '#9333ea', winner: 'Sony α1 II', read: '5' },
       'top-10-powerboats':           { accent: '#22d3ee', accentL: '#0891b2', winner: 'Mystic C5000', read: '4' },
