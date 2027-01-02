@@ -1,0 +1,387 @@
+---
+changefreq: monthly
+priority: 0.8
+published: "2027-01-02"
+updated: "2027-01-02"
+layout: layouts/article.njk
+family: article
+title: "Top 10 GTA 6 Records, Ranked and Fact-Checked | Top10"
+description: "GTA 6 took $3.79 billion on day one. See its 10 biggest records ranked, what each one beat, who confirmed it, and the records it did not break."
+robots: index, follow
+canonical: https://toptenpicker.com/articles/top-10-gta-6-records.html
+hreflangs:
+  - hreflang: en
+    href: https://toptenpicker.com/articles/top-10-gta-6-records.html
+  - hreflang: x-default
+    href: https://toptenpicker.com/articles/top-10-gta-6-records.html
+lang: en
+dir: ltr
+permalink: /articles/top-10-gta-6-records.html
+headTailHtml: |-
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+      .article-hero { text-align: center; padding: 40px 0 20px; }
+      .article-hero h1 { font-size: 2rem; }
+      .article-hero .byline { font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; margin-top: 8px; }
+      .rank-list { counter-reset: rank; list-style: none; margin: 30px 0 0; padding: 0; }
+      .rank-list li { counter-increment: rank; margin-bottom: 40px; padding: 24px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; }
+      .rank-list li::before { content: "#" counter(rank); display: block; font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+      .rank-list h2 { margin: 4px 0 8px; font-size: 1.15rem; }
+      .rank-list .spec-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 10px 0; font-size: 0.8rem; color: #7a849c; }
+      .rank-list .spec-row strong { color: #e8edf5; }
+      @media (max-width: 640px) { .article-hero h1 { font-size: 1.4rem; } .rank-list li { padding: 16px; } }
+      .article-hero .byline { color: #8b95ab; }
+      .rec-table-wrap { overflow-x: auto; margin: 24px 0 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+      .rec-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.85rem; }
+      .rec-table th, .rec-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .rec-table tr:last-child td { border-bottom: 0; }
+      .rec-sources { font-size: 0.85rem; line-height: 1.7; padding-left: 20px; }
+      .rec-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0; }
+      .rec-stat { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+      .rec-stat b { display: block; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #f8fafc; }
+      .rec-stat span { display: block; margin-top: 4px; font-size: 0.76rem; line-height: 1.4; color: #8b95ab; }
+      .rec-chart { --rec-me: #ee5fa5; --rec-old: #5b6b82; margin: 14px 0 16px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
+      .rec-chart figcaption { margin-bottom: 12px; font-size: 0.78rem; line-height: 1.4; color: #8b95ab; }
+      .rec-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 0.82rem; }
+      .rec-row + .rec-row { margin-top: 10px; }
+      .rec-row > span { color: #c3cbd9; line-height: 1.3; }
+      .rec-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .rec-bar { flex: 0 0 auto; width: calc((100% - 76px) * var(--v)); min-width: 3px; height: 18px; border-radius: 0 4px 4px 0; background: var(--rec-old); transform-origin: left center; }
+      .rec-me .rec-bar { background: var(--rec-me); }
+      .rec-track b { flex: 0 0 auto; font-weight: 700; color: #f8fafc; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .rec-video { margin: 20px 0; }
+      .rec-player { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0b1020; border: 1px solid rgba(244,114,182,0.35); box-shadow: 0 18px 48px rgba(0,0,0,0.4), 0 0 34px rgba(244,114,182,0.16); }
+      .rec-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .rec-clips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+      .rec-clips a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: inherit; text-decoration: none; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
+      .rec-clips b { font-size: 0.85rem; line-height: 1.3; color: #ffffff; }
+      .rec-clips span { font-size: 0.72rem; line-height: 1.4; color: #a5afc4; }
+      .rec-clips a:hover { border-color: rgba(244,114,182,0.6); transform: translateY(-2px); }
+      .rec-clips a:focus-visible { outline: 2px solid #f472b6; outline-offset: 2px; }
+      .rec-clips a[aria-current="true"] { border-color: #f472b6; background: rgba(244,114,182,0.14); }
+      .rec-video figcaption { margin-top: 8px; font-size: 0.75rem; line-height: 1.5; color: #8b95ab; }
+      html.light-theme .rec-clips a { background: #f8fafc; border-color: rgba(15,23,42,0.12); }
+      html.light-theme .rec-clips b { color: #0f172a; }
+      html.light-theme .rec-clips span, html.light-theme .rec-video figcaption { color: #64748b; }
+      html.light-theme .rec-clips a[aria-current="true"] { border-color: #db2777; background: #fdf2f8; }
+      html.light-theme .rec-player { box-shadow: 0 14px 34px rgba(15,23,42,0.16); }
+      @media (prefers-reduced-motion: reduce) { .rec-clips a { transition: none; } .rec-clips a:hover { transform: none; } }
+      .rec-photo { margin: 12px 0 14px; }
+      .rec-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: rgba(127,127,127,0.15); }
+      .rec-photo figcaption { margin-top: 6px; font-size: 0.75rem; line-height: 1.5; color: #8b95ab; }
+      .rec-photo figcaption a { color: inherit; text-decoration: underline; }
+      html.light-theme .rec-table-wrap, html.light-theme .rec-table th, html.light-theme .rec-table td { border-color: rgba(0,0,0,0.12); }
+      html.light-theme .rec-stat, html.light-theme .rec-chart { background: #f8fafc; border-color: rgba(15,23,42,0.1); }
+      html.light-theme .rec-chart { --rec-me: #db2777; --rec-old: #64748b; }
+      html.light-theme .rec-stat b, html.light-theme .rec-track b { color: #0f172a; }
+      html.light-theme .rec-stat span, html.light-theme .rec-chart figcaption, html.light-theme .rec-photo figcaption { color: #64748b; }
+      html.light-theme .rec-row > span { color: #334155; }
+      @keyframes recGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          /* One timeline per chart, so its bars always keep their true proportions */
+          .rec-chart { view-timeline-name: --rec-chart; }
+          .rec-bar { animation: recGrow linear both; animation-timeline: --rec-chart; animation-range: entry 10% entry 85%; }
+        }
+      }
+      @media (max-width: 640px) {
+        .rec-row { grid-template-columns: 1fr; gap: 4px; }
+        .rec-stats { gap: 8px; }
+        .rec-clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .rec-stat { padding: 12px; }
+        .rec-stat b { font-size: 1.1rem; }
+        .rec-stat span { font-size: 0.7rem; }
+      }
+    </style>
+navHtml: |-
+  <nav class="nav">
+      <a href="/" class="logo">TOP<span style="color:var(--accent)">10</span></a>
+      <div class="nav-right">
+        <div class="lang-selector" id="langSelector">
+          <button class="lang-btn" id="langBtn" aria-label="Change language" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i> <span>EN</span> <i class="fa-solid fa-chevron-down lang-chevron"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown" role="menu">
+            <a href="/articles/top-10-gta-6-records.html" class="active" role="menuitem">English (EN)</a>
+            <a href="/es/" role="menuitem">Español (ES)</a>
+            <a href="/de/" role="menuitem">Deutsch (DE)</a>
+            <a href="/fr/" role="menuitem">Français (FR)</a>
+            <a href="/ja/" role="menuitem">日本語 (JA)</a>
+            <a href="/pt/" role="menuitem">Português (PT)</a>
+            <a href="/hi/" role="menuitem">हिन्दी (HI)</a>
+            <a href="/ar/" role="menuitem">العربية (AR)</a>
+            <a href="/ko/" role="menuitem">한국어 (KO)</a>
+            <a href="/it/" role="menuitem">Italiano (IT)</a>
+          </div>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme" style="margin-right: 12px;"><i class="fa-solid fa-sun"></i></button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </nav>
+footerHtml: '&copy; 2027 Top10 — <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a>'
+mobileMenuHtml: |-
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <a href="/about.html" class="mobile-menu-link"><i class="fa-solid fa-circle-info"></i> About</a>
+      <a href="/contact.html" class="mobile-menu-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a href="/privacy-policy.html" class="mobile-menu-link"><i class="fa-solid fa-shield-halved"></i> Privacy</a>
+      <a href="/disclaimer.html" class="mobile-menu-link"><i class="fa-solid fa-scale-balanced"></i> Disclaimer</a>
+    </div>
+---
+
+<div class="article-hero">
+        <span class="label">GTA 6</span>
+        <h1>Top 10 GTA 6 Records</h1>
+        <p class="byline">Ranked by how far each one moved the bar, with a source for every number</p>
+      </div>
+      <p>Grand Theft Auto VI came out on 19 November 2026, 13 years after GTA V. Within days, every other headline seemed to have the word &ldquo;record&rdquo; in it. Some of those records are certified by Guinness World Records, some are figures from the companies selling the game, and a few are simply wrong. We checked them one by one. Here are the ten that hold up, and the ones that do not.</p>
+      <figure class="rec-video">
+        <div class="rec-player"><iframe src="https://www.youtube-nocookie.com/embed/rz1B4B2yBZY?rel=0" title="Grand Theft Auto VI Launch Trailer" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="rec-clips">
+          <a href="https://www.youtube.com/watch?v=rz1B4B2yBZY" data-clip="rz1B4B2yBZY" aria-current="true" target="_blank" rel="noopener"><b>Launch Trailer</b><span>October 2026</span></a>
+          <a href="https://www.youtube.com/watch?v=VQRLujxTm3c" data-clip="VQRLujxTm3c" target="_blank" rel="noopener"><b>Trailer 2</b><span>May 2025</span></a>
+          <a href="https://www.youtube.com/watch?v=QdBZY2fkU-0" data-clip="QdBZY2fkU-0" target="_blank" rel="noopener"><b>Trailer 1</b><span>December 2023</span></a>
+          <a href="https://www.youtube.com/watch?v=tJbzMqJGH4k" target="_blank" rel="noopener"><b>Gameplay &#8599;</b><span>27 min, on YouTube</span></a>
+        </div>
+        <figcaption>Official videos from Rockstar Games, played by YouTube. The long gameplay video is age-restricted, so it only plays on YouTube itself.</figcaption>
+      </figure>
+      <script>
+        document.querySelectorAll('.rec-clips [data-clip]').forEach(function (a, i, all) {
+          a.addEventListener('click', function (e) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            var f = document.querySelector('.rec-player iframe');
+            f.title = 'Grand Theft Auto VI ' + a.querySelector('b').textContent;
+            f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.clip + '?rel=0&autoplay=1';
+            all.forEach(function (x) { x.removeAttribute('aria-current'); });
+            a.setAttribute('aria-current', 'true');
+          });
+        });
+      </script>
+      <div class="rec-stats">
+        <div class="rec-stat"><b>$3.79B</b><span>spent on the first day</span></div>
+        <div class="rec-stat"><b>32.5M</b><span>copies sold before release</span></div>
+        <div class="rec-stat"><b>7.91M</b><span>watching live at once</span></div>
+      </div>
+      <div class="key-takeaways">
+        <h3>Quick Answers</h3>
+        <ul>
+          <li><strong>Biggest record:</strong> $3.79 billion in first-day sales, the largest entertainment launch ever, by Take-Two's estimate.</li>
+          <li><strong>Certified by Guinness:</strong> the trailer records for views and likes, and the title of most critically acclaimed game.</li>
+          <li><strong>Did not break:</strong> the UK's record for boxed games, where it ranks only 17th.</li>
+        </ul>
+      </div>
+
+      <h2>What the gameplay looks like</h2>
+      <p>In August 2026, Rockstar released a 27-minute video recorded on a standard PlayStation 5. It is the best look at how the game really plays, and this is what it showed.</p>
+      <ul>
+        <li><strong>Two lead characters.</strong> You play as Jason and Lucia, a couple working as criminals, and you can switch between them.</li>
+        <li><strong>Big missions.</strong> In one, Lucia drives the getaway car for a bank robber while Jason shoots back at police cars and helicopters.</li>
+        <li><strong>Plenty to do between jobs.</strong> Fishing, kayaking, scuba diving, base jumping, airboats, dirt bikes and night-time street races all appear.</li>
+        <li><strong>Bodies that change.</strong> Your characters can build muscle at the gym or put on weight.</li>
+      </ul>
+      <figure class="rec-photo">
+        <img src="/photos/gta-6-records/ocean-drive-miami-1120.webp" srcset="/photos/gta-6-records/ocean-drive-miami-640.webp 640w, /photos/gta-6-records/ocean-drive-miami-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 32px), 672px" width="1120" height="630" alt="Ocean Drive in Miami Beach at night, with palm trees and lit-up hotels" loading="lazy" decoding="async">
+        <figcaption>Ocean Drive in Miami Beach. Miami is the real city behind the game's Vice City. Photo: <a href="https://commons.wikimedia.org/wiki/File:Ocean_drive_south_beach_miami_night.JPG" target="_blank" rel="noopener">chensiyuan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>, cropped and resized</figcaption>
+      </figure>
+
+      <h2>How we ranked them</h2>
+      <p>We asked three questions about each record. How big was the jump over the old one? How solid is the source, with independent counts and Guinness certificates trusted more than company announcements? And does the record still stand today? We checked everything against published sources on 2 January 2027, and they are listed at the end.</p>
+      <p>Top10 is independent. This page is not connected to or approved by Rockstar Games or Take-Two. That is also why the only game footage here is Rockstar's own, shown through YouTube's player. The charts are ours and the photos are freely licensed.</p>
+
+      <h2>The ten at a glance</h2>
+      <div class="rec-table-wrap">
+        <table class="rec-table">
+          <thead><tr><th>#</th><th>Record</th><th>GTA 6</th><th>Old best</th><th>Confirmed by</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="#rank-1">Biggest entertainment launch</a></td><td>$3.79 billion</td><td>GTA V, $0.8 billion</td><td>Take-Two (estimate)</td></tr>
+            <tr><td>2</td><td><a href="#rank-2">Most pre-ordered game</a></td><td>32.5 million copies</td><td>Cyberpunk 2077, 8 million</td><td>Take-Two</td></tr>
+            <tr><td>3</td><td><a href="#rank-3">Biggest livestreamed launch</a></td><td>7.91 million viewers</td><td>Valorant, 1.74 million</td><td>Streams Charts</td></tr>
+            <tr><td>4</td><td><a href="#rank-4">Biggest PlayStation launch</a></td><td>39 million+ players</td><td>Not published</td><td>Sony</td></tr>
+            <tr><td>5</td><td><a href="#rank-5">Most-viewed trailer in 24 hours</a></td><td>90.4 million views</td><td>MrBeast, 59.4 million</td><td>Guinness</td></tr>
+            <tr><td>6</td><td><a href="#rank-6">Most Game Awards</a></td><td>10 awards</td><td>Clair Obscur, 9</td><td>The Game Awards</td></tr>
+            <tr><td>7</td><td><a href="#rank-7">Most popular game on Twitch</a></td><td>3.31 million viewers</td><td>League of Legends, 3.11 million</td><td>Streams Charts</td></tr>
+            <tr><td>8</td><td><a href="#rank-8">Most-liked trailer in 24 hours</a></td><td>8.9 million likes</td><td>Battlefield 1, 2.38 million</td><td>Guinness</td></tr>
+            <tr><td>9</td><td><a href="#rank-9">Most playing at once on PlayStation</a></td><td>Not published</td><td>Not published</td><td>Sony</td></tr>
+            <tr><td>10</td><td><a href="#rank-10">Most critically acclaimed game</a></td><td>99, now 98</td><td>Ocarina of Time, 99</td><td>Guinness</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="rank-list">
+        <li>
+          <h2>Biggest entertainment launch in history</h2>
+          <figure class="rec-photo">
+            <img src="/photos/gta-6-records/rockstar-north-1120.webp" srcset="/photos/gta-6-records/rockstar-north-640.webp 640w, /photos/gta-6-records/rockstar-north-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="630" alt="Entrance of the Rockstar North office building in Edinburgh, Scotland" loading="lazy" decoding="async">
+            <figcaption>Rockstar North in Edinburgh, the main studio behind the GTA series. Photo: <a href="https://commons.wikimedia.org/wiki/File:20231022_Rockstar_North.jpg" target="_blank" rel="noopener">Discott</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="license noopener">CC0</a>, cropped and resized</figcaption>
+          </figure>
+          <figure class="rec-chart">
+            <figcaption>First-day sales worldwide, in US dollars</figcaption>
+            <div class="rec-row rec-me"><span>GTA 6 (2026)</span><div class="rec-track"><i class="rec-bar" style="--v:1.0000"></i><b>$3.79B</b></div></div>
+            <div class="rec-row"><span>GTA V (2013)</span><div class="rec-track"><i class="rec-bar" style="--v:0.2152"></i><b>$0.8B</b></div></div>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>$3.79 billion in one day</strong></span> <span>Old best: <strong>GTA V, just over $800 million</strong></span> <span>Confirmed by: <strong>Take-Two (company estimate)</strong></span></div>
+          <p>By the end of 19 November 2026, players around the world had spent an estimated $3.79 billion on GTA 6. Its publisher, Take-Two, calls that the biggest launch in entertainment history. The game it beat was its own older brother: GTA V took a little over $800 million on its first day in September 2013, and that was a shock at the time. The new game made more than four times as much.</p>
+          <p>Two things are worth knowing before you repeat this number. It is an estimate of what shoppers paid, not what Take-Two earned, because stores and console makers keep a share. Outside trackers also came in lower: Sensor Tower put digital sales, pre-orders included, at about $2.36 billion up to launch day. Even that smaller figure is almost three times what GTA V managed, so the record is safe either way.</p>
+        </li>
+        <li>
+          <h2>Most pre-ordered video game</h2>
+          <figure class="rec-chart">
+            <figcaption>Copies sold before release</figcaption>
+            <div class="rec-row rec-me"><span>GTA 6 (2026)</span><div class="rec-track"><i class="rec-bar" style="--v:1.0000"></i><b>32.5M</b></div></div>
+            <div class="rec-row"><span>Cyberpunk 2077 (2020)</span><div class="rec-track"><i class="rec-bar" style="--v:0.2462"></i><b>8M</b></div></div>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>32.5 million copies</strong></span> <span>Old best: <strong>Cyberpunk 2077, about 8 million</strong></span> <span>Confirmed by: <strong>Take-Two</strong></span></div>
+          <p>Before anyone had played it, 32.5 million copies of GTA 6 were already sold. Take-Two says that is a record across all platforms. The best-known earlier mark belonged to Cyberpunk 2077, with about 8 million in 2020. Sony and Microsoft had both announced on 10 November that GTA 6 was the most pre-ordered game their stores had ever seen, although neither shared a number.</p>
+          <p>To picture the size of it: on pre-orders alone, the game would already have sat around 30th on <a href="https://en.wikipedia.org/wiki/List_of_best-selling_video_games" target="_blank" rel="noopener">Wikipedia's list of best-selling games</a>. Two delays, from 2025 to May 2026 and then to November, seem to have cost it nothing.</p>
+        </li>
+        <li>
+          <h2>Biggest game launch in livestreaming</h2>
+          <figure class="rec-photo">
+            <img src="/photos/gta-6-records/twitchcon-1120.webp" srcset="/photos/gta-6-records/twitchcon-640.webp 640w, /photos/gta-6-records/twitchcon-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="630" alt="Crowd sitting in front of a large stage screen at TwitchCon, lit in purple" loading="lazy" decoding="async">
+            <figcaption>The audience at TwitchCon 2016, a fan event run by Twitch. Photo: <a href="https://commons.wikimedia.org/wiki/File:TwitchCon_2016.jpg" target="_blank" rel="noopener">porcupiny</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="license noopener">CC BY-SA 2.0</a>, cropped and resized</figcaption>
+          </figure>
+          <figure class="rec-chart">
+            <figcaption>Most people watching at the same moment, all platforms</figcaption>
+            <div class="rec-row rec-me"><span>GTA 6 (2026)</span><div class="rec-track"><i class="rec-bar" style="--v:1.0000"></i><b>7.91M</b></div></div>
+            <div class="rec-row"><span>Valorant</span><div class="rec-track"><i class="rec-bar" style="--v:0.2199"></i><b>1.74M</b></div></div>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>7.91 million live viewers</strong></span> <span>Old best: <strong>Valorant, 1.74 million</strong></span> <span>Confirmed by: <strong>Streams Charts</strong></span></div>
+          <p>Millions of people who did not have the game yet watched somebody else play it. Streams Charts, which tracks livestreaming, counted 7,914,273 people watching at the same moment on launch day across Twitch, YouTube, Kick and two Korean services. The old record for a game launch was 1.74 million, set by Valorant.</p>
+          <p>In its first 24 hours, GTA 6 was watched for 125.47 million hours. Twitch had the largest share at 41.7%, with YouTube at 35.1% and Kick at 22.1%. This is one of the more trustworthy records on the list, because it was counted by an independent company and not by anyone selling the game.</p>
+        </li>
+        <li>
+          <h2>Biggest game launch on PlayStation</h2>
+          <div class="rec-stats">
+            <div class="rec-stat"><b>39M+</b><span>players on PS5 in four days</span></div>
+            <div class="rec-stat"><b>683M</b><span>hours played in that time</span></div>
+            <div class="rec-stat"><b>17.4</b><span>hours each, on average</span></div>
+          </div>
+          <div class="spec-row"><span>Record: <strong>More than 39 million players</strong></span> <span>Old best: <strong>Not published</strong></span> <span>Confirmed by: <strong>Sony</strong></span></div>
+          <p>Sony says more than 39 million people played GTA 6 on PlayStation 5 between 19 and 22 November 2026. It calls this the biggest game launch in PlayStation history, covering three decades and five consoles. Together those players put in 683 million hours, which works out at 17.4 hours each in four days. That is more than two full working days spent in Leonida, the game's version of Florida.</p>
+          <p>The game sold consoles too. It was the first thing played on 70% of new PS5s, and Sony recorded its best day for newly connected consoles since the PS5 launched, leaving out the holiday season. If you are choosing a machine to play it on, our <a href="/articles/top-10-gaming-consoles.html">top 10 gaming consoles</a> compares the current options.</p>
+        </li>
+        <li>
+          <h2>Most-viewed game trailer on YouTube in 24 hours</h2>
+          <figure class="rec-chart">
+            <figcaption>YouTube views in the first 24 hours</figcaption>
+            <div class="rec-row rec-me"><span>GTA 6, Trailer 1 (2023)</span><div class="rec-track"><i class="rec-bar" style="--v:1.0000"></i><b>90.4M</b></div></div>
+            <div class="rec-row"><span>MrBeast video (2023)</span><div class="rec-track"><i class="rec-bar" style="--v:0.6569"></i><b>59.4M</b></div></div>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>90,421,491 views</strong></span> <span>Old best: <strong>MrBeast, 59.4 million (any non-music video)</strong></span> <span>Confirmed by: <strong>Guinness World Records</strong></span></div>
+          <p>The records started three years before the game did. The first trailer went up on 4 December 2023, earlier than planned because it had leaked, and reached 90,421,491 views in a day. Guinness World Records certified it as the most-viewed video game trailer on YouTube in 24 hours. It also became the most-viewed video of any kind in a day, apart from music videos, passing a MrBeast upload from a few months earlier.</p>
+          <p>You may have seen a much larger number for the second trailer: 475 million views in a day, in May 2025. That came from Rockstar and added up every platform, so it cannot be compared with a YouTube-only count.</p>
+        </li>
+        <li>
+          <h2>Most-awarded game at The Game Awards</h2>
+          <figure class="rec-photo">
+            <img src="/photos/gta-6-records/peacock-theater-1120.webp" srcset="/photos/gta-6-records/peacock-theater-640.webp 640w, /photos/gta-6-records/peacock-theater-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="630" alt="The curved glass front of the Peacock Theater in Los Angeles at night" loading="lazy" decoding="async">
+            <figcaption>The Peacock Theater in Los Angeles, where GTA 6 won Game of the Year. Picture taken in February 2026. Photo: <a href="https://commons.wikimedia.org/wiki/File:Peacock_Theater_Exterior_February_2026.jpg" target="_blank" rel="noopener">Haruhi8</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="license noopener">CC0</a>, cropped and resized</figcaption>
+          </figure>
+          <figure class="rec-chart">
+            <figcaption>Game Awards won in total</figcaption>
+            <div class="rec-row rec-me"><span>GTA 6 (2024&ndash;2026)</span><div class="rec-track"><i class="rec-bar" style="--v:1.0000"></i><b>10</b></div></div>
+            <div class="rec-row"><span>Clair Obscur: Expedition 33</span><div class="rec-track"><i class="rec-bar" style="--v:0.9000"></i><b>9</b></div></div>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>10 awards</strong></span> <span>Old best: <strong>Clair Obscur: Expedition 33, nine</strong></span> <span>Confirmed by: <strong>The Game Awards results, via Variety</strong></span></div>
+          <p>On 10 December 2026, GTA 6 won eight awards at the Peacock Theater in Los Angeles, including Game of the Year, the first time a Rockstar game has taken the top prize. Manni L. Perez also won best performance for playing Lucia. Add the Most Anticipated Game award, which it had already won in both 2024 and 2025, and the total is 10.</p>
+          <p>That last part matters. Clair Obscur: Expedition 33 won all nine of its awards in a single night in 2025, and it still holds that record. GTA 6 was nominated nine times on the night and lost only one, for art direction. Rockstar also appears in our list of the <a href="/articles/top-10-gaming-companies.html">most influential video game companies</a>.</p>
+        </li>
+        <li>
+          <h2>Most popular game ever on Twitch</h2>
+          <figure class="rec-chart">
+            <figcaption>Highest number of people watching one game at once on Twitch</figcaption>
+            <div class="rec-row rec-me"><span>GTA 6 (2026)</span><div class="rec-track"><i class="rec-bar" style="--v:1.0000"></i><b>3.31M</b></div></div>
+            <div class="rec-row"><span>League of Legends (2022)</span><div class="rec-track"><i class="rec-bar" style="--v:0.9390"></i><b>3.11M</b></div></div>
+            <div class="rec-row"><span>Fortnite</span><div class="rec-track"><i class="rec-bar" style="--v:0.9170"></i><b>3.04M</b></div></div>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>3,313,371 live viewers</strong></span> <span>Old best: <strong>League of Legends, 3,111,143</strong></span> <span>Confirmed by: <strong>Streams Charts</strong></span></div>
+          <p>Twitch is where people go to watch games, and no game there has ever had a bigger crowd at one moment. GTA 6 peaked at 3,313,371 viewers on launch day, passing the 2022 League of Legends world final. People also watched it on Twitch for 36 million hours in a single day, another record for a game.</p>
+          <p>The margin here is small, about 6.5%, so this is one of the easier records on the list to lose. It is also a record for games only. The largest Twitch audience of all time belongs to a boxing night: La Velada, a Spanish event that reached 9.68 million viewers in 2025.</p>
+        </li>
+        <li>
+          <h2>Most-liked game trailer on YouTube in 24 hours</h2>
+          <figure class="rec-chart">
+            <figcaption>YouTube likes in the first 24 hours</figcaption>
+            <div class="rec-row rec-me"><span>GTA 6, Trailer 1 (2023)</span><div class="rec-track"><i class="rec-bar" style="--v:1.0000"></i><b>8.9M</b></div></div>
+            <div class="rec-row"><span>Battlefield 1 (2016)</span><div class="rec-track"><i class="rec-bar" style="--v:0.2675"></i><b>2.38M</b></div></div>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>8.9 million likes</strong></span> <span>Old best: <strong>Battlefield 1, 2,380,630</strong></span> <span>Confirmed by: <strong>Guinness World Records</strong></span></div>
+          <p>Views show that people were curious. Likes show that they enjoyed what they saw. The same first trailer collected 8.9 million likes in a day, nearly four times the earlier record held by Battlefield 1. Guinness certified this one as well.</p>
+          <p>It works out at roughly one like for every ten views. We rank it below the view count because both records come from the same minute and a half of video, and the view count is the one that beat every other kind of video too.</p>
+        </li>
+        <li>
+          <h2>Most people playing at once on PlayStation</h2>
+          <figure class="rec-photo">
+            <img src="/photos/gta-6-records/dualsense-controller-1120.webp" srcset="/photos/gta-6-records/dualsense-controller-640.webp 640w, /photos/gta-6-records/dualsense-controller-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="630" alt="Close-up of the two sticks on a black PlayStation 5 controller" loading="lazy" decoding="async">
+            <figcaption>The PlayStation 5 controller. Photo: <a href="https://commons.wikimedia.org/wiki/File:Playstation_5_DualSense_controller_in_Midnight_Black,_2026-02-07_(detail_of_joysticks).jpg" target="_blank" rel="noopener">Chris Woodrich</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>, cropped and resized</figcaption>
+          </figure>
+          <div class="spec-row"><span>Record: <strong>Highest ever, number not published</strong></span> <span>Old best: <strong>Not published</strong></span> <span>Confirmed by: <strong>Sony</strong></span></div>
+          <p>Alongside its launch figures, Sony said GTA 6 had set a new record for the most people playing any one game on PlayStation at the same time. It beat every earlier game, including free online ones, which usually win this kind of contest because anyone can download them for nothing. GTA 6 costs $79.99.</p>
+          <p>We believe the record, but it sits low on our list for a simple reason: Sony did not say how many players there were, or which game held the title before. Without a number, nobody outside Sony can check it.</p>
+        </li>
+        <li>
+          <h2>Most critically acclaimed video game</h2>
+          <figure class="rec-photo">
+            <img src="/photos/gta-6-records/nintendo-64-1120.webp" srcset="/photos/gta-6-records/nintendo-64-640.webp 640w, /photos/gta-6-records/nintendo-64-1120.webp 1120w" sizes="(max-width: 720px) calc(100vw - 64px), 624px" width="1120" height="630" alt="Black Nintendo 64 console with a Paper Mario cartridge" loading="lazy" decoding="async">
+            <figcaption>The Nintendo 64, the console Ocarina of Time came out on in 1998. The game shown here is Paper Mario. Photo: <a href="https://commons.wikimedia.org/wiki/File:Nintendo_64_with_Paper_Mario.jpg" target="_blank" rel="noopener">Bryan Ochala</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="license noopener">CC BY-SA 2.0</a>, cropped and resized</figcaption>
+          </figure>
+          <div class="rec-stats">
+            <div class="rec-stat"><b>99</b><span>GTA 6 at launch, from 177 reviews</span></div>
+            <div class="rec-stat"><b>98</b><span>GTA 6 since mid-December</span></div>
+            <div class="rec-stat"><b>99</b><span>Zelda: Ocarina of Time, from 22 reviews</span></div>
+          </div>
+          <div class="spec-row"><span>Record: <strong>99 out of 100 from 177 reviews</strong></span> <span>Old best: <strong>Zelda: Ocarina of Time, 99 from 22 reviews</strong></span> <span>Confirmed by: <strong>Guinness World Records</strong></span> <span>Status: <strong>Score has since dropped to 98</strong></span></div>
+          <p>This is the record that slipped. On 1 December 2026, Guinness World Records named GTA 6 the most critically acclaimed video game. It had matched the famous 99 out of 100 that The Legend of Zelda: Ocarina of Time has held since 1998, and it did so with 177 reviews against 22. A near-perfect average is much harder to keep when that many critics are voting.</p>
+          <p>Then, in the second week of December, one late review pulled the average down to 98. Ocarina of Time is now alone at the top of Metacritic again, and GTA 6 shares second place with a few others, including GTA IV. The Guinness title was correct on the day it was given, but it no longer matches the live score, so it goes last.</p>
+        </li>
+      </ol>
+
+      <h2>Records GTA 6 did not break</h2>
+      <p>These get repeated a lot, so they are worth clearing up.</p>
+      <ul>
+        <li><strong>Biggest boxed launch in the UK.</strong> It made about &pound;32 million in shops in its first three days, which puts it 17th on the all-time list. Most people now download their games.</li>
+        <li><strong>Biggest retail launch in France.</strong> It sold 1,046,000 boxed copies in its first week, second to GTA V, which sold about 120,000 more. Spain went the other way: 322,650 copies beat GTA V's 308,100.</li>
+        <li><strong>Most Game Awards in one night.</strong> Clair Obscur: Expedition 33 keeps that one with nine.</li>
+        <li><strong>Most expensive game ever made.</strong> It might be, but nobody outside the company can say. Estimates above $1 billion are common, Rockstar has disputed some of the reported figures, and it has not given the real cost.</li>
+      </ul>
+
+      <h2>Common questions</h2>
+      <h3>How many copies has GTA 6 sold?</h3>
+      <p>The only official count is the 32.5 million sold before release. Take-Two has not published a total since, so any larger number you see is an estimate. The next official figures should come with its quarterly results, which are normally published in early February.</p>
+      <h3>Has GTA 6 outsold GTA V?</h3>
+      <p>On the first day, yes, by a wide margin. Over a lifetime, not yet. Take-Two says GTA V has shipped nearly 235 million copies, helped by 13 years on sale and three generations of consoles.</p>
+      <h3>Is GTA 6 on PC?</h3>
+      <p>Not yet. It is available on PlayStation 5 and Xbox Series X and S. Reports from October 2026 suggested a PC version in early 2027, but Rockstar had not announced one when we checked. Until then, our <a href="/articles/top-10-pc-games.html">most demanding PC games</a> will keep your graphics card busy.</p>
+
+      <h2>Final Thoughts</h2>
+      <p>The day-one money gets the headlines, and it deserves first place. The number we find most surprising is further down: 39 million people playing for an average of 17 hours in four days. Lots of games sell well in their first week. Very few get that much of everyone's time. We will update this page when Take-Two publishes its next results, or when somebody takes one of these records away.</p>
+
+      <h2>Sources</h2>
+      <ul class="rec-sources">
+        <li><a href="https://gameinformer.com/2026/08/27/grand-theft-auto-vi-trailer-provides-lengthy-first-look-at-gameplay-including-story" target="_blank" rel="noopener">Game Informer: what the gameplay video shows</a></li>
+        <li><a href="https://qazinform.com/news/rockstar-games-releases-third-gta-vi-trailer-and-reveals-first-gameplay-footage-8dd57d" target="_blank" rel="noopener">Qazinform: gameplay details and the console used</a></li>
+        <li><a href="http://www.take2games.com/ir/news/grand-theft-auto-vi-shatters-entertainment-box-office-records" target="_blank" rel="noopener">Take-Two: day-one sales and pre-orders</a></li>
+        <li><a href="https://www.escapistmagazine.com/take-two-estimates-gta-vi-hit-3-79-billion-in-day-one-retail-sales/" target="_blank" rel="noopener">The Escapist: what the $3.79 billion figure measures</a></li>
+        <li><a href="https://www.pcgamer.com/games/grand-theft-auto/grand-theft-auto-6-is-the-most-pre-ordered-game-of-all-time-on-both-xbox-and-playstation/" target="_blank" rel="noopener">PC Gamer: most pre-ordered game on Xbox and PlayStation</a></li>
+        <li><a href="https://streamscharts.com/news/gta-6-streaming-records" target="_blank" rel="noopener">Streams Charts: GTA 6 streaming records</a></li>
+        <li><a href="https://www.invenglobal.com/articles/28854/gta-vi-sets-livestreaming-records-with-791m-peak-viewers-on-launch-day" target="_blank" rel="noopener">Inven Global: launch-day viewing figures</a></li>
+        <li><a href="https://blog.playstation.com/2026/11/23/thank-you-for-making-grand-theft-auto-vi-the-biggest-launch-in-playstation-history/" target="_blank" rel="noopener">PlayStation Blog: biggest launch in PlayStation history</a></li>
+        <li><a href="https://guinnessworldrecords.com/news/2023/12/grand-theft-auto-vi-first-look-becomes-most-viewed-videogame-trailer-in-24-hours-762030" target="_blank" rel="noopener">Guinness World Records: trailer views</a></li>
+        <li><a href="https://rockstarintel.com/grand-theft-auto-vi-breaks-3-official-guinness-world-records/" target="_blank" rel="noopener">RockstarINTEL: the three trailer records and who held them before</a></li>
+        <li><a href="https://www.hollywoodreporter.com/business/business-news/gta-6-trailer-2-views-record-1236210396/" target="_blank" rel="noopener">The Hollywood Reporter: second trailer views</a></li>
+        <li><a href="https://variety.com/2026/gaming/awards/gta-6-game-of-the-year-game-awards-2026-all-time-record-1236972111/" target="_blank" rel="noopener">Variety: The Game Awards 2026</a></li>
+        <li><a href="https://www.guinnessworldrecords.com/news/2026/12/gta-vi-beats-ocarina-of-time-to-become-the-most-critically-acclaimed-game-ever" target="_blank" rel="noopener">Guinness World Records: most critically acclaimed game</a></li>
+        <li><a href="https://www.thegamer.com/grand-theft-auto-6-metacritic-score-drops-98/" target="_blank" rel="noopener">TheGamer: Metacritic score drops to 98</a></li>
+        <li><a href="https://www.eurogamer.net/gta-6-boxed-physical-sales-uk" target="_blank" rel="noopener">Eurogamer: UK boxed sales</a></li>
+        <li><a href="https://www.vgchartz.com/article/469729/gta-6-has-second-biggest-retail-launch-in-french-history-with-over-1-million-sold/" target="_blank" rel="noopener">VGChartz: launch sales in France</a></li>
+        <li><a href="https://www.vgchartz.com/article/469740/gta-6-sets-spain-record-for-biggest-retail-launch/" target="_blank" rel="noopener">VGChartz: launch sales in Spain</a></li>
+        <li><a href="https://www.notebookcheck.net/GTA-6-s-billion-dollar-budget-splits-Deus-Ex-Baldur-s-Gate-3-and-Alan-Wake-2-veterans-after-its-record-tying-99-Metascore.1454762.0.html" target="_blank" rel="noopener">Notebookcheck: the reported budget</a></li>
+        <li><a href="https://www.tomshardware.com/video-games/pc-gaming/gta-6-could-come-to-pc-as-early-as-q1-2027-leak-claims-january-march-launch-window-a-huge-improvement-over-18-month-gta-v-wait" target="_blank" rel="noopener">Tom's Hardware: reports of a PC version</a></li>
+      </ul>

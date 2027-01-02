@@ -34,6 +34,15 @@ const covers = [
     </g>`
   },
   {
+    file: 'gta-6-records.svg',
+    category: 'GTA 6',
+    title: 'Top 10 GTA 6 Records',
+    subtitle: 'Biggest Launch Ever, Checked and Ranked',
+    c1: '#f472b6',
+    c2: '#fb923c',
+    svg: require('./lib/vice-sunset-art')
+  },
+  {
     file: 'gaming-consoles.svg',
     category: 'GAMING HARDWARE',
     title: 'Top 10 Gaming Consoles & Handhelds',
@@ -549,6 +558,12 @@ function escapeXml(unsafe) {
 }
 
 covers.forEach(c => {
+  // Full-bleed artwork brings its own complete SVG
+  if (c.svg) {
+    fs.writeFileSync(path.join(coversDir, c.file), c.svg.trim());
+    console.log('Created cover:', c.file);
+    return;
+  }
   // Strip the wrapper <g transform="translate(400, 205)"> to re-center at (400, 225) with hero scale
   const innerIcon = c.icon
     .replace(/<g transform="translate\(400,\s*205\)">/gi, '')

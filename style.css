@@ -12958,3 +12958,100 @@ body.recent-visible .floating-promo-banner {
 .fc-ccpa-root h1 {
   -webkit-text-fill-color: currentColor;
 }
+
+/* New article highlight on the homepage: spotlight, list row and top menu. Ends on the `newUntil` date. */
+.rp-new-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #db2777, #c2410c);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rp-new-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: rpNewPulse 1.8s ease-in-out infinite;
+}
+.rp-row-meta .rp-new-tag,
+.quick-pill .rp-new-tag {
+  padding: 2px 8px;
+  gap: 5px;
+  font-size: 0.58rem;
+}
+.rp-row-meta .rp-new-tag::before,
+.quick-pill .rp-new-tag::before {
+  width: 5px;
+  height: 5px;
+}
+.rp-spotlight.is-new {
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse 60% 120% at 88% 18%, color-mix(in srgb, var(--rp-spot-accent) 20%, transparent) 0%, transparent 65%) padding-box,
+    linear-gradient(#0e1424, #0e1424) padding-box,
+    linear-gradient(120deg, #f472b6, #fb923c 45%, #22d3ee) border-box;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.44), 0 0 42px color-mix(in srgb, var(--rp-spot-accent) 24%, transparent);
+}
+html.light-theme .rp-spotlight.is-new {
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse 60% 120% at 88% 18%, color-mix(in srgb, var(--rp-spot-accent-l) 12%, transparent) 0%, transparent 68%) padding-box,
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(120deg, #db2777, #ea580c 45%, #0891b2) border-box;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08), 0 0 34px color-mix(in srgb, var(--rp-spot-accent-l) 16%, transparent);
+}
+.rp-spotlight.is-new .rp-spot-media::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-25deg);
+  pointer-events: none;
+  animation: bannerShimmer 5.5s infinite ease-in-out;
+}
+.recent-posts.rp-v2 .card.rp-is-new {
+  background: linear-gradient(to right, color-mix(in srgb, var(--rp-accent) 15%, transparent), transparent 62%) !important;
+}
+html.light-theme .recent-posts.rp-v2 .card.rp-is-new {
+  background: linear-gradient(to right, color-mix(in srgb, var(--rp-accent-l) 10%, transparent), transparent 62%) !important;
+}
+.recent-posts.rp-v2 .card.rp-is-new:hover {
+  background: linear-gradient(to right, color-mix(in srgb, var(--rp-accent) 24%, transparent), rgba(127, 127, 127, 0.06) 70%) !important;
+}
+.recent-posts.rp-v2 .card.rp-is-new .rp-row-rail {
+  opacity: 1;
+  animation: rpRailGlow 2.4s ease-in-out infinite;
+}
+/* Three labels do not fit on a phone, and the card text repeats this one */
+@media (max-width: 480px) {
+  .rp-spotlight.is-new .rp-spot-peak {
+    display: none;
+  }
+}
+@keyframes rpNewPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.7); }
+}
+@keyframes rpRailGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-new-tag::before,
+  .rp-spotlight.is-new .rp-spot-media::after,
+  .recent-posts.rp-v2 .card.rp-is-new .rp-row-rail {
+    animation: none;
+  }
+}

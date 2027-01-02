@@ -1175,6 +1175,7 @@
       'top-10-high-speed-trains': { img: '/covers/high-speed-trains.svg', categoryKey: 'vehicles', badge: 'High-Speed Rail', icon: 'fa-train', title: 'Top 10 Fastest Trains in the World' },
       'top-10-professional-cameras': { img: '/covers/professional-cameras.svg', categoryKey: 'tech', badge: 'Photography', icon: 'fa-camera', title: 'Top 10 Professional Cameras of 2027' },
       'top-10-powerboats': { img: '/covers/powerboats.svg', categoryKey: 'vehicles', badge: 'Speedboats', icon: 'fa-water', title: 'Top 10 Powerboats & Speedboats' },
+      'top-10-gta-6-records': { img: '/covers/gta-6-records.svg', categoryKey: 'tech', badge: 'GTA 6', icon: 'fa-trophy', title: 'Top 10 GTA 6 Records', englishOnly: true },
       'top-10-gaming-consoles': { img: '/covers/gaming-consoles.svg', categoryKey: 'tech', badge: 'Gaming Hardware', icon: 'fa-gamepad', title: 'Top 10 Gaming Consoles & Handhelds' },
       'top-10-electric-sports-cars': { img: '/covers/electric-sports-cars.svg', categoryKey: 'vehicles', badge: 'EV Performance', icon: 'fa-bolt-lightning', title: 'Top 10 Electric Sports Cars of 2027' },
       'top-10-smartphones': { img: '/covers/smartphones.svg', categoryKey: 'tech', badge: 'Smartphones', icon: 'fa-mobile-screen', title: 'Top 10 Flagship Smartphones of 2027' },
@@ -3374,7 +3375,13 @@ setTimeout(() => {
     };
     const L = uiMap[lang] || uiMap.en;
 
+    // `newUntil` marks an article as new (badge and glow) until that date, then it turns itself off
+    const isNew = (meta) => Boolean(meta.newUntil) && Date.now() < Date.parse(meta.newUntil);
+    document.querySelectorAll('.quick-pill [data-new-until]').forEach(tag => {
+      if (!isNew(tag.dataset)) tag.remove();
+    });
     const metaBySlug = {
+      'top-10-gta-6-records':        { accent: '#f472b6', accentL: '#db2777', winner: 'Biggest Launch Ever', peak: '$3.79B Day One', read: '10', chip: 'Sources Listed', newUntil: '2027-02-15' },
       'top-10-sports-bikes-2026':    { accent: '#f87171', accentL: '#dc2626', winner: 'Ducati Panigale V4 R', peak: '249+ mph Peak', read: '4', img: 'https://ik.imagekit.io/toptenpicker/bikes/ducati-panigale-v4-r/angle1.webp' },
       'top-10-luxury-yachts':        { accent: '#38bdf8', accentL: '#0284c7', winner: 'REV Ocean (183m)', peak: '21,000 NM Peak', read: '5', img: 'https://ik.imagekit.io/toptenpicker/yachts/rev-ocean/angle1.webp' },
       'top-10-airplanes':            { accent: '#fbbf24', accentL: '#d97706', winner: 'Bombardier Global 8000', peak: 'Mach 0.94 Peak', read: '5', img: 'https://ik.imagekit.io/toptenpicker/airplanes/bombardier-global-8000/angle1.webp' },
@@ -3432,8 +3439,8 @@ setTimeout(() => {
     if (sortToggle) filterBar.insertBefore(searchWrap, sortToggle);
     else filterBar.appendChild(searchWrap);
 
-    // 3. Build Top-3 Live Spotlight Carousel above directory
-    const featuredSlugs = ['top-10-sports-bikes-2026', 'top-10-luxury-yachts', 'top-10-airplanes'];
+    // 3. Build Live Spotlight Carousel above directory
+    const featuredSlugs = ['top-10-gta-6-records', 'top-10-sports-bikes-2026', 'top-10-luxury-yachts', 'top-10-airplanes'];
     const featuredCards = featuredSlugs.map(slug =>
       cards.find(c => (c.querySelector('.card-vote-btn')?.dataset.item || '') === slug)
     ).filter(Boolean);
@@ -3463,6 +3470,7 @@ setTimeout(() => {
 
       spotlight.style.setProperty('--rp-spot-accent', meta.accent);
       spotlight.style.setProperty('--rp-spot-accent-l', meta.accentL);
+      spotlight.classList.toggle('is-new', isNew(meta));
 
       const dotsHtml = featuredCards.length > 1
         ? `<div class="rp-spot-dots">${featuredCards.map((fc, si) => `<button type="button" class="rp-spot-dot${si === safe ? ' active' : ''}" data-spot-idx="${si}" aria-label="Featured ${si + 1}"></button>`).join('')}</div>`
@@ -3473,6 +3481,7 @@ setTimeout(() => {
           <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';">
           <div class="rp-spot-fade"></div>
           <div class="rp-spot-badges">
+            ${isNew(meta) ? '<span class="rp-new-tag">New</span>' : ''}
             <span class="rp-spot-feat">${escapeHtml(L.featured)} 0${safe + 1}/0${featuredCards.length}</span>
             ${meta.peak ? `<span class="rp-spot-peak">${escapeHtml(meta.peak)}</span>` : ''}
           </div>
@@ -3493,7 +3502,7 @@ setTimeout(() => {
           <div class="rp-spot-chips">
             <span>10 Ranked</span>
             ${meta.peak ? `<span>${escapeHtml(meta.peak)}</span>` : ''}
-            <span>${escapeHtml(L.specs)}</span>
+            <span>${escapeHtml(meta.chip || L.specs)}</span>
           </div>
           <div class="rp-spot-actions">
             <a href="${escapeHtml(href)}" class="rp-spot-cta"><span>${escapeHtml(L.open)}</span> <i class="fa-solid fa-arrow-right"></i></a>
@@ -3547,6 +3556,7 @@ setTimeout(() => {
       const meta = metaBySlug[slug] || { accent: '#fb923c', accentL: '#ea580c', winner: '', read: '5' };
       card.style.setProperty('--rp-accent', meta.accent);
       card.style.setProperty('--rp-accent-l', meta.accentL);
+      card.classList.toggle('rp-is-new', isNew(meta));
 
       // Upgrade thumbnail for top 3 flagship rows with real ImageKit photo (with local SVG fallback)
       const thumbImg = card.querySelector('.card-thumb');
@@ -3580,7 +3590,8 @@ setTimeout(() => {
           `<span class="rp-cat-dot"></span>` +
           `<span class="rp-row-cat">${escapeHtml(badgeTxt)}</span>` +
           `<span class="rp-pulse-sep">•</span>` +
-          `<span class="rp-read-time">${escapeHtml(meta.read)} ${escapeHtml(L.readMin)}</span>`;
+          `<span class="rp-read-time">${escapeHtml(meta.read)} ${escapeHtml(L.readMin)}</span>` +
+          (isNew(meta) ? `<span class="rp-new-tag">New</span>` : '');
         body.insertBefore(metaRow, body.firstChild);
       }
 
