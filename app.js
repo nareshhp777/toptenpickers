@@ -83,18 +83,23 @@
       return (UI_STRINGS[lc] && UI_STRINGS[lc][key]) || UI_STRINGS.en[key] || key;
     }
 
+    // Metric horsepower goes by a different name in some languages
+    const METRIC_HP_UNIT = { fr: 'ch', es: 'CV', it: 'CV', pt: 'cv' }[(document.documentElement.lang || 'en').slice(0, 2).toLowerCase()] || 'PS';
     function convertUnit(str) {
       if (region === 'US' || !str) return str;
-      const m = str.match(/^([\d,.+]+)\s*([\w/°]+)$/);
+      // Keep a trailing note, e.g. "330 mph (est.)" → "530 km/h (est.)"
+      const m = str.match(/^([\d,.+]+)\s*([\w/°-]+)(\s*\([^)]*\))?$/);
       if (m) {
         const num = parseFloat(m[1].replace(/,/g,''));
         const unit = m[2];
-        if (unit === 'mph') return Math.round(num * 1.609) + ' km/h';
-        if (unit === 'hp') return Math.round(num * 1.014) + ' PS';
-        if (unit === 'lb-ft') return Math.round(num * 1.356) + ' Nm';
-        if (unit === 'lbs') return Math.round(num / 2.205) + ' kg';
-        if (unit === 'miles') return Math.round(num * 1.609) + ' km';
-        if (unit.endsWith('MPG')) return (235.21 / num).toFixed(1) + ' L/100km';
+        const note = m[3] || '';
+        // Top speeds are quoted in round km/h, so 273 mph is 440 km/h, not 439
+        if (unit === 'mph') return Math.round(num * 1.609 / 5) * 5 + ' km/h' + note;
+        if (unit === 'hp') return Math.round(num * 1.014) + ' ' + METRIC_HP_UNIT + note;
+        if (unit === 'lb-ft') return Math.round(num * 1.356) + ' Nm' + note;
+        if (unit === 'lbs') return Math.round(num / 2.205) + ' kg' + note;
+        if (unit === 'miles') return Math.round(num * 1.609) + ' km' + note;
+        if (unit.endsWith('MPG')) return (235.21 / num).toFixed(1) + ' L/100km' + note;
       }
       // Handle ranges like "9/14 MPG"
       const m2 = str.match(/^([\d,.+]+)\/([\d,.+]+)\s+(.+)$/);
@@ -147,6 +152,7 @@
       return label
         .replace('0-60 mph', '0-100 km/h')
         .replace('0-124 mph', '0-200 km/h')
+        .replace('0-186 mph', '0-300 km/h')
         .replace('miles', 'km')
         .replace('MPG', 'L/100km');
     }
@@ -701,7 +707,7 @@
 
     function getSpecIcon(label) {
       const l = (label || '').toLowerCase();
-      if (l.includes('0-60') || l.includes('0-100') || l.includes('0-124') || l.includes('0-200')) return 'fa-stopwatch';
+      if (/^0-\d/.test(l)) return 'fa-stopwatch';
       if (l.includes('speed')) return 'fa-gauge-high';
       if (l.includes('horse') || l.includes('hp') || l.includes('power')) return 'fa-bolt';
       if (l.includes('engine') || l.includes('motor')) return 'fa-microchip';
@@ -725,9 +731,9 @@
       const theme = carThemes[rank] || {};
       const brand = (typeof cursorBrands !== 'undefined' && cursorBrands[rank]) ? cursorBrands[rank] : null;
 
-      const spotlightLabels = ['0-60 mph', '0-100 km/h', 'Top Speed', 'Horsepower', 'Engine', 'Combined Power'];
-      const heroSpecs = c.details.filter(d => spotlightLabels.includes(d.label)).slice(0, 4);
-      const remainingSpecs = c.details.filter(d => !heroSpecs.includes(d));
+      // The first four rows are the headline specs in every language
+      const heroSpecs = c.details.slice(0, 4);
+      const remainingSpecs = c.details.slice(4);
 
       const heroImgSrc = (typeof IMAGEKIT_CDN !== 'undefined' && c.folder)
         ? `${IMAGEKIT_CDN}/cars/${c.folder}/front.webp${HERO_TRANSFORM}`
@@ -783,7 +789,7 @@
         <div class="spec-panel-footer">
           <div class="spec-footer-badge">
             <i class="fa-solid fa-shield-halved"></i>
-            <span>Manufacturer Benchmarked Data</span>
+            <span>Manufacturer, EPA &amp; Press Data</span>
           </div>
           <button type="button" class="compare-trigger-btn spec-compare-btn" data-compare-idx="${c.rank - 1}">
             <i class="fa-solid fa-code-compare"></i>
