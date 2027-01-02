@@ -1358,7 +1358,7 @@
         smoothScrollToArticles();
       }
 
-      // If user clicks "Hypercars" pill in quick bar, scroll to top
+      // If user clicks "Best Cars" pill in quick bar, scroll to top
       const carPill = e.target.closest('.quick-pill[data-pill-category="cars"]');
       if (carPill) {
         e.preventDefault();
@@ -2130,7 +2130,7 @@ setTimeout(() => {
           rank: c.rank,
           title: '#' + c.rank + ' ' + c.name,
           sub: c.maker + ' · ' + c.hp,
-          badge: 'Hypercar',
+          badge: 'Best Cars',
           icon: 'fa-car',
           href: '#car-' + c.rank,
           searchText: (c.name + ' ' + c.maker + ' ' + c.engine + ' hypercar car').toLowerCase()
