@@ -12561,6 +12561,10 @@ html.light-theme .rp-dir-empty {
   transform: none !important;
   transition: background 0.2s ease !important;
 }
+/* The row layout above forces display, so hidden rows need their own rule or they leave gaps */
+.recent-posts.rp-v2 .card.filtering-out {
+  display: none !important;
+}
 .recent-posts.rp-v2 .card:first-of-type {
   border-top: none !important;
 }

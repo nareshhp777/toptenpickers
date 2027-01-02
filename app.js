@@ -3665,8 +3665,9 @@ setTimeout(() => {
         cards.forEach(c => {
           const catMatch = activeCat === 'all' || c.dataset.category === activeCat;
           const textMatch = !q || (c.textContent || '').toLowerCase().includes(q);
-          c.style.display = (catMatch && textMatch) ? '' : 'none';
-          c.classList.remove('filtering-out');
+          const show = catMatch && textMatch;
+          c.style.display = show ? '' : 'none';
+          c.classList.toggle('filtering-out', !show);
         });
         refreshDirectoryMeta();
       });
@@ -3676,7 +3677,7 @@ setTimeout(() => {
     filterBar.addEventListener('click', (e) => {
       if (e.target.closest('.filter-btn')) {
         if (searchInput) searchInput.value = '';
-        setTimeout(refreshDirectoryMeta, 320);
+        refreshDirectoryMeta();
       } else if (e.target.closest('.sort-pill')) {
         setTimeout(() => { refreshDirectoryMeta(); renderSpotlight(); }, 50);
       }
