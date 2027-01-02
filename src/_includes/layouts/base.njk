@@ -17,19 +17,43 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
 
-  <!-- Google Consent Mode v2 — default deny -->
+  <!-- Google Consent Mode v2: denied by default only where Google's consent message is shown (EEA, UK, Switzerland).
+       Google's message (AdSense > Privacy & messaging) sends the consent update after the visitor chooses. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'functionality_storage': 'granted',
-      'security_storage': 'granted',
-      'wait_for_update': 500
-    });
+    (function() {
+      // Visitors who pressed "Reject All" on the retired site banner keep that choice.
+      var rejected = false;
+      try { rejected = localStorage.getItem('top10_consent') === 'necessary'; } catch (e) {}
+      var elsewhere = rejected ? 'denied' : 'granted';
+
+      gtag('consent', 'default', {
+        'ad_storage': elsewhere,
+        'ad_user_data': elsewhere,
+        'ad_personalization': elsewhere,
+        'analytics_storage': elsewhere,
+        'functionality_storage': 'granted',
+        'security_storage': 'granted'
+      });
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'functionality_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500,
+        'region': [
+          'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',
+          'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+          'AX', 'GF', 'GP', 'MF', 'MQ', 'RE', 'YT', // EU territories with their own country codes
+          'GB', 'CH'
+        ]
+      });
+      // AdSense has its own documented flag for non-personalized ads, separate from gtag consent.
+      if (rejected) (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+    })();
     gtag('set', 'ads_data_redaction', true);
     gtag('set', 'url_passthrough', true);
   </script>
@@ -85,53 +109,58 @@
 {{ content | safe }}
   <script src="/app.js" defer></script>
 
-  <!-- Cookie Consent Banner -->
-  <div id="cookieBanner" role="dialog" aria-modal="true" aria-label="Cookie Consent" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:99999; background:rgba(8,9,12,0.97); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-top:1px solid rgba(255,255,255,0.06); padding:24px 32px; font-family:'Inter',sans-serif; font-size:0.85rem; color:#e8edf5; box-shadow:0 -8px 40px rgba(0,0,0,0.5);">
-    <div style="max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:16px;">
-      <div style="flex:1; min-width:240px;">
-        <p style="margin:0 0 6px; font-weight:600; font-size:0.95rem;">We value your privacy</p>
-        <p style="margin:0; line-height:1.5; color:rgba(232,237,245,0.7); font-size:0.8rem;">
-          We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and serve personalized advertisements. You can choose which categories to allow. See our <a href="/privacy-policy.html" style="color:var(--accent2); text-decoration:underline;">Privacy Policy</a> for details.
-        </p>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button id="cookieRejectAll" style="background:transparent; border:1px solid rgba(255,255,255,0.12); color:#a1abc2; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:0.8rem; font-weight:500;">Reject All</button>
-        <button id="cookieAcceptAll" style="background:linear-gradient(135deg,var(--accent, #ff4d4d),var(--accent2, #ff9a3c)); border:none; color:#fff; padding:10px 24px; border-radius:8px; cursor:pointer; font-size:0.8rem; font-weight:600;">Accept All</button>
-      </div>
-    </div>
-  </div>
+  <!-- Footer link that reopens Google's consent message, shown only to visitors covered by GDPR -->
   <script>
     (function() {
-      var banner = document.getElementById('cookieBanner');
-      if (!banner) return;
-      var consent = localStorage.getItem('top10_consent');
-      if (consent) {
-        applyConsent(consent);
-        return;
-      }
-      banner.style.display = 'block';
+      var labels = {
+        en: 'Privacy and cookie settings',
+        es: 'Configuración de privacidad y cookies',
+        de: 'Datenschutz- und Cookie-Einstellungen',
+        fr: 'Paramètres de confidentialité et des cookies',
+        it: 'Impostazioni relative a privacy e cookie',
+        pt: 'Configurações de privacidade e cookies',
+        ja: 'プライバシーと Cookie の設定',
+        ko: '개인 정보 보호 및 쿠키 설정',
+        hi: 'निजता और कुकी सेटिंग',
+        ar: 'إعدادات الخصوصية وملفات تعريف الارتباط'
+      };
 
-      document.getElementById('cookieAcceptAll').addEventListener('click', function() {
-        localStorage.setItem('top10_consent', 'all');
-        applyConsent('all');
-        banner.style.display = 'none';
-      });
-      document.getElementById('cookieRejectAll').addEventListener('click', function() {
-        localStorage.setItem('top10_consent', 'necessary');
-        applyConsent('necessary');
-        banner.style.display = 'none';
-      });
-      function applyConsent(mode) {
-        var grants = {
-          'ad_storage': mode === 'all' ? 'granted' : 'denied',
-          'ad_user_data': mode === 'all' ? 'granted' : 'denied',
-          'ad_personalization': mode === 'all' ? 'granted' : 'denied',
-          'analytics_storage': mode === 'all' ? 'granted' : 'denied',
-          'functionality_storage': 'granted',
-          'security_storage': 'granted'
-        };
-        gtag('consent', 'update', grants);
+      function addLink() {
+        if (document.getElementById('privacySettingsLink')) return;
+        var list = document.querySelector('.site-footer .footer-links');
+        var target = list || document.querySelector('.footer .footer-extra-links') || document.querySelector('.footer');
+        if (!target) return;
+
+        var link = document.createElement('a');
+        link.id = 'privacySettingsLink';
+        link.href = '#';
+        link.setAttribute('role', 'button');
+        link.textContent = labels[(document.documentElement.lang || 'en').slice(0, 2)] || labels.en;
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          window.googlefc.showRevocationMessage();
+        });
+
+        if (list) {
+          var item = document.createElement('li');
+          item.appendChild(link);
+          list.appendChild(item);
+        } else {
+          target.appendChild(document.createTextNode(' \u00b7 '));
+          target.appendChild(link);
+        }
       }
+
+      window.googlefc = window.googlefc || {};
+      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+      window.googlefc.callbackQueue.push({
+        'CONSENT_API_READY': function() {
+          if (typeof window.__tcfapi !== 'function') return;
+          window.__tcfapi('addEventListener', 0, function(tcData, success) {
+            if (success && tcData && tcData.gdprApplies) addLink();
+          });
+        }
+      });
     })();
   </script>
 </body>
