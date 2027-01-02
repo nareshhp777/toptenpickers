@@ -12948,3 +12948,9 @@ body.recent-visible .floating-promo-banner {
     padding: 10px 14px;
   }
 }
+
+/* Google's consent dialogs use <h1>. Keep the transparent gradient text out of them, or their headings vanish. */
+.fc-consent-root h1,
+.fc-ccpa-root h1 {
+  -webkit-text-fill-color: currentColor;
+}
