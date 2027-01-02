@@ -84,12 +84,36 @@
   <title>{{ title | escape }}</title>
   <meta name="description" content="{{ description | escape }}">
 {% if robots %}
-  <meta name="robots" content="{{ robots | escape }}">
+  <meta name="robots" content="{{ robots | escape }}{% if "noindex" not in robots %}, max-image-preview:large{% endif %}">
 {% endif %}
   <link rel="canonical" href="{{ canonical | escape }}">
 {% for alternate in hreflangs %}
   <link rel="alternate" hreflang="{{ alternate.hreflang | escape }}" href="{{ alternate.href | escape }}">
 {% endfor %}
+{# Homepages carry their own social tags in headTailHtml #}
+{% if family != "homepage" %}
+{% set ranking = rankings | bySlug(page.fileSlug) %}
+  <meta property="og:type" content="{% if ranking %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="Top 10 Picker">
+  <meta property="og:title" content="{{ title | withoutSiteName | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
+{% if ranking %}
+  <meta property="og:image" content="{{ ranking.shareImage | escape }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+{% else %}
+  <meta property="og:image" content="https://toptenpicker.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+{% if ranking and published and updated %}
+  <meta property="article:published_time" content="{{ published | escape }}">
+  <meta property="article:modified_time" content="{{ updated | escape }}">
+  <script type="application/ld+json">{{ { title: title, description: description, url: canonical, lang: lang, image: ranking.shareImage, published: published, updated: updated } | articleJsonLd | safe }}</script>
+{% endif %}
+{% endif %}
 {% if headTailHtml %}
 {{ headTailHtml | safe }}
 {% endif %}

@@ -12,6 +12,7 @@ layout: layouts/base.njk
 {{ content | safe }}
     </div>
     {% if family != "static" %}
+    {% include "related.njk" %}
     <section class="newsletter-section" aria-label="Subscribe to newsletter">
       <div class="newsletter-card">
         <div class="newsletter-glow"></div>

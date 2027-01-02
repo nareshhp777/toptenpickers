@@ -1858,12 +1858,17 @@ setTimeout(() => {
     if (hero && !hero.querySelector('.author-trust-bar')) {
       const trustBar = document.createElement('div');
       trustBar.className = 'author-trust-bar';
+      // Only pages with real dates (English articles) carry this tag
+      const updatedTag = document.querySelector('meta[property="article:modified_time"]');
+      const updatedLabel = updatedTag && new Date(updatedTag.content + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
       trustBar.innerHTML = `
         <span><i class="fa-solid fa-pen-nib"></i> By <a href="/about.html">Naresh Pawar</a></span>
         <span class="trust-dot">&middot;</span>
         <span><i class="fa-solid fa-circle-check"></i> Fact-checked Specs</span>
         <span class="trust-dot">&middot;</span>
         <span><i class="fa-solid fa-scale-balanced"></i> <a href="/disclaimer.html">Editorial Standards</a></span>
+        ${updatedLabel ? `<span class="trust-dot">&middot;</span>
+        <span><i class="fa-regular fa-calendar"></i> Updated ${escapeHtml(updatedLabel)}</span>` : ''}
       `;
       hero.appendChild(trustBar);
     }
@@ -2091,62 +2096,18 @@ setTimeout(() => {
       copyOrShare(url, shareBtn.dataset.itemTitle || document.title, 'item_link');
     });
 
-    // Inject Related Rankings section right before newsletter or footer
-    if (articleSlug && typeof articleMetadata === 'object' && !document.querySelector('.related-rankings-section')) {
-      const currentMeta = articleMetadata[articleSlug];
-      const currentCat = currentMeta ? currentMeta.categoryKey : null;
-      const allSlugs = Object.keys(articleMetadata).filter(s => s !== articleSlug);
-      const sameCat = currentCat ? allSlugs.filter(s => articleMetadata[s].categoryKey === currentCat) : [];
-      const otherCat = currentCat ? allSlugs.filter(s => articleMetadata[s].categoryKey !== currentCat) : allSlugs;
-      // Rotate deterministically by slug hash so every article shows varied neighbors
-      const hash = articleSlug.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-      const rotate = (arr, n) => arr.length ? arr.slice(n % arr.length).concat(arr.slice(0, n % arr.length)) : [];
-      const picks = rotate(sameCat, hash).concat(rotate(otherCat, hash)).slice(0, 3);
-      const localePrefix = getLocalePrefix();
-
-      if (picks.length) {
-        const relSec = document.createElement('section');
-        relSec.className = 'related-rankings-section';
-        relSec.setAttribute('aria-label', 'Related Top 10 Rankings');
-        relSec.innerHTML = `
-          <div class="related-header">
-            <span class="label">Keep Exploring</span>
-            <h2>Related Top 10 Lists</h2>
-          </div>
-          <div class="related-grid">
-            ${picks.map(slug => {
-              const m = articleMetadata[slug];
-              return `
-                <a href="${localePrefix}/articles/${slug}.html" class="related-card" data-related-slug="${escapeHtml(slug)}">
-                  <div class="related-thumb-wrap">
-                    <img src="${m.img}" alt="${escapeHtml(m.title)}" class="card-thumb" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/covers/default-thumb.svg';">
-                    <span class="related-badge"><i class="fa-solid ${m.icon}"></i> ${escapeHtml(m.badge)}</span>
-                  </div>
-                  <div class="related-body">
-                    <h3>${escapeHtml(m.title)}</h3>
-                    <span class="related-cta">Explore List <i class="fa-solid fa-arrow-right"></i></span>
-                  </div>
-                </a>
-              `;
-            }).join('')}
-          </div>
-        `;
-        const newsletter = document.querySelector('.newsletter-section');
-        const footer = document.querySelector('.footer');
-        const anchor = newsletter || footer;
-        if (anchor && anchor.parentNode) {
-          anchor.parentNode.insertBefore(relSec, anchor);
+    // Track clicks on the related lists rendered by src/_includes/related.njk
+    const relatedSection = document.querySelector('.related-rankings-section');
+    if (relatedSection) {
+      relatedSection.addEventListener('click', (e) => {
+        const card = e.target.closest('.related-card');
+        if (card && typeof gtag === 'function') {
+          gtag('event', 'related_card_click', {
+            'from_article': articleSlug,
+            'to_article': card.dataset.relatedSlug || ''
+          });
         }
-        relSec.addEventListener('click', (e) => {
-          const card = e.target.closest('.related-card');
-          if (card && typeof gtag === 'function') {
-            gtag('event', 'related_card_click', {
-              'from_article': articleSlug,
-              'to_article': card.dataset.relatedSlug || ''
-            });
-          }
-        });
-      }
+      });
     }
   }
 

@@ -1,0 +1,23 @@
+{% set related = rankings | relatedTo(page.fileSlug) %}
+{% if related.length %}
+    <section class="related-rankings-section" aria-label="Related Top 10 Rankings">
+      <div class="related-header">
+        <span class="label">Keep Exploring</span>
+        <h2>Related Top 10 Lists</h2>
+      </div>
+      <div class="related-grid">
+{% for item in related %}
+        <a href="{% if lang != "en" %}/{{ lang | escape }}{% endif %}/articles/{{ item.slug | escape }}.html" class="related-card" data-related-slug="{{ item.slug | escape }}">
+          <div class="related-thumb-wrap">
+            <img src="{{ item.cover | escape }}" alt="{{ item.title | escape }}" class="card-thumb" width="800" height="450" loading="lazy" decoding="async">
+            <span class="related-badge"><i class="fa-solid {{ item.icon | escape }}"></i> {{ item.badge | escape }}</span>
+          </div>
+          <div class="related-body">
+            <h3>{{ item.title | escape }}</h3>
+            <span class="related-cta">Explore List <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+{% endfor %}
+      </div>
+    </section>
+{% endif %}

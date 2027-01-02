@@ -13,15 +13,45 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "data/affiliates.json": "data/affiliates.json" });
   eleventyConfig.addPassthroughCopy({ "data/monetization.json": "data/monetization.json" });
 
-  // date helper for sitemap
-  eleventyConfig.addFilter("date", function (date, format) {
-    if (!date) return "";
-    // YYYY-MM-DD format
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
+  eleventyConfig.addFilter("bySlug", (rankings, slug) => rankings.find((r) => r.slug === slug));
+
+  // "Title | Top10" -> "Title"
+  const withoutSiteName = (title) => String(title).replace(/\s*\|\s*Top\s?10( Picker)?\s*$/, "");
+  eleventyConfig.addFilter("withoutSiteName", withoutSiteName);
+
+  // Three lists that follow this one in rankings.json, same category first. Going round the
+  // list in order means every article is linked from others.
+  eleventyConfig.addFilter("relatedTo", (rankings, slug) => {
+    const i = rankings.findIndex((r) => r.slug === slug);
+    if (i < 0) return [];
+    const following = rankings.slice(i + 1).concat(rankings.slice(0, i));
+    const sameCategory = (r) => r.category === rankings[i].category;
+    return following
+      .filter(sameCategory)
+      .concat(following.filter((r) => !sameCategory(r)))
+      .slice(0, 3);
   });
+
+  eleventyConfig.addFilter("articleJsonLd", (a) =>
+    JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: withoutSiteName(a.title),
+      description: a.description,
+      image: [a.image],
+      datePublished: a.published,
+      dateModified: a.updated,
+      inLanguage: a.lang,
+      mainEntityOfPage: a.url,
+      author: { "@type": "Person", name: "Naresh Pawar", url: "https://toptenpicker.com/about.html" },
+      publisher: {
+        "@type": "Organization",
+        name: "Top 10 Picker",
+        url: "https://toptenpicker.com/",
+        logo: { "@type": "ImageObject", url: "https://toptenpicker.com/logo.png" },
+      },
+    }).replace(/</g, "\\u003c")
+  );
 
   return {
     dir: {

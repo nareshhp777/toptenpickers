@@ -7,7 +7,9 @@ permalink: /sitemap.xml
   {% if page.url != "/sitemap.xml" and not (page.data.robots and "noindex" in page.data.robots) %}
   <url>
     <loc>https://toptenpicker.com{{ page.url }}</loc>
-    <lastmod>{{ page.date | date("Y-MM-DD") if page.date else "2026-07-19" }}</lastmod>
+{% if page.data.updated %}
+    <lastmod>{{ page.data.updated }}</lastmod>
+{% endif %}
     <changefreq>{{ page.data.changefreq if page.data.changefreq else "monthly" }}</changefreq>
     <priority>{{ page.data.priority if page.data.priority else "0.8" }}</priority>
   </url>
