@@ -976,7 +976,9 @@
         langDropdown.querySelectorAll('a').forEach(function(link) {
           const href = link.getAttribute('href');
           const langMatch = href && href.match(/^\/(ar|de|es|fr|hi|it|ja|ko|pt)?\/?$/);
-          if (langMatch) {
+          // Articles without a translation link to that language's homepage instead
+          const isTranslated = !langMatch || document.querySelector('link[rel="alternate"][hreflang="' + (langMatch[1] || 'en') + '"]');
+          if (langMatch && isTranslated) {
             const prefix = langMatch[1] ? '/' + langMatch[1] : '';
             link.setAttribute('href', prefix + '/articles/' + articleFile);
           }
@@ -1160,6 +1162,7 @@
       'top-10-sports-bikes-2026': { img: '/covers/sports-bikes.svg', categoryKey: 'vehicles', badge: 'Sports Bikes', icon: 'fa-motorcycle', title: 'Top 10 Sports Bikes of 2026' },
       'top-10-luxury-yachts': { img: '/covers/luxury-yachts.svg', categoryKey: 'vehicles', badge: 'Luxury Yachts', icon: 'fa-ship', title: 'Top 10 Luxury Yachts of 2026' },
       'top-10-airplanes': { img: '/covers/airplanes.svg', categoryKey: 'vehicles', badge: 'Aviation', icon: 'fa-plane', title: 'Top 10 Airplanes & Private Jets' },
+      'top-10-hypercars': { img: '/covers/hypercars.svg', categoryKey: 'vehicles', badge: 'Hypercars', icon: 'fa-car', title: 'Top 10 Hypercars of 2027', englishOnly: true },
       'top-10-f1-cars-all-time': { img: '/covers/f1-cars.svg', categoryKey: 'vehicles', badge: 'Formula 1', icon: 'fa-flag-checkered', title: 'Top 10 Formula 1 Cars of All Time' },
       'top-10-must-have-tech-gadgets': { img: '/covers/tech-gadgets.svg', categoryKey: 'tech', badge: 'Tech Gadgets', icon: 'fa-microchip', title: 'Top 10 Must-Have Tech Gadgets of 2026' },
       'top-10-electric-sports-bikes': { img: '/covers/electric-sports-bikes.svg', categoryKey: 'vehicles', badge: 'Electric Bikes', icon: 'fa-bolt', title: 'Top 10 Electric Sports Bikes of 2026' },
@@ -2131,6 +2134,7 @@ setTimeout(() => {
     if (typeof articleMetadata === 'object') {
       Object.keys(articleMetadata).forEach(slug => {
         const m = articleMetadata[slug];
+        if (m.englishOnly && prefix) return;
         items.push({
           type: 'article',
           title: m.title,
@@ -3368,6 +3372,7 @@ setTimeout(() => {
       'top-10-sports-bikes-2026':    { accent: '#f87171', accentL: '#dc2626', winner: 'Ducati Panigale V4 R', peak: '249+ mph Peak', read: '4', img: 'https://ik.imagekit.io/toptenpicker/bikes/ducati-panigale-v4-r/angle1.webp' },
       'top-10-luxury-yachts':        { accent: '#38bdf8', accentL: '#0284c7', winner: 'REV Ocean (183m)', peak: '21,000 NM Peak', read: '5', img: 'https://ik.imagekit.io/toptenpicker/yachts/rev-ocean/angle1.webp' },
       'top-10-airplanes':            { accent: '#fbbf24', accentL: '#d97706', winner: 'Bombardier Global 8000', peak: 'Mach 0.94 Peak', read: '5', img: 'https://ik.imagekit.io/toptenpicker/airplanes/bombardier-global-8000/angle1.webp' },
+      'top-10-hypercars':            { accent: '#fbbf24', accentL: '#d97706', winner: 'Yangwang U9 Xtreme', read: '8' },
       'top-10-f1-cars-all-time':     { accent: '#fb7185', accentL: '#e11d48', winner: 'McLaren MP4/4', read: '6' },
       'top-10-must-have-tech-gadgets': { accent: '#a78bfa', accentL: '#7c3aed', winner: 'Vision Pro 2', read: '4' },
       'top-10-electric-sports-bikes': { accent: '#34d399', accentL: '#059669', winner: 'Lightning LS-218', read: '4' },

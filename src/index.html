@@ -1,7 +1,7 @@
 ---
 changefreq: weekly
 priority: 1.0
-updated: "2026-10-16"
+updated: "2027-01-02"
 layout: layouts/homepage.njk
 family: homepage
 title: Top 10 Picker - World's Best Top 10 Rankings Across Every Category
@@ -182,7 +182,7 @@ headTailHtml: |-
     <div class="tray-header">
       <span class="tray-title"><i class="fa-solid fa-fire-flame-curved"></i> Also in Top10</span>
       <div class="tray-header-actions">
-        <a href="#recentPosts" class="tray-view-all">View All 20 ▾</a>
+        <a href="#recentPosts" class="tray-view-all">View All 21 ▾</a>
         <button class="tray-close-btn" id="trayCloseBtn" aria-label="Close recommendations">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -297,6 +297,26 @@ headTailHtml: |-
             <div class="card-action-bar">
               <span class="card-read-more">Read List <i class="fa-solid fa-arrow-right"></i></span>
               <button class="vote-btn card-vote-btn" data-category="articles" data-item="top-10-airplanes" aria-label="Like article">
+                <i class="fa-solid fa-heart vote-heart"></i>
+                <span class="vote-count">0</span>
+              </button>
+            </div>
+          </div>
+        </a>
+
+        <a href="/articles/top-10-hypercars.html" class="card" data-category="vehicles">
+          <div class="card-thumb-wrap">
+            <img src="/covers/hypercars.svg" alt="Top 10 Hypercars of 2027" class="card-thumb" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='/covers/default-thumb.svg';">
+            <div class="card-thumb-overlay"></div>
+            <span class="card-badge"><i class="fa-solid fa-car"></i> Hypercars</span>
+            <span class="card-count-badge"><i class="fa-solid fa-list-ol"></i> 10 Ranked</span>
+          </div>
+          <div class="card-body">
+            <h3>Top 10 Hypercars of 2027</h3>
+            <p>Ranked by proven records, not brochure claims. From the 312 mph Yangwang U9 Xtreme to the Pagani Utopia.</p>
+            <div class="card-action-bar">
+              <span class="card-read-more">Read List <i class="fa-solid fa-arrow-right"></i></span>
+              <button class="vote-btn card-vote-btn" data-category="articles" data-item="top-10-hypercars" aria-label="Like article">
                 <i class="fa-solid fa-heart vote-heart"></i>
                 <span class="vote-count">0</span>
               </button>

@@ -392,6 +392,35 @@ const covers = [
     </g>`
   },
   {
+    file: 'hypercars.svg',
+    category: 'HYPERCARS',
+    title: 'Top 10 Hypercars of 2027',
+    subtitle: 'Verified Records, 2,977 HP and 312 MPH',
+    c1: '#fbbf24',
+    c2: '#f43f5e',
+    icon: `<g transform="translate(400, 205)">
+      <!-- Low Mid-engine Body in Profile -->
+      <path d="M-140 24 L-136 2 C-118 -8, -92 -12, -62 -16 C-38 -36, 8 -42, 42 -24 C72 -12, 112 -6, 136 8 L142 24 Z" fill="#0f172a" stroke="url(#accentGrad)" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <!-- Teardrop Canopy -->
+      <path d="M-44 -16 C-24 -31, 8 -35, 34 -21 L42 -14 Z" fill="url(#screenGrad)" stroke="#fbbf24" stroke-width="2"/>
+      <!-- Side Intake and Sill -->
+      <path d="M-58 -4 L-26 0 L-44 14 Z" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+      <line x1="-50" y1="20" x2="52" y2="20" stroke="#fbbf24" stroke-width="2.5"/>
+      <!-- Active Rear Wing -->
+      <line x1="-120" y1="-6" x2="-126" y2="-26" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="-148" y1="-28" x2="-100" y2="-26" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+      <!-- Wheels -->
+      <circle cx="-88" cy="22" r="25" fill="#090d16" stroke="url(#accentGrad)" stroke-width="3"/>
+      <circle cx="-88" cy="22" r="13" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="88" cy="22" r="24" fill="#090d16" stroke="url(#accentGrad)" stroke-width="3"/>
+      <circle cx="88" cy="22" r="12" fill="none" stroke="#f43f5e" stroke-width="2"/>
+      <!-- Headlight and Speed Lines -->
+      <polygon points="112,-3 134,7 118,6" fill="#fef08a" filter="url(#glow)"/>
+      <line x1="-185" y1="-8" x2="-152" y2="-8" stroke="#f43f5e" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>
+      <line x1="-200" y1="12" x2="-152" y2="12" stroke="#fbbf24" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>
+    </g>`
+  },
+  {
     file: 'f1-cars.svg',
     category: 'FORMULA 1',
     title: 'Top 10 F1 Cars of All Time',

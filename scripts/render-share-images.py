@@ -1,10 +1,11 @@
 """Render covers/*.svg to 1200x675 JPGs in covers/share/ for social previews and Google Discover.
 
 Social sites do not accept SVG previews. Needs Microsoft Edge or Chrome, and Pillow.
-Usage: python scripts/render-share-images.py
+Usage: python scripts/render-share-images.py [cover-name ...]   (no names = all covers)
 """
 import shutil
 import subprocess
+import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -53,6 +54,8 @@ def render(browser, svg):
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     exe = find_browser()
+    names = set(sys.argv[1:])
+    covers = [svg for svg in sorted((ROOT / "covers").glob("*.svg")) if not names or svg.stem in names]
     with ThreadPoolExecutor(4) as pool:
-        for name in pool.map(lambda svg: render(exe, svg), sorted((ROOT / "covers").glob("*.svg"))):
+        for name in pool.map(lambda svg: render(exe, svg), covers):
             print(name)

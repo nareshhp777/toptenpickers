@@ -21,7 +21,9 @@ module.exports = function (eleventyConfig) {
 
   // Three lists that follow this one in rankings.json, same category first. Going round the
   // list in order means every article is linked from others.
-  eleventyConfig.addFilter("relatedTo", (rankings, slug) => {
+  eleventyConfig.addFilter("relatedTo", (allRankings, slug, lang) => {
+    // `languages` is only set on articles that are not translated into every locale
+    const rankings = allRankings.filter((r) => !r.languages || r.languages.includes(lang));
     const i = rankings.findIndex((r) => r.slug === slug);
     if (i < 0) return [];
     const following = rankings.slice(i + 1).concat(rankings.slice(0, i));

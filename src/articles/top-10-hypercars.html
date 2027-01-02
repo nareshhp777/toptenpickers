@@ -1,0 +1,198 @@
+---
+changefreq: monthly
+priority: 0.8
+published: "2027-01-02"
+updated: "2027-01-02"
+layout: layouts/article.njk
+family: article
+title: "Top 10 Hypercars of 2027, Ranked by Proven Performance | Top10"
+description: "The 10 best hypercars ranked by verified records, not brochure claims. Compare the Yangwang U9 Xtreme, Koenigsegg Jesko Absolut, AMG One and more."
+robots: index, follow
+canonical: https://toptenpicker.com/articles/top-10-hypercars.html
+hreflangs:
+  - hreflang: en
+    href: https://toptenpicker.com/articles/top-10-hypercars.html
+  - hreflang: x-default
+    href: https://toptenpicker.com/articles/top-10-hypercars.html
+lang: en
+dir: ltr
+permalink: /articles/top-10-hypercars.html
+headTailHtml: |-
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+      .article-hero { text-align: center; padding: 40px 0 20px; }
+      .article-hero h1 { font-size: 2rem; }
+      .article-hero .byline { font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; margin-top: 8px; }
+      .rank-list { counter-reset: rank; list-style: none; margin: 30px 0 0; padding: 0; }
+      .rank-list li { counter-increment: rank; margin-bottom: 40px; padding: 24px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; }
+      .rank-list li::before { content: "#" counter(rank); display: block; font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+      .rank-list h2 { margin: 4px 0 8px; font-size: 1.15rem; }
+      .rank-list .spec-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 10px 0; font-size: 0.8rem; color: #7a849c; }
+      .rank-list .spec-row strong { color: #e8edf5; }
+      @media (max-width: 640px) { .article-hero h1 { font-size: 1.4rem; } .rank-list li { padding: 16px; } }
+      .article-hero .byline { color: #8b95ab; }
+      .hyper-table-wrap { overflow-x: auto; margin: 24px 0 32px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+      .hyper-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.85rem; }
+      .hyper-table th, .hyper-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .hyper-table tr:last-child td { border-bottom: 0; }
+      html.light-theme .hyper-table-wrap, html.light-theme .hyper-table th, html.light-theme .hyper-table td { border-color: rgba(0,0,0,0.12); }
+      .hyper-sources { font-size: 0.85rem; line-height: 1.7; padding-left: 20px; }
+    </style>
+navHtml: |-
+  <nav class="nav">
+      <a href="/" class="logo">TOP<span style="color:var(--accent)">10</span></a>
+      <div class="nav-right">
+        <div class="lang-selector" id="langSelector">
+          <button class="lang-btn" id="langBtn" aria-label="Change language" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i> <span>EN</span> <i class="fa-solid fa-chevron-down lang-chevron"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown" role="menu">
+            <a href="/articles/top-10-hypercars.html" class="active" role="menuitem">English (EN)</a>
+            <a href="/es/" role="menuitem">Español (ES)</a>
+            <a href="/de/" role="menuitem">Deutsch (DE)</a>
+            <a href="/fr/" role="menuitem">Français (FR)</a>
+            <a href="/ja/" role="menuitem">日本語 (JA)</a>
+            <a href="/pt/" role="menuitem">Português (PT)</a>
+            <a href="/hi/" role="menuitem">हिन्दी (HI)</a>
+            <a href="/ar/" role="menuitem">العربية (AR)</a>
+            <a href="/ko/" role="menuitem">한국어 (KO)</a>
+            <a href="/it/" role="menuitem">Italiano (IT)</a>
+          </div>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme" style="margin-right: 12px;"><i class="fa-solid fa-sun"></i></button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </nav>
+footerHtml: '&copy; 2027 Top10 — <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/disclaimer.html">Disclaimer</a>'
+mobileMenuHtml: |-
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <a href="/about.html" class="mobile-menu-link"><i class="fa-solid fa-circle-info"></i> About</a>
+      <a href="/contact.html" class="mobile-menu-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a href="/privacy-policy.html" class="mobile-menu-link"><i class="fa-solid fa-shield-halved"></i> Privacy</a>
+      <a href="/disclaimer.html" class="mobile-menu-link"><i class="fa-solid fa-scale-balanced"></i> Disclaimer</a>
+    </div>
+---
+
+<div class="article-hero">
+        <span class="label">Hypercars</span>
+        <h1>Top 10 Hypercars of 2027</h1>
+        <p class="byline">Ranked by what each car has proven, not what its brochure promises</p>
+      </div>
+      <p>Hypercar makers love a big number. Some of those numbers come from a timed run with officials watching, and some come from a computer. This ranking separates the two. Cars with measured results go first, and cars that still rely on factory claims have to wait, however exciting they look.</p>
+      <div class="key-takeaways">
+        <h3>Quick Answers</h3>
+        <ul>
+          <li><strong>Fastest on record:</strong> Yangwang U9 Xtreme, 312.66 mph (503.17 km/h) in November 2026.</li>
+          <li><strong>Quickest N&uuml;rburgring lap:</strong> Mercedes-AMG One, 6:29.090 on the full Nordschleife.</li>
+          <li><strong>Best for driving purists:</strong> Pagani Utopia, the only one here offered with a manual gearbox.</li>
+        </ul>
+      </div>
+
+      <h2>How we ranked them</h2>
+      <p>To qualify, a car had to be road legal, built in limited numbers, and have either at least 1,000 hp or a price above $2 million. We then ordered them by three things: measured records first (officially certified ones count most), engineering second, and how usable the car is third. We worked from published records and manufacturer figures, listed at the end. We have not test-driven these cars. Power is shown in mechanical horsepower, and prices are rough guides taken from different markets.</p>
+
+      <h2>The ten at a glance</h2>
+      <div class="hyper-table-wrap">
+        <table class="hyper-table">
+          <thead><tr><th>#</th><th>Car</th><th>Power</th><th>Top speed</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="#rank-1">Yangwang U9 Xtreme</a></td><td>2,977 hp</td><td>312.66 mph, recorded</td><td>Not announced</td></tr>
+            <tr><td>2</td><td><a href="#rank-2">Koenigsegg Jesko Absolut</a></td><td>1,600 hp (E85)</td><td>Not yet tested flat out</td><td>Not published</td></tr>
+            <tr><td>3</td><td><a href="#rank-3">Mercedes-AMG One</a></td><td>1,049 hp</td><td>219 mph, limited</td><td>About $2.7M</td></tr>
+            <tr><td>4</td><td><a href="#rank-4">Rimac Nevera R</a></td><td>2,078 hp</td><td>268 mph, recorded</td><td>From about &pound;2M</td></tr>
+            <tr><td>5</td><td><a href="#rank-5">Czinger 21C</a></td><td>1,250 hp</td><td>281 mph, claimed (low-drag version)</td><td>From $1.7M at launch</td></tr>
+            <tr><td>6</td><td><a href="#rank-6">Aston Martin Valkyrie</a></td><td>1,160 hp</td><td>Over 215 mph, claimed</td><td>About $3M</td></tr>
+            <tr><td>7</td><td><a href="#rank-7">Ferrari F80</a></td><td>1,184 hp</td><td>217 mph, claimed</td><td>About &euro;3.6M</td></tr>
+            <tr><td>8</td><td><a href="#rank-8">McLaren W1</a></td><td>1,258 hp</td><td>217 mph, claimed</td><td>About &pound;2M</td></tr>
+            <tr><td>9</td><td><a href="#rank-9">Bugatti Tourbillon</a></td><td>1,775 hp</td><td>277 mph, claimed</td><td>About &euro;3.8M</td></tr>
+            <tr><td>10</td><td><a href="#rank-10">Pagani Utopia</a></td><td>852 hp</td><td>217 mph, limited</td><td>From about $2.2M</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="rank-list">
+        <li>
+          <h2>Yangwang U9 Xtreme</h2>
+          <div class="spec-row"><span>Powertrain: <strong>Four electric motors</strong></span> <span>Power: <strong>2,977 hp</strong></span> <span>Top speed: <strong>312.66 mph, recorded</strong></span> <span>Known for: <strong>Production car speed record</strong></span></div>
+          <p>The fastest production car on record is electric and Chinese. On 1 November 2026, BYD's Yangwang brand ran the U9 Xtreme to 503.17 km/h (312.66 mph) on a closed highway in Abu Dhabi, and both Guinness World Records and the FIA recognised the result. Two details are worth knowing. Guinness lists the title as a single-direction run, not a two-way average, and the car used semi-slick tires developed for the attempt. Only 30 are planned. It takes first place because nobody else has an official number this high, not because it is the most rounded car here.</p>
+        </li>
+        <li>
+          <h2>Koenigsegg Jesko Absolut</h2>
+          <div class="spec-row"><span>Powertrain: <strong>5.0L twin-turbo V8</strong></span> <span>Power: <strong>1,600 hp (E85)</strong></span> <span>Top speed: <strong>Not yet tested flat out</strong></span> <span>Known for: <strong>0&ndash;400&ndash;0 km/h in 25.21 s</strong></span></div>
+          <p>Sprinting to 400 km/h (249 mph) and stopping again tests power, grip, stability and brakes in one go. Koenigsegg reported 25.21 seconds for the Jesko Absolut at &Ouml;rebro, Sweden, on 7 August 2025, taking the record back from the Rimac below. It makes 1,600 hp on E85 fuel, or 1,280 hp on regular petrol, and weighs about 1,390 kg. Koenigsegg built it to be the fastest car it will ever make, but it has not published a top-speed run. Until it does, the 310&ndash;330 mph figures you may see are estimates, and that keeps it in second place.</p>
+        </li>
+        <li>
+          <h2>Mercedes-AMG One</h2>
+          <div class="spec-row"><span>Powertrain: <strong>1.6L turbo V6 hybrid</strong></span> <span>Power: <strong>1,049 hp</strong></span> <span>Top speed: <strong>219 mph, limited</strong></span> <span>Known for: <strong>N&uuml;rburgring lap in 6:29.090</strong></span></div>
+          <p>Mercedes put a Formula 1-derived hybrid engine in a road car, then proved it at the hardest track in the world. In September 2024, Maro Engel lapped the full N&uuml;rburgring Nordschleife in 6:29.090. The time was officially measured and notarised, and it made the One the first road-legal production car under six and a half minutes. It has less power than most cars on this page, which shows how much aerodynamics and grip matter. Only 275 were planned. For more on where its technology came from, see our <a href="/articles/top-10-f1-cars-all-time.html">top 10 F1 cars</a>.</p>
+        </li>
+        <li>
+          <h2>Rimac Nevera R</h2>
+          <div class="spec-row"><span>Powertrain: <strong>Four electric motors</strong></span> <span>Power: <strong>2,078 hp</strong></span> <span>Top speed: <strong>268 mph, recorded</strong></span> <span>Known for: <strong>24 performance records in July 2025</strong></span></div>
+          <p>No car here has a longer list of measured results. In July 2025 the Nevera R set 24 performance records at Papenburg, Germany, with testing company Dewesoft verifying the data. They included 0&ndash;400&ndash;0 km/h in 25.79 seconds, which stood until the Koenigsegg beat it a month later. One motor per wheel lets the car adjust each tire separately, so the power is usable as well as enormous. Production has now ended. If electric performance is your main interest, we cover more of it in our <a href="/articles/top-10-electric-sports-cars.html">top 10 electric sports cars</a>.</p>
+        </li>
+        <li>
+          <h2>Czinger 21C</h2>
+          <div class="spec-row"><span>Powertrain: <strong>2.9L twin-turbo V8 hybrid</strong></span> <span>Power: <strong>1,250 hp</strong></span> <span>Top speed: <strong>281 mph, claimed (low-drag version)</strong></span> <span>Known for: <strong>Five track records in five days</strong></span></div>
+          <p>Czinger is a small Californian company that 3D-prints much of its car's structure, and it keeps turning up at circuits to prove the idea works. The 21C climbed the Goodwood hill in 48.82 seconds in 2024, a production car record. In August 2025 it was driven between five California tracks and set a production car lap record at each one, on consecutive days. Driver and passenger sit one behind the other, as in a fighter jet. Czinger plans to build 80.</p>
+        </li>
+        <li>
+          <h2>Aston Martin Valkyrie</h2>
+          <div class="spec-row"><span>Powertrain: <strong>6.5L V12 hybrid</strong></span> <span>Power: <strong>1,160 hp</strong></span> <span>Top speed: <strong>Over 215 mph, claimed</strong></span> <span>Known for: <strong>Silverstone lap in 1:56.42</strong></span></div>
+          <p>The Valkyrie is the closest thing on this list to a race car with number plates. Its Cosworth V12 breathes without turbochargers, and most of its speed comes from air channelled beneath the body. Aston Martin says it lapped the Silverstone Grand Prix circuit in 1:56.42, more than 10 seconds quicker than any other road-legal production car. The price of that focus is comfort: it is loud, tight and low. Aston Martin built 150 coupes and finished production in December 2024.</p>
+        </li>
+        <li>
+          <h2>Ferrari F80</h2>
+          <div class="spec-row"><span>Powertrain: <strong>3.0L twin-turbo V6 hybrid</strong></span> <span>Power: <strong>1,184 hp</strong></span> <span>Top speed: <strong>217 mph, claimed</strong></span> <span>Known for: <strong>No independent record found</strong></span></div>
+          <p>The F80 follows the LaFerrari as Ferrari's flagship, and swaps a V12 for a V6 related to the one in its Le Mans-winning racer. Ferrari quotes 0&ndash;100 km/h in 2.15 seconds and 200 km/h in 5.75, helped by an electrically driven front axle. Those are factory figures, so it sits below the cars with outside results. It is still the most complete new car in this half of the list, with four driven wheels and active suspension to keep it manageable. Ferrari is building 799.</p>
+        </li>
+        <li>
+          <h2>McLaren W1</h2>
+          <div class="spec-row"><span>Powertrain: <strong>4.0L twin-turbo V8 hybrid</strong></span> <span>Power: <strong>1,258 hp</strong></span> <span>Top speed: <strong>217 mph, claimed</strong></span> <span>Known for: <strong>No independent record found</strong></span></div>
+          <p>McLaren kept the W1 lighter than its rivals at 1,399 kg dry and sends everything to the rear wheels. That makes it the one to watch for steering feel, which is the quality its F1 and P1 ancestors are remembered for. The quoted numbers almost match the Ferrari's: 200 km/h arrives in a claimed 5.8 seconds. The F80 edges ahead on traction, while the W1 is the better choice if you care more about how a car feels than how it launches. All 399 are spoken for.</p>
+        </li>
+        <li>
+          <h2>Bugatti Tourbillon</h2>
+          <div class="spec-row"><span>Powertrain: <strong>8.3L V16 hybrid</strong></span> <span>Power: <strong>1,775 hp</strong></span> <span>Top speed: <strong>277 mph, claimed</strong></span> <span>Known for: <strong>No independent record found</strong></span></div>
+          <p>On engineering alone the Tourbillon could top this list. It pairs a naturally aspirated V16 with three electric motors, and its instrument cluster is built like a Swiss watch. So why ninth? Because nobody outside Bugatti has measured one. Recent reports say customer deliveries start in 2027, later than first planned, and the 277 mph maximum is a factory limit that needs a special speed key. All 250 are reported sold. We expect it to climb once owners and testers get hold of it.</p>
+        </li>
+        <li>
+          <h2>Pagani Utopia</h2>
+          <div class="spec-row"><span>Powertrain: <strong>6.0L twin-turbo V12</strong></span> <span>Power: <strong>852 hp</strong></span> <span>Top speed: <strong>217 mph, limited</strong></span> <span>Known for: <strong>Seven-speed manual gearbox</strong></span></div>
+          <p>The Utopia is the slowest car here on paper and does not care. Pagani skipped hybrid power, kept the twin-turbo V12 that Mercedes-AMG builds for it, and offers something no other car on this list does: a proper manual gearbox with a clutch pedal. It weighs just 1,280 kg dry, and the visible metalwork is finished like jewellery. Pagani chases craft instead of records, so a ranking built on proof puts it tenth. For a weekend drive, many people would pick it first. The coupe is limited to 99.</p>
+        </li>
+      </ol>
+
+      <h2>Common questions</h2>
+      <h3>What is the difference between a supercar and a hypercar?</h3>
+      <p>There is no official line. In practice, a supercar is a very fast car made in regular production, such as a Lamborghini Revuelto. A hypercar is rarer, costs several times more, and usually introduces technology or performance that has not been seen on the road before.</p>
+      <h3>Why are the Bugatti Chiron and Hennessey Venom F5 missing?</h3>
+      <p>The Chiron was a landmark, but its production run ended in 2024 and the Tourbillon replaces it. The Venom F5 makes 1,817 hp and is aimed at more than 311 mph, but we could not find a verified top-speed run. It would be our eleventh pick.</p>
+      <h3>Can you still buy one of these new?</h3>
+      <p>Mostly not. The Nevera R and Valkyrie are out of production, and the Ferrari, McLaren and Bugatti runs are reported fully allocated. For most buyers, the realistic route is a specialist dealer or an auction.</p>
+
+      <h2>Final Thoughts</h2>
+      <p>Two things stand out. The outright speed record now belongs to an electric car from China, which few people would have predicted five years ago. And the most powerful car does not always win: the AMG One holds the N&uuml;rburgring record with about a third of the Yangwang's output. We will update this page when the Tourbillon is independently tested, or if Koenigsegg finally takes the Jesko Absolut to its limit.</p>
+
+      <h2>Sources</h2>
+      <ul class="hyper-sources">
+        <li><a href="https://media.byd.com/the-fastest-gets-faster-yangwang-u9-xtreme-tops-500kmh-to-set-new-global-speed-record-in-abu-dhabi/?lang=eng" target="_blank" rel="noopener">BYD: Yangwang U9 Xtreme tops 500 km/h in Abu Dhabi</a></li>
+        <li><a href="https://www.forbes.com/sites/alistaircharlton/2026/11/06/yangwang-u9-xtreme-sets-new-guinness-production-car-speed-record/" target="_blank" rel="noopener">Forbes: U9 Xtreme sets Guinness production car speed record</a></li>
+        <li><a href="https://paultan.org/2025/08/14/koenigsegg-jesko-absolut-reclaims-0-400-0-km-h-record/" target="_blank" rel="noopener">Paul Tan: Jesko Absolut reclaims the 0&ndash;400&ndash;0 km/h record</a></li>
+        <li><a href="https://www.koenigsegg.com/model/jesko-absolut" target="_blank" rel="noopener">Koenigsegg: Jesko Absolut</a></li>
+        <li><a href="https://media.mercedes-benz.com/en/article/0712ea57-61cf-4ff0-9585-5cd0ed2bee5e" target="_blank" rel="noopener">Mercedes-Benz: AMG One lap record</a></li>
+        <li><a href="https://rimac-newsroom.com/press-releases/rimac-automobili/rimac-nevera-r-becomes-new-0-400-0-champion-and-sets-24-performance-records" target="_blank" rel="noopener">Rimac: Nevera R sets 24 performance records</a></li>
+        <li><a href="https://www.carscoops.com/2025/08/czinger-21c-has-just-set-lap-records-at-five-iconic-american-tracks/" target="_blank" rel="noopener">Carscoops: Czinger 21C lap records at five tracks</a></li>
+        <li><a href="https://astonmartin.com/en/our-world/brand-stories/valkyrie-shatters-production-car-lap-record-at-silverstone" target="_blank" rel="noopener">Aston Martin: Valkyrie at Silverstone</a></li>
+        <li><a href="https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained" target="_blank" rel="noopener">CarExpert: Ferrari F80 technical details</a></li>
+        <li><a href="https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/" target="_blank" rel="noopener">Automotive World: McLaren W1 launch release</a></li>
+        <li><a href="https://www.hagerty.com/media/news/bugattis-next-chapter-the-tourbillon/" target="_blank" rel="noopener">Hagerty: Bugatti Tourbillon</a></li>
+        <li><a href="https://pagani.com/app/uploads/2022/09/Pagani-Utopia_Contents_ENG.pdf" target="_blank" rel="noopener">Pagani: Utopia brochure (PDF)</a></li>
+      </ul>

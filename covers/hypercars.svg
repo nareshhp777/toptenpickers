@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="50%" stop-color="#0c1326"/>
+      <stop offset="100%" stop-color="#04060c"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="meshGlow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.36"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="centerBurst" cx="50%" cy="50%" r="35%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="450" fill="url(#bgGrad)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+
+  <!-- Ambient Glowing Auras -->
+  <circle cx="400" cy="225" r="230" fill="url(#meshGlow)"/>
+  <circle cx="400" cy="225" r="140" fill="url(#centerBurst)"/>
+
+  <!-- Geometric Orbital Rings -->
+  <circle cx="400" cy="225" r="195" fill="none" stroke="#fbbf24" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="12,8"/>
+  <circle cx="400" cy="225" r="150" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <circle cx="400" cy="225" r="240" fill="none" stroke="#f43f5e" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4,6"/>
+
+  <!-- Corner Tech Accent Brackets -->
+  <path d="M 28 50 L 28 28 L 50 28" fill="none" stroke="#fbbf24" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M 772 50 L 772 28 L 750 28" fill="none" stroke="#f43f5e" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M 28 400 L 28 422 L 50 422" fill="none" stroke="#fbbf24" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M 772 400 L 772 422 L 750 422" fill="none" stroke="#f43f5e" stroke-opacity="0.3" stroke-width="2"/>
+
+  <!-- Hero Centered & Scaled Artwork -->
+  <g transform="translate(400, 225) scale(1.35)">
+    <!-- Low Mid-engine Body in Profile -->
+      <path d="M-140 24 L-136 2 C-118 -8, -92 -12, -62 -16 C-38 -36, 8 -42, 42 -24 C72 -12, 112 -6, 136 8 L142 24 Z" fill="#0f172a" stroke="url(#accentGrad)" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <!-- Teardrop Canopy -->
+      <path d="M-44 -16 C-24 -31, 8 -35, 34 -21 L42 -14 Z" fill="url(#screenGrad)" stroke="#fbbf24" stroke-width="2"/>
+      <!-- Side Intake and Sill -->
+      <path d="M-58 -4 L-26 0 L-44 14 Z" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+      <line x1="-50" y1="20" x2="52" y2="20" stroke="#fbbf24" stroke-width="2.5"/>
+      <!-- Active Rear Wing -->
+      <line x1="-120" y1="-6" x2="-126" y2="-26" stroke="#94a3b8" stroke-width="3"/>
+      <line x1="-148" y1="-28" x2="-100" y2="-26" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+      <!-- Wheels -->
+      <circle cx="-88" cy="22" r="25" fill="#090d16" stroke="url(#accentGrad)" stroke-width="3"/>
+      <circle cx="-88" cy="22" r="13" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="88" cy="22" r="24" fill="#090d16" stroke="url(#accentGrad)" stroke-width="3"/>
+      <circle cx="88" cy="22" r="12" fill="none" stroke="#f43f5e" stroke-width="2"/>
+      <!-- Headlight and Speed Lines -->
+      <polygon points="112,-3 134,7 118,6" fill="#fef08a" filter="url(#glow)"/>
+      <line x1="-185" y1="-8" x2="-152" y2="-8" stroke="#f43f5e" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>
+      <line x1="-200" y1="12" x2="-152" y2="12" stroke="#fbbf24" stroke-width="2.5" opacity="0.6" stroke-linecap="round"/>
+  </g>
+</svg>

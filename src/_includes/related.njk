@@ -1,4 +1,4 @@
-{% set related = rankings | relatedTo(page.fileSlug) %}
+{% set related = rankings | relatedTo(page.fileSlug, lang) %}
 {% if related.length %}
     <section class="related-rankings-section" aria-label="Related Top 10 Rankings">
       <div class="related-header">
