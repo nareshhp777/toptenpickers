@@ -10,6 +10,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "og-image.png": "og-image.png" });
   eleventyConfig.addPassthroughCopy({ "logo.png": "logo.png" });
   eleventyConfig.addPassthroughCopy({ "covers": "covers" });
+  eleventyConfig.addPassthroughCopy({ "photos": "photos" });
   eleventyConfig.addPassthroughCopy({ "data/affiliates.json": "data/affiliates.json" });
   eleventyConfig.addPassthroughCopy({ "data/monetization.json": "data/monetization.json" });
 
