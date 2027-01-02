@@ -456,7 +456,7 @@ const covers = [
   {
     file: 'sports-bikes.svg',
     category: 'SPORTS BIKES',
-    title: 'Top 10 Sports Bikes of 2026',
+    title: 'Top 10 Sports Bikes of 2027',
     subtitle: 'Aerodynamic Winglets, 220 HP and Track Records',
     c1: '#f97316',
     c2: '#ef4444',
@@ -486,7 +486,7 @@ const covers = [
   {
     file: 'luxury-yachts.svg',
     category: 'LUXURY YACHTS',
-    title: 'Top 10 Luxury Yachts of 2026',
+    title: 'Top 10 Luxury Yachts of 2027',
     subtitle: 'Gigayacht Architecture, Helipads and Beach Clubs',
     c1: '#0ea5e9',
     c2: '#6366f1',
